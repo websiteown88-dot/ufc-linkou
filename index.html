@@ -277,7 +277,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div id="tower"></div>
     <div class="vig"></div>
     <div id="reticle"><i></i><i></i><i></i><i></i><b>5F · UFC GYM</b></div>
-    <div id="floor"><img id="floorImg" alt="UFC GYM 林口館 5F 整層配置" draggable="false"><div class="scan" id="scan"></div><div class="spinHint" id="spinHint">👆 上下左右拖曳，360° 看整層</div></div>
+    <div id="floor"><img id="floorImg" alt="UFC GYM 林口館 5F 整層配置" draggable="false"><div class="scan" id="scan"></div><div class="spinHint" id="spinHint">👆 上下左右拖曳・雙指縮放</div></div>
     <div class="hcopy" id="h25"><span class="tag">5F · FLOOR MAP</span></div>
     <div class="hud br" id="hudAlt">ALT 000M<br>FLOOR --</div>
 
@@ -429,23 +429,31 @@ let spinLoaded=false;function loadSpin(){if(spinLoaded)return;spinLoaded=true;fr
 const FL={labs:SP.names.map((k,i)=>{const d=document.createElement('div');d.className='fl'+(k==='八角籠'?' oct':'');d.textContent=k;fl.appendChild(d);return d})};
 let userDeg=0,userEl=50,velE=0,lastY=0,scrollDeg=0,vel=0,dragging=false,lastX=0,lastT=0,curF=-1,touched=false;
 function showSpin(){const deg=scrollDeg+userDeg;
-  if(window.__S3){const P=window.__S3(deg,userEl);if(P)P.forEach(([x,y],i)=>{const d=FL.labs[i];d.style.left=x+'%';d.style.top=y+'%'});return}
+  if(window.__S3){const P=window.__S3(deg,userEl,window.__zoom);if(P)P.forEach(([x,y],i)=>{const d=FL.labs[i];d.style.left=x+'%';d.style.top=y+'%';d.style.visibility=(x<3||x>97||y<3||y>97)?'hidden':''});return}
   const f=((Math.round(deg/(360/SP.n))%SP.n)+SP.n)%SP.n;if(f===curF)return;curF=f;
   fImg.src=frames[f];SP.labs[f].forEach(([x,y],i)=>{const d=FL.labs[i];d.style.left=x+'%';d.style.top=y+'%'})}
 window.__showSpin=()=>{curF=-1;showSpin()};
 function setFloor(){const vw=innerWidth,vh=innerHeight,sz=Math.min(vw*.98,vh*.8);fl.style.width=fl.style.height=sz+'px';fl.style.marginLeft=fl.style.marginTop=(-sz/2)+'px'}
 setFloor();addEventListener('resize',setFloor);showSpin();
-fl.addEventListener('pointerdown',e=>{dragging=true;touched=true;$('#spinHint').classList.remove('on');lastX=e.clientX;lastY=e.clientY;lastT=performance.now();vel=0;velE=0;fl.classList.add('drag');fl.setPointerCapture(e.pointerId)});
-fl.addEventListener('pointermove',e=>{if(!dragging)return;const now=performance.now(),dx=e.clientX-lastX,k=360/Math.max(fl.offsetWidth,1)*.9;
+// 手指／滑鼠：單指拖＝上下左右轉；雙指捏合或滑鼠滾輪＝放大縮小（跟 3D 導覽一樣）
+const ptrs=new Map();let pinch0=0,zoom0=1,engaged=false;window.__zoom=1;
+fl.addEventListener('pointerdown',e=>{engaged=true;ptrs.set(e.pointerId,[e.clientX,e.clientY]);fl.setPointerCapture(e.pointerId);touched=true;$('#spinHint').classList.remove('on');
+  if(ptrs.size===2){const [p,q]=[...ptrs.values()];pinch0=Math.hypot(p[0]-q[0],p[1]-q[1]);zoom0=window.__zoom;dragging=false;return}
+  dragging=true;lastX=e.clientX;lastY=e.clientY;lastT=performance.now();vel=0;velE=0;fl.classList.add('drag')});
+fl.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size>=2){if(window.__S3&&pinch0){const [p,q]=[...ptrs.values()];const d=Math.hypot(p[0]-q[0],p[1]-q[1]);window.__zoom=Math.min(1.35,Math.max(.4,zoom0*pinch0/d));showSpin()}return}
+  if(!dragging)return;const now=performance.now(),dx=e.clientX-lastX,k=360/Math.max(fl.offsetWidth,1)*.9;
   const dy=e.clientY-lastY,dt=Math.max(now-lastT,1);
   userDeg-=dx*k;vel=-dx*k/dt*16;
   if(window.__S3){const want=userEl+dy*k*.6,ne=Math.min(88,Math.max(25,want));velE=(ne-userEl)/dt*16;userEl=ne;
-    // 角度轉到底還繼續滑 → 讓頁面照常捲動
     if(want!==ne&&e.pointerType==='touch')scrollBy(0,-dy)}
   else if(e.pointerType==='touch')scrollBy(0,-dy);
   lastX=e.clientX;lastY=e.clientY;lastT=now;showSpin()});
-const endDrag=()=>{dragging=false;fl.classList.remove('drag')};
+const endDrag=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch0=0;if(ptrs.size===0){dragging=false;fl.classList.remove('drag')}else if(ptrs.size===1){const [p]=[...ptrs.values()];dragging=true;lastX=p[0];lastY=p[1];lastT=performance.now()}};
 fl.addEventListener('pointerup',endDrag);fl.addEventListener('pointercancel',endDrag);
+fl.addEventListener('wheel',e=>{if(!window.__S3||!engaged||getComputedStyle(fl).pointerEvents==='none')return;
+  const z=window.__zoom,nz=Math.min(1.35,Math.max(.4,z*Math.exp(e.deltaY*.0015)));
+  if(Math.abs(nz-z)>1e-4){e.preventDefault();window.__zoom=nz;touched=true;showSpin()}},{passive:false});
 (function inertia(){requestAnimationFrame(inertia);if(dragging)return;let ch=false;if(Math.abs(vel)>.05){userDeg+=vel;vel*=.93;ch=true}if(Math.abs(velE)>.05){userEl=Math.min(88,Math.max(25,userEl+velE));velE*=.9;ch=true}if(ch)showSpin()})();
 function setHero(){const H=innerWidth/innerHeight<1?CONFIG.hero.m:CONFIG.hero.d,st=document.documentElement.style;st.setProperty('--hero',`url(${H[0]})`);st.setProperty('--fx',H[1]+'%');st.setProperty('--fy',H[2]+'%');$('#reticle').style.setProperty('--rx',H[1]+'%');$('#reticle').style.setProperty('--ry',H[2]+'%')}
 setHero();addEventListener('resize',setHero);
@@ -537,12 +545,13 @@ window.__load3D=async function(){if(started)return;started=true;
   R.setPixelRatio(dpr);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.45;R.outputColorSpace=THREE.SRGBColorSpace;
   fl.insertBefore(R.domElement,fl.firstChild.nextSibling);
   const cam=new THREE.PerspectiveCamera(40,1,1,400);
-  let deg=0,pend=false,W=0;
+  let deg=0,pend=false,W=0,Z=1;
+  function place(){const a=deg*Math.PI/180,D=DIST*Z;cam.position.set(T.x+D*Math.cos(EL)*Math.sin(a),D*Math.sin(EL),T.z+D*Math.cos(EL)*Math.cos(a));cam.lookAt(T);cam.updateMatrixWorld()}
   function size(){const w=fl.clientWidth;if(w&&w!==W){W=w;R.setSize(w,w,false)}}
-  function draw(){pend=false;size();const a=deg*Math.PI/180;cam.position.set(T.x+DIST*Math.cos(EL)*Math.sin(a),DIST*Math.sin(EL),T.z+DIST*Math.cos(EL)*Math.cos(a));cam.lookAt(T);cam.updateMatrixWorld();R.render(scene,cam)}
+  function draw(){pend=false;size();place();R.render(scene,cam)}
   function need(){if(!pend){pend=true;requestAnimationFrame(draw)}}
   addEventListener('resize',need);
-  window.__S3=(d,e)=>{deg=d;if(e!=null)EL=e*Math.PI/180;need();const a=d*Math.PI/180;cam.position.set(T.x+DIST*Math.cos(EL)*Math.sin(a),DIST*Math.sin(EL),T.z+DIST*Math.cos(EL)*Math.cos(a));cam.lookAt(T);cam.updateMatrixWorld();
+  window.__S3=(d,e,z)=>{deg=d;if(e!=null)EL=e*Math.PI/180;if(z!=null)Z=z;need();place();
     return LABS.map(v=>{const p=v.clone().project(cam);return[(p.x+1)*50,(1-p.y)*50]})};
   draw();fl.classList.add('live');window.__showSpin&&window.__showSpin();
  }catch(e){console.warn('3D 載入失敗，改用圖片',e);window.__S3=null}
