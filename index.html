@@ -219,6 +219,11 @@ section{position:relative}
 .plan .orig s{font-family:var(--disp);font-size:26px;letter-spacing:.02em;color:#c9c9d0;text-decoration-color:var(--red2);text-decoration-thickness:3px}
 .plan .orig span{font-size:12px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--c);padding:2px 8px;border-radius:4px}
 .plan .orig+.pr{margin-top:2px}
+.plan .orig span.off{background:#ff2a3f;font-family:var(--disp);font-size:16px;letter-spacing:.04em;padding:3px 9px;border-radius:6px;box-shadow:0 0 14px rgba(255,42,63,.45)}
+.plan .save{margin:10px 0 4px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.45);border-radius:10px;padding:9px 13px}
+.plan .save .sv1{color:#4ade80;font-weight:700;font-size:15px}
+.plan .save .sv1 b{font-family:var(--disp);font-size:22px;letter-spacing:.02em;margin-left:2px}
+.plan .save .sv2{color:#bbf7d0;font-size:13px;font-weight:600}
 .plan .badge{position:absolute;right:16px;top:18px;font-size:11px;font-weight:700;background:var(--red);padding:3px 10px;border-radius:999px}
 .note{font-size:12.5px;color:var(--mut);margin-top:16px}
 
@@ -477,7 +482,7 @@ fl.addEventListener('wheel',e=>{if(!window.__S3||!engaged||getComputedStyle(fl).
 function setHero(){const H=innerWidth/innerHeight<1?CONFIG.hero.m:CONFIG.hero.d,st=document.documentElement.style;st.setProperty('--hero',`url(${H[0]})`);st.setProperty('--fx',H[1]+'%');st.setProperty('--fy',H[2]+'%');$('#reticle').style.setProperty('--rx',H[1]+'%');$('#reticle').style.setProperty('--ry',H[2]+'%')}
 setHero();addEventListener('resize',setHero);
 // 創始月費
-$('#planList').innerHTML=PLANS.map(p=>`<div class="plan rv${p.hot?' hot':''}" style="--c:${p.c}">${p.hot?'<span class="badge">主推方案</span>':''}<div class="tg">${p.k} CARD</div><h3>${p.name}</h3>${CONFIG.showOrig&&p.orig?`<div class="orig">原價 <s>NT$${p.orig.toLocaleString()}</s><span>創始月費</span></div>`:''}<div class="pr"><sup>NT$</sup>${p.price.toLocaleString()}<small>/ 月</small></div><ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>${p.hl?`<div class="hl"><span class="hk">★ ${p.hl[0]}</span><span class="hv">${p.hl[1]} <b>${p.hl[2]}</b> 堂</span></div>`:''}</div>`).join('');
+$('#planList').innerHTML=PLANS.map(p=>`<div class="plan rv${p.hot?' hot':''}" style="--c:${p.c}">${p.hot?'<span class="badge">主推方案</span>':''}<div class="tg">${p.k} CARD</div><h3>${p.name}</h3>${CONFIG.showOrig&&p.orig?`<div class="orig">原價 <s>NT$${p.orig.toLocaleString()}</s><span class="off">-${Math.round((1-p.price/p.orig)*100)}%</span></div>`:''}<div class="pr"><sup>NT$</sup>${p.price.toLocaleString()}<small>/ 月・創始月費</small></div>${CONFIG.showOrig&&p.orig?`<div class="save"><div class="sv1">每月省 <b>NT$${(p.orig-p.price).toLocaleString()}</b></div><div class="sv2">一年省下 NT$${((p.orig-p.price)*12).toLocaleString()}</div></div>`:''}<ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>${p.hl?`<div class="hl"><span class="hk">★ ${p.hl[0]}</span><span class="hv">${p.hl[1]} <b>${p.hl[2]}</b> 堂</span></div>`:''}</div>`).join('');
 // FAQ
 $('#faqList').innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}${f[2]?`<i class="tbc">${f[2]}</i>`:''}</p></details>`).join('');
 // 名額
