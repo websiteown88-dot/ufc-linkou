@@ -52,7 +52,7 @@ body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:90;opac
 #reticle.lock{animation:lock .9s steps(2) infinite}
 @keyframes lock{50%{filter:drop-shadow(0 0 10px var(--red2))}}
 /* 5F 剖面圖 */
-#floor{position:absolute;left:50%;top:50%;opacity:0;will-change:transform,opacity;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;z-index:3}
+#floor{position:absolute;left:50%;top:50%;opacity:0;will-change:transform,opacity;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;z-index:3}
 #floor.drag{cursor:grabbing}
 #floor canvas{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;transition:opacity .5s;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
 #floor.live canvas{opacity:1}#floor.live img{opacity:0;transition:opacity .5s}
@@ -165,8 +165,7 @@ section{position:relative}
 /* 創始會員卡 */
 #card .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
 .cardWrap{perspective:1100px;display:flex;flex-direction:column;align-items:center}
-.mcard{width:min(420px,88vw);aspect-ratio:1.586;position:relative;transform-style:preserve-3d;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.mcard.drag{cursor:grabbing}
+.mcard{width:min(420px,88vw);aspect-ratio:1.586;position:relative;transform-style:preserve-3d;pointer-events:none}
 .mcard .face{position:absolute;inset:0;border-radius:20px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
   background:radial-gradient(120% 140% at 0% 0%,#3a3a42,#0b0b0e 55%),#0b0b0e;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.14) inset,0 0 60px rgba(208,12,32,.25)}
 .mcard .face:before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,var(--gl,.08)) 48%,transparent 62%);background-size:220% 100%;background-position:var(--gx,50%) 0;mix-blend-mode:screen;pointer-events:none}
@@ -278,7 +277,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div id="tower"></div>
     <div class="vig"></div>
     <div id="reticle"><i></i><i></i><i></i><i></i><b>5F · UFC GYM</b></div>
-    <div id="floor"><img id="floorImg" alt="UFC GYM 林口館 5F 整層配置" draggable="false"><div class="scan" id="scan"></div><div class="spinHint" id="spinHint">👆 左右拖曳，360° 看整層</div></div>
+    <div id="floor"><img id="floorImg" alt="UFC GYM 林口館 5F 整層配置" draggable="false"><div class="scan" id="scan"></div><div class="spinHint" id="spinHint">👆 上下左右拖曳，360° 看整層</div></div>
     <div class="hcopy" id="h25"><span class="tag">5F · FLOOR MAP</span></div>
     <div class="hud br" id="hudAlt">ALT 000M<br>FLOOR --</div>
 
@@ -322,7 +321,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </div>
         <div class="face back"><div class="strip"></div><img class="blg" src="assets/logo-white.png" alt=""><div class="bt">FOUNDING MEMBER · LINKOU 5F</div></div>
       </div>
-      <div class="cardHint">← 拖曳翻轉 360° →</div>
     </div>
   </div>
 </section>
@@ -429,20 +427,26 @@ const frames=[...Array(SP.n)].map((_,i)=>SP.dir+'f'+String(i).padStart(2,'0')+'.
 fImg.src=frames[0];
 let spinLoaded=false;function loadSpin(){if(spinLoaded)return;spinLoaded=true;frames.forEach(u=>{const im=new Image();im.decoding='async';im.src=u})}
 const FL={labs:SP.names.map((k,i)=>{const d=document.createElement('div');d.className='fl'+(k==='八角籠'?' oct':'');d.textContent=k;fl.appendChild(d);return d})};
-let userDeg=0,scrollDeg=0,vel=0,dragging=false,lastX=0,lastT=0,curF=-1,touched=false;
+let userDeg=0,userEl=50,velE=0,lastY=0,scrollDeg=0,vel=0,dragging=false,lastX=0,lastT=0,curF=-1,touched=false;
 function showSpin(){const deg=scrollDeg+userDeg;
-  if(window.__S3){const P=window.__S3(deg);if(P)P.forEach(([x,y],i)=>{const d=FL.labs[i];d.style.left=x+'%';d.style.top=y+'%'});return}
+  if(window.__S3){const P=window.__S3(deg,userEl);if(P)P.forEach(([x,y],i)=>{const d=FL.labs[i];d.style.left=x+'%';d.style.top=y+'%'});return}
   const f=((Math.round(deg/(360/SP.n))%SP.n)+SP.n)%SP.n;if(f===curF)return;curF=f;
   fImg.src=frames[f];SP.labs[f].forEach(([x,y],i)=>{const d=FL.labs[i];d.style.left=x+'%';d.style.top=y+'%'})}
 window.__showSpin=()=>{curF=-1;showSpin()};
 function setFloor(){const vw=innerWidth,vh=innerHeight,sz=Math.min(vw*.98,vh*.8);fl.style.width=fl.style.height=sz+'px';fl.style.marginLeft=fl.style.marginTop=(-sz/2)+'px'}
 setFloor();addEventListener('resize',setFloor);showSpin();
-fl.addEventListener('pointerdown',e=>{dragging=true;touched=true;$('#spinHint').classList.remove('on');lastX=e.clientX;lastT=performance.now();vel=0;fl.classList.add('drag');fl.setPointerCapture(e.pointerId)});
+fl.addEventListener('pointerdown',e=>{dragging=true;touched=true;$('#spinHint').classList.remove('on');lastX=e.clientX;lastY=e.clientY;lastT=performance.now();vel=0;velE=0;fl.classList.add('drag');fl.setPointerCapture(e.pointerId)});
 fl.addEventListener('pointermove',e=>{if(!dragging)return;const now=performance.now(),dx=e.clientX-lastX,k=360/Math.max(fl.offsetWidth,1)*.9;
-  userDeg-=dx*k;vel=-dx*k/Math.max(now-lastT,1)*16;lastX=e.clientX;lastT=now;showSpin()});
+  const dy=e.clientY-lastY,dt=Math.max(now-lastT,1);
+  userDeg-=dx*k;vel=-dx*k/dt*16;
+  if(window.__S3){const want=userEl+dy*k*.6,ne=Math.min(88,Math.max(25,want));velE=(ne-userEl)/dt*16;userEl=ne;
+    // 角度轉到底還繼續滑 → 讓頁面照常捲動
+    if(want!==ne&&e.pointerType==='touch')scrollBy(0,-dy)}
+  else if(e.pointerType==='touch')scrollBy(0,-dy);
+  lastX=e.clientX;lastY=e.clientY;lastT=now;showSpin()});
 const endDrag=()=>{dragging=false;fl.classList.remove('drag')};
 fl.addEventListener('pointerup',endDrag);fl.addEventListener('pointercancel',endDrag);
-(function inertia(){requestAnimationFrame(inertia);if(!dragging&&Math.abs(vel)>.05){userDeg+=vel;vel*=.93;showSpin()}})();
+(function inertia(){requestAnimationFrame(inertia);if(dragging)return;let ch=false;if(Math.abs(vel)>.05){userDeg+=vel;vel*=.93;ch=true}if(Math.abs(velE)>.05){userEl=Math.min(88,Math.max(25,userEl+velE));velE*=.9;ch=true}if(ch)showSpin()})();
 function setHero(){const H=innerWidth/innerHeight<1?CONFIG.hero.m:CONFIG.hero.d,st=document.documentElement.style;st.setProperty('--hero',`url(${H[0]})`);st.setProperty('--fx',H[1]+'%');st.setProperty('--fy',H[2]+'%');$('#reticle').style.setProperty('--rx',H[1]+'%');$('#reticle').style.setProperty('--ry',H[2]+'%')}
 setHero();addEventListener('resize',setHero);
 // 創始月費
@@ -492,23 +496,19 @@ function frame(){ticking=false;
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
 addEventListener('resize',frame);frame();
 
-// ---------- 創始會員卡：像卡牌一樣，左右拖曳可以 360° 翻轉 ----------
-const card=$('#mcard');let ry=-18,rx=6,cv=0,cDrag=false,cX=0,cT=0,cIdle=0;
-card.addEventListener('pointerdown',e=>{cDrag=true;cX=e.clientX;cT=performance.now();cv=0;card.classList.add('drag');card.setPointerCapture(e.pointerId)});
-card.addEventListener('pointermove',e=>{if(!cDrag)return;const now=performance.now(),dx=e.clientX-cX;ry+=dx*.6;cv=dx*.6/Math.max(now-cT,1)*16;cX=e.clientX;cT=now});
-const cEnd=()=>{if(!cDrag)return;cDrag=false;card.classList.remove('drag');cIdle=performance.now()};
-card.addEventListener('pointerup',cEnd);card.addEventListener('pointercancel',cEnd);
-(function spin(now){requestAnimationFrame(spin);
-  if(!cDrag){if(Math.abs(cv)>.05){ry+=cv;cv*=.95;cIdle=now}else if(now-cIdle>2500){ry+=.25}}
-  rx=Math.sin(now/2300)*5;card.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
-  const a=((ry%360)+360)%360,sh=Math.sin(a*Math.PI/180);card.style.setProperty('--gx',(50+sh*45)+'%');card.style.setProperty('--gl',(.05+Math.abs(sh)*.12).toFixed(3))})(0);
+// ---------- 創始會員卡：不用拖，自己輕輕擺動、浮動、反光 ----------
+const card=$('#mcard');
+(function sway(now){requestAnimationFrame(sway);
+  const ry=-12+Math.sin(now/2600)*20,rx=4+Math.sin(now/2100)*6,ty=Math.sin(now/1700)*6;
+  card.style.transform=`translateY(${ty}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  const sh=Math.sin(now/2600);card.style.setProperty('--gx',(50+sh*45)+'%');card.style.setProperty('--gl',(.07+Math.abs(sh)*.1).toFixed(3))})(0);
 })();
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 // ---------- 5F 即時 3D：絲滑 360° 旋轉（只在畫面要變時才運算，手機不發燙）----------
 import * as THREE from 'three';
-const T=new THREE.Vector3(23.35,0,-14.85),EL=50*Math.PI/180,DIST=64;
+const T=new THREE.Vector3(23.35,0,-14.85),DIST=64;let EL=50*Math.PI/180;
 const LABS=[[14,3.4,-22.7],[3.1,3.4,-14.9],[4.6,2.8,-23.8],[3.8,1.6,-4.6],[18,.9,-5.9],[30.3,2.4,-28.9],[30.3,2.4,-24.6],[42.2,2.8,-8.8],[43.2,2.6,-22.2]].map(a=>new THREE.Vector3(...a));
 let started=false;
 window.__load3D=async function(){if(started)return;started=true;
@@ -542,7 +542,7 @@ window.__load3D=async function(){if(started)return;started=true;
   function draw(){pend=false;size();const a=deg*Math.PI/180;cam.position.set(T.x+DIST*Math.cos(EL)*Math.sin(a),DIST*Math.sin(EL),T.z+DIST*Math.cos(EL)*Math.cos(a));cam.lookAt(T);cam.updateMatrixWorld();R.render(scene,cam)}
   function need(){if(!pend){pend=true;requestAnimationFrame(draw)}}
   addEventListener('resize',need);
-  window.__S3=d=>{deg=d;need();const a=d*Math.PI/180;cam.position.set(T.x+DIST*Math.cos(EL)*Math.sin(a),DIST*Math.sin(EL),T.z+DIST*Math.cos(EL)*Math.cos(a));cam.lookAt(T);cam.updateMatrixWorld();
+  window.__S3=(d,e)=>{deg=d;if(e!=null)EL=e*Math.PI/180;need();const a=d*Math.PI/180;cam.position.set(T.x+DIST*Math.cos(EL)*Math.sin(a),DIST*Math.sin(EL),T.z+DIST*Math.cos(EL)*Math.cos(a));cam.lookAt(T);cam.updateMatrixWorld();
     return LABS.map(v=>{const p=v.clone().project(cam);return[(p.x+1)*50,(1-p.y)*50]})};
   draw();fl.classList.add('live');window.__showSpin&&window.__showSpin();
  }catch(e){console.warn('3D 載入失敗，改用圖片',e);window.__S3=null}
