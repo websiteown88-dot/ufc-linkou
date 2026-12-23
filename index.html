@@ -177,10 +177,7 @@ section{position:relative}
 .mcard .face{position:absolute;inset:0;border-radius:20px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
   background:radial-gradient(120% 140% at 0% 0%,#3a3a42,#0b0b0e 55%),#0b0b0e;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.14) inset,0 0 60px rgba(208,12,32,.25)}
 .mcard .face:before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,var(--gl,.08)) 48%,transparent 62%);background-size:220% 100%;background-position:var(--gx,50%) 0;mix-blend-mode:screen;pointer-events:none}
-.mcard .back{transform:rotateY(180deg);background:radial-gradient(120% 140% at 100% 100%,#4a0a12,#0b0b0e 60%),#0b0b0e}
-.mcard .back .strip{position:absolute;left:0;right:0;top:16%;height:18%;background:#050506}
-.mcard .back .blg{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);height:30%}
-.mcard .back .bt{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.25em;color:var(--mut)}
+.mcard .back{transform:rotateY(180deg)}
 .cardHint{text-align:center;margin-top:16px;font-size:12px;color:var(--mut);letter-spacing:.08em}
 .mcard .edge{position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(var(--red2),var(--red))}
 .mcard .lg{position:absolute;left:30px;top:26px;height:26px}
@@ -196,6 +193,9 @@ section{position:relative}
 .nameBox input::placeholder{color:rgba(255,255,255,.38)}
 .nameBox input:focus{border-color:var(--red2);box-shadow:0 0 0 4px rgba(255,42,63,.15)}
 .nameBox .btn{text-align:center;justify-content:center}
+.mcard .front .tier{font-family:"Noto Sans TC",sans-serif;font-weight:700;font-size:13px;letter-spacing:.3em;padding:4px 6px 5px 10px}
+.mcard .front .fm{font-family:"Noto Sans TC",sans-serif;font-weight:700;font-size:clamp(34px,10.4vw,44px);line-height:1;top:47%;transform:translateY(-50%);margin-left:-2px;letter-spacing:.2em;white-space:nowrap;background:none;color:#fff}
+.mcard .front .nm{font-family:"Noto Sans TC",sans-serif;font-weight:700;letter-spacing:.12em}.mcard .front .no{font-family:"Noto Sans TC",sans-serif;font-size:12px;letter-spacing:.1em;color:#b4b4bd}
 .mcard .nm.pop{animation:nmPop .45s ease}
 @keyframes nmPop{0%{opacity:.2;transform:translateY(4px)}60%{opacity:1;text-shadow:0 0 14px rgba(255,255,255,.9)}100%{transform:none;text-shadow:none}}
 .nameIn input{flex:1;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;border-radius:12px;padding:13px 14px;font-size:16px;font-family:var(--mono);letter-spacing:.1em;outline:none}
@@ -353,6 +353,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(max-width:480px){#cmpList .cC{white-space:nowrap;font-size:13.5px;letter-spacing:0}}
 .lead,.sec p{text-wrap:pretty}
 .perks b{display:block;font-weight:900;font-size:clamp(20px,1.7vw,24px);line-height:1.35}.perks b em{font-style:normal;color:#ff4a57;font-size:1.25em}.perks li:before{margin-top:12px!important}.perks .fee{font-size:17px;color:#e9e9ee;margin:2px 0}.perks .fee s{color:#b4b4bd;text-decoration:line-through 2px #ff4a57;margin:0 4px}.perks .fee strong{color:#fff;font-weight:900;font-size:1.25em}
+/* ---------- 品牌紅卡 ---------- */
+.mcard .face{container-type:inline-size;background:linear-gradient(125deg,#d3142a,#a50a1e 60%,#7d0615);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.16) inset}
+.mcard .wm{position:absolute;left:41%;top:-3%;height:96%;width:auto;max-width:none;opacity:.12}
+.mcard .lg{left:7.5cqw;top:6.7cqw;height:7.6cqw;width:auto}
+.mcard .face .fm{left:7.5cqw;top:auto;bottom:15.4cqw;margin:0;transform:none;line-height:1;white-space:nowrap;background:none;color:#fff}
+.mcard .front .fm{font-weight:900;font-size:14.4cqw;letter-spacing:.02em;margin-left:-.4cqw}
+.mcard .back .fm{font-family:Oswald,sans-serif;font-weight:700;font-size:10.2cqw;letter-spacing:.02em;bottom:16.4cqw}
+.mcard .face .nm{left:7.9cqw;bottom:6.6cqw;font-family:"Noto Sans TC",sans-serif;font-weight:700;font-size:3.7cqw;line-height:1.3;letter-spacing:.12em;max-width:44cqw}
+.mcard .face .no{left:auto;right:7.5cqw;bottom:6.8cqw;font-family:"Noto Sans TC",sans-serif;font-weight:500;font-size:3.1cqw;line-height:1.3;letter-spacing:.1em;color:rgba(255,255,255,.88)}
+/* ---------- 紅卡質感：髮絲紋、金屬邊、反光、燙印 ---------- */
+.mcard .face{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='840' height='530'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 1.3' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .42 0 0 0 -.175'/%3E%3C/filter%3E%3Crect width='840' height='530' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat,radial-gradient(80% 110% at 10% 0%,rgba(255,70,84,.38),transparent 60%),linear-gradient(125deg,#cf1329,#a00a1d 52%,#5f0410);box-shadow:0 34px 70px rgba(0,0,0,.65),0 0 46px rgba(208,12,32,.22)}
+.mcard .face:before{background:none;mix-blend-mode:normal}
+.mcard .face:after{content:'';position:absolute;inset:0;border-radius:inherit;padding:2.5px;background:linear-gradient(118deg,#fff 0%,#8f949d 14%,#e9ebef 30%,#6d7179 46%,#fafbfc 60%,#878b94 76%,#f2f3f5 90%,#7b7f88);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.mcard .sh{position:absolute;inset:-20% -60%;background:linear-gradient(112deg,transparent 40%,rgba(255,214,214,.10) 45%,rgba(255,255,255,.34) 49.6%,rgba(255,255,255,.42) 50%,rgba(255,226,226,.14) 52%,transparent 60%);transform:translateX(-60%);will-change:transform}
+.mcard .wm{height:auto;top:-3%;left:41%;width:133cqw;aspect-ratio:2.202;opacity:1;overflow:hidden;background:rgba(255,255,255,.1);-webkit-mask-size:100% auto;mask-size:100% auto;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.mcard .wm i{position:absolute;inset:0 -40%;margin:0 57cqw 0 -57cqw;background:linear-gradient(112deg,transparent 30%,rgba(255,235,235,.3) 44%,rgba(255,255,255,.75) 50%,rgba(255,235,235,.3) 56%,transparent 70%);transform:translateX(-60%);will-change:transform}
+.mcard .face .fm{text-shadow:0 1px 0 rgba(70,0,8,.55),0 2px 10px rgba(60,0,8,.35)}
+/* ---------- 黑金卡 ---------- */
+.mcard .face{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='840' height='530'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 1.3' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .2 0 0 0 -.084'/%3E%3C/filter%3E%3Crect width='840' height='530' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat,radial-gradient(80% 110% at 10% 0%,rgba(255,255,255,.13),transparent 60%),linear-gradient(125deg,#26262a,#121214 52%,#060607);box-shadow:0 34px 70px rgba(0,0,0,.7),0 0 46px rgba(214,170,90,.13)}
+.mcard .face:after{background:linear-gradient(118deg,#fff0c4 0%,#8f6a2c 14%,#ecd08d 30%,#735220 46%,#fff3cf 60%,#a57c38 76%,#f0d79a 90%,#7d5a24)}
+.mcard .lg{width:16.74cqw;background:linear-gradient(105deg,#8a6426 0%,#e9cb86 22%,#fff3cf 38%,#c99a48 55%,#f3dca2 74%,#94692a 100%);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.mcard .wm{background:linear-gradient(105deg,rgba(214,170,90,.34),rgba(214,170,90,.2) 45%,rgba(214,170,90,.12))}
+.mcard .wm i{background:linear-gradient(112deg,transparent 30%,rgba(233,196,120,.4) 44%,rgba(255,240,200,.95) 50%,rgba(233,196,120,.4) 56%,transparent 70%)}
+.mcard .sh{background:linear-gradient(112deg,transparent 40%,rgba(255,226,170,.05) 45%,rgba(255,240,210,.2) 49.6%,rgba(255,244,220,.26) 50%,rgba(255,226,170,.07) 52%,transparent 60%)}
+.mcard .face .fm{text-shadow:0 1px 0 rgba(0,0,0,.6),0 2px 10px rgba(0,0,0,.4)}
+.mcard .face .no{color:#e3c78c}
 </style>
 </head>
 <body class="draft">
@@ -398,16 +424,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
     <div class="cardWrap rv">
       <div class="mcard" id="mcard">
-        <div class="face front">
-        <div class="edge"></div>
-        <img class="lg" src="assets/logo-white.png" alt="">
-        <div class="tier">FOUNDING</div>
-        <div class="fm">FOUNDING MEMBER</div>
-        <div class="nm" id="cardName">LINKOU 5F</div>
-        <div class="no">WAVE 01 · 100 SEATS</div>
-        <div class="chip"></div>
+        <div class="face front" lang="zh-Hant">
+        <div class="wm" style="-webkit-mask-image:url(assets/logo-white.png);mask-image:url(assets/logo-white.png)"><i></i></div>
+        <i class="sh"></i>
+        <div class="lg" style="-webkit-mask-image:url(assets/logo-white.png);mask-image:url(assets/logo-white.png)"></div>
+        <div class="fm">創始會員</div>
+        <div class="nm" data-def="林口館 5 樓">林口館 5 樓</div>
+        <div class="no">第一波・限量 100 席</div>
         </div>
-        <div class="face back"><div class="strip"></div><img class="blg" src="assets/logo-white.png" alt=""><div class="bt">FOUNDING MEMBER · LINKOU 5F</div></div>
+        <div class="face back" lang="en" aria-hidden="true">
+        <div class="wm" style="-webkit-mask-image:url(assets/logo-white.png);mask-image:url(assets/logo-white.png)"><i></i></div>
+        <i class="sh"></i>
+        <div class="lg" style="-webkit-mask-image:url(assets/logo-white.png);mask-image:url(assets/logo-white.png)"></div>
+        <div class="fm">FOUNDING MEMBER</div>
+        <div class="nm" data-def="LINKOU 5F">LINKOU 5F</div>
+        <div class="no">WAVE 01 · 100 SEATS</div>
+        </div>
       </div>
       <div class="nameBox">
         <label for="nameIn">把你的名字，刻上創始卡</label>
@@ -549,9 +581,9 @@ if(!CONFIG.draft)document.body.classList.remove('draft');
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!stopped)go()}else v.pause()}),{threshold:.35}).observe(v)}
 $$('[data-cta]').forEach(a=>{a.href=CONFIG.lineUrl;if(CONFIG.lineUrl!=='#'){a.target='_blank';a.rel='noopener'}});
 // 輸入名字 → 即時刻在創始卡上（只存在這支手機，正式資料在付款時填）
-(function(){const inp=$('#nameIn'),nm=$('#cardName'),DEF='LINKOU 5F';let tm;
-  const show=v=>{nm.textContent=v.trim()||DEF;nm.classList.remove('pop');void nm.offsetWidth;nm.classList.add('pop')};
-  try{const v=localStorage.getItem('ufcName');if(v){inp.value=v;nm.textContent=v}}catch(e){}
+(function(){const inp=$('#nameIn'),nms=$$('#mcard .nm');let tm;
+  const show=(v,pop=1)=>nms.forEach(nm=>{nm.textContent=v.trim()||nm.dataset.def;if(pop){nm.classList.remove('pop');void nm.offsetWidth;nm.classList.add('pop')}});
+  try{const v=localStorage.getItem('ufcName');if(v){inp.value=v;show(v,0)}}catch(e){}
   inp.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{show(inp.value);try{localStorage.setItem('ufcName',inp.value.trim())}catch(e){}},120)});
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();inp.blur();$('#nameCta').click()}});
 })();
@@ -577,13 +609,17 @@ const wk=$('#walk');let tick=false;
 function bars(){tick=false;$('#nav').classList.toggle('solid',scrollY>wk.offsetHeight-innerHeight);$('#dock').classList.toggle('on',wk.getBoundingClientRect().bottom<innerHeight*.75)}
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(bars)}},{passive:true});addEventListener('resize',bars);bars();
 
-// ---------- 創始會員卡：不用拖，自己輕輕擺動、浮動、反光 ----------
-const card=$('#mcard');
-let cardOn=false;new IntersectionObserver(e=>{const w=cardOn;cardOn=e[e.length-1].isIntersecting;if(cardOn&&!w)requestAnimationFrame(sway)}).observe(card);
+// ---------- 創始會員卡：自動翻面（正面中文、背面英文），離開畫面或正在輸入名字就先不翻 ----------
+const card=$('#mcard'),glints=$$('#mcard .sh,#mcard .wm i'),HOLD=3500,FLIP=1200,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cardOn=false,ct=0,cl=0;if(!calm)new IntersectionObserver(e=>{const w=cardOn;cardOn=e[e.length-1].isIntersecting;if(cardOn&&!w){cl=0;requestAnimationFrame(sway)}}).observe(card);
 function sway(now){if(!cardOn)return;requestAnimationFrame(sway);
-  const ry=-12+Math.sin(now/2600)*20,rx=4+Math.sin(now/2100)*6,ty=Math.sin(now/1700)*6;
+  const dt=cl?Math.min(300,now-cl):0,C=HOLD+FLIP;cl=now;
+  if(!(document.activeElement===$('#nameIn')&&ct%C<HOLD))ct+=dt;
+  const n=Math.floor(ct/C),k=Math.max(0,(ct%C-HOLD)/FLIP),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+  const ry=(n%2+e)*180+Math.sin(now/2600)*9,rx=3+Math.sin(now/2100)*4,ty=Math.sin(now/1700)*5;
   card.style.transform=`translateY(${ty}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-  const sh=Math.sin(now/2600);card.style.setProperty('--gx',(50+sh*45)+'%');card.style.setProperty('--gl',(.07+Math.abs(sh)*.1).toFixed(3))}
+  // 反光位置跟著卡片角度走：輕輕晃時慢慢掃過，翻面時快速閃過
+  const a=((ry+90)%180+180)%180-90,x=Math.max(-60,Math.min(60,a*5));for(const q of glints)q.style.transform=`translateX(${x.toFixed(2)}%)`}
 })();
 </script>
 </body>
