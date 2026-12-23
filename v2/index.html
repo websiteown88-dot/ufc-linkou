@@ -37,31 +37,31 @@ nav .r a:not(.btn){text-decoration:none;color:var(--mute)}nav .r a:not(.btn):hov
 nav .btn{min-height:34px;padding:0 16px;font-size:14px}
 
 /* 飛進場館 */
-.fly{height:560vh;background:var(--mist);margin-top:calc(var(--nav)*-1)}
+.fly{height:330vh;background:#dcebfa;margin-top:calc(var(--nav)*-1)}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero{position:absolute;left:22px;right:22px;top:calc(var(--nav) + 2.6svh);will-change:opacity,transform}
+/* 可以自己走的 3D，先放同角度的圖，載好後淡入 */
+#live,#live img,#live iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#live{top:var(--nav);height:auto}
+#live img{object-fit:cover}
+#live iframe{opacity:0;transition:opacity .5s}#live.on iframe{opacity:1}
+.say3{position:absolute;left:0;right:0;top:calc(var(--nav) + 3svh);padding:0 22px;pointer-events:none;opacity:0;will-change:opacity,transform}
+.say3 h2{font-size:clamp(34px,min(5vw,7.5svh),60px)}.say3 p{margin-top:8px;font-size:clamp(17px,1.7vw,21px);font-weight:500}
+/* 封面：大樓照片，5 樓用紅框標出來 */
+#cov{position:absolute;inset:0;overflow:hidden;background:#8cc4f6;will-change:opacity}
+#ph{position:absolute;left:0;top:0;width:1897px;height:1414px;transform-origin:0 0;will-change:transform}
+#ph img{position:absolute;top:0;left:0;height:1414px;width:1897px;max-width:none}
+#ph.t img{left:363px;width:1120px}
+#ph.p img{-webkit-mask:linear-gradient(transparent,#000 150px);mask:linear-gradient(transparent,#000 150px)}
+#ph svg{position:absolute;inset:0;width:100%;height:100%}
+#ph polygon{fill:rgba(255,30,48,.42);stroke:#ff1e30;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round;animation:glow 2.2s ease-in-out infinite alternate}
+#cov:after{content:'';position:absolute;inset:0;opacity:var(--h,1);background:radial-gradient(ellipse 50% 74% at 8% 16%,rgba(255,255,255,.94) 30%,rgba(255,255,255,0))}
+@keyframes glow{from{fill-opacity:.55}to{fill-opacity:1.5}}
+#tag{position:absolute;left:0;top:0;background:var(--red);color:#fff;font-weight:700;font-size:20px;line-height:1;padding:10px 15px;border-radius:20px;white-space:nowrap;will-change:transform}
+.hero{position:absolute;left:clamp(22px,3.2vw,60px);top:calc(var(--nav) + 4.5svh);text-align:left;will-change:opacity,transform}
 .hero h1{font-size:clamp(46px,min(7.6vw,10.5svh),104px)}
-.hero p{margin-top:6px;font-size:clamp(18px,2vw,24px);color:var(--ink)}
+.hero p{margin-top:8px;font-weight:500;font-size:clamp(18px,2vw,24px);color:var(--ink)}
 .hero .btn{margin-top:14px;min-height:46px}
-.cue{position:absolute;left:50%;bottom:22px;translate:-50% 0;background:#fff;border-radius:22px;padding:10px 20px;font-size:15px;font-weight:600;white-space:nowrap}
-.cue:after{content:'';display:inline-block;width:8px;height:8px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 0 4px 10px}
-.cap{position:absolute;left:50%;bottom:max(34px,5svh);width:min(480px,100% - 32px);margin-left:calc(min(480px,100% - 32px)/-2);background:#fff;border-radius:22px;padding:22px 26px 24px;opacity:0;visibility:hidden;will-change:opacity,transform}
-.cap b{display:block;font-size:clamp(24px,2.4vw,30px);line-height:1.25}
-.cap span{display:block;margin-top:6px;color:var(--mute);line-height:1.5;text-wrap:balance}
-
-/* 自己走 */
-.walk{background:#000;color:#fff;padding:96px 0 40px;overflow:hidden}
-.walk .sub{color:#a1a1a6;margin:14px 0 20px}
-.live{position:relative;width:min(1600px,100%);height:clamp(440px,calc(100svh - var(--nav) - 90px),860px);margin:0 auto}
-.live img{position:absolute;inset:0 0 64px;width:100%;height:calc(100% - 64px);object-fit:cover}
-.live iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .6s}
-.live.on iframe{opacity:1}
-
-/* 地標 */
-.mark{padding:128px 0 0}
-.mark .sub{margin:16px 0 44px}
-.mark img{width:100%;aspect-ratio:4/3;max-height:calc(100svh - var(--nav) - 40px);object-fit:cover;object-position:50% 12%;border-radius:28px}
+#tag:after{content:'';display:inline-block;width:8px;height:8px;border:solid;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:0 2px 4px 10px}
 
 /* 方案 */
 .plans{padding:136px 0 0}
@@ -112,11 +112,9 @@ footer .in{border-top:1px solid #d6d6da;padding-top:18px}
 
 @media(max-width:820px){
  nav .r a:not(.btn){display:none}
- .hero{top:calc(var(--nav) + 4svh)}
- .fly{height:520vh}
- .walk{padding:76px 0 24px}.live{height:min(132vw,68svh)}
- .mark,.plans{padding-top:96px}.pay,.gift{padding-top:104px}.qa{padding:104px 0 96px}
- .mark img{aspect-ratio:4/5;max-height:none;border-radius:22px}
+ .hero{top:calc(var(--nav) + 2.4svh);left:22px;right:22px;text-align:center}.hero p{font-size:17px}#cov:after{display:none}#tag{font-size:17px;padding:8px 12px}
+ .fly{height:300vh}
+ .plans{padding-top:96px}.pay,.gift{padding-top:104px}.qa{padding:104px 0 96px}
  .row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:34px -22px 0;padding:0 22px 6px;scrollbar-width:none}
  .row::-webkit-scrollbar{display:none}
  .card{flex:0 0 min(82%,330px);scroll-snap-align:center;border-radius:22px}
@@ -124,29 +122,18 @@ footer .in{border-top:1px solid #d6d6da;padding-top:18px}
  .pay .t{grid-template-columns:1fr;gap:18px;margin:32px auto 34px}
  .gift .box{grid-template-columns:1fr;border-radius:22px}.gift .x{padding:32px 26px 28px}.gift img{min-height:0;aspect-ratio:4/3}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body class="draft">
-<nav><div class="in"><img src="assets/logo-white.png" alt="UFC GYM 林口館" id="logo"><div class="r"><a href="#walk">3D 場館</a><a href="#plans">方案</a><a href="#qa">常見問題</a><a class="btn" data-cta href="#">100 元鎖定</a></div></div></nav>
+<nav><div class="in"><img src="assets/logo-white.png" alt="UFC GYM 林口館" id="logo"><div class="r"><a href="#fly" id="to3d">3D 場館</a><a href="#plans">方案</a><a href="#qa">常見問題</a><a class="btn" data-cta href="#">100 元鎖定</a></div></div></nav>
 <main>
 <section class="fly" id="fly"><div class="stage">
-  <canvas id="cv" role="img" aria-label="林口館 5 樓 3D 模型，往下滑會依序飛進八角籠、草皮、心肺重訓區與團課教室"></canvas>
-  <div class="hero" id="hero"><h1>走進 5 樓</h1><p>UFC GYM 林口館，每月 <span id="low"></span> 元起</p><a class="btn" data-cta href="#">100 元鎖定創始資格</a></div>
-  <div class="cue" id="cue">往下滑，飛進場館</div>
-  <div class="cap"><b>八角籠</b><span>UFC 的招牌場地，旁邊就是沙包區。</span></div>
-  <div class="cap"><b>HYROX｜DUT 草皮區</b><span>推雪橇、衝刺、核心訓練，都在這條紅色草皮上。</span></div>
-  <div class="cap"><b>心肺與重訓</b><span>跑步機面向落地窗，重訓機台就在身後。</span></div>
-  <div class="cap"><b>團課教室</b><span>藍卡每月 5 堂、紅卡每月 8 堂，專屬小班課在這裡上。</span></div>
-  <div class="cap"><b>想練的，都在 5 樓</b><span>換好衣服，走幾步就到下一區。</span></div>
+  <div id="live"><picture><source media="(max-aspect-ratio:95/100)" srcset="img/v2cover/gym_t.jpg" width="1170" height="2220"><img src="img/v2cover/gym_w.jpg" width="2560" height="1440" decoding="async" alt="從同一個角度往下看，林口館 5 樓的 3D 場館"></picture></div>
+  <div id="cov"><div id="ph"><picture><source media="(max-width:600px) and (max-aspect-ratio:95/100)" srcset="img/v2cover/tower_t.jpg" width="1120" height="1414"><img id="pi" src="img/v2cover/tower_w.jpg" width="1897" height="1414" fetchpriority="high" alt="林口天際線中央的東森恩典大樓，5 樓以紅框標示"></picture><svg viewBox="0 0 1897 1414" aria-hidden="true"><polygon points="719.4,1098 805.5,1131.4 1046.3,1056.3 1046.3,1084.9 805.5,1164 719.4,1126.6"/></svg></div><div id="tag">5 樓<span id="cue">，往下滑進去</span></div></div>
+  <div class="hero" id="hero"><h1>走進 5 樓</h1><p>東森恩典大樓，機場捷運 A9 林口站<br>UFC GYM 林口館，每月 <span id="low"></span> 元起</p><a class="btn" data-cta href="#">100 元鎖定創始資格</a></div>
+  <div class="say3" id="say3"><h2>現在，換你自己走</h2><p>轉動、放大，點選想看的區域。</p></div>
 </div></section>
-
-<section class="walk" id="walk"><div class="in"><h2>現在，換你自己走</h2><p class="sub">轉動、放大、走進每一區。還沒開幕，先逛一遍。</p></div>
-  <div class="live" id="live"><picture><source media="(max-width:820px)" srcset="img/v3/night_m.webp" width="1296" height="1440"><img src="img/v3/night.webp" width="2880" height="1620" loading="lazy" decoding="async" alt="夜色中亮著燈的林口館 5 樓 3D 模型"></picture></div>
-</section>
-
-<section class="mark"><div class="in"><h2>林口新地標，就在 A9 旁</h2><p class="sub">東森恩典大樓 5 樓。機場捷運 A9 林口站下車，抬頭就認得出來。</p>
-  <img src="img/v2/day.jpg" width="1448" height="1086" loading="lazy" decoding="async" alt="林口天際線中央的東森恩典大樓"></div></section>
 
 <section class="plans" id="plans"><div class="in"><h2>選一張適合你的卡</h2><p class="sub">費率永久鎖定，無需綁約，無需入會費。</p><div class="row" id="row"></div></div></section>
 
@@ -165,7 +152,7 @@ footer .in{border-top:1px solid #d6d6da;padding-top:18px}
 <script>
 const CONFIG={
   lineUrl:'#',      // LINE 或付款連結。三個版本請各用一條，才知道客人從哪一版來
-  tour:'tour3d.html?v=3', // 內嵌的 3D 場館，由 tools/build_tour3d.py 產生
+  tour:'tour_day.html?v=1', // 內嵌的白天 3D 場館，由 tools/build_tour_day.py 產生
   showOrig:true,    // 顯示原價
   draft:false        // 正式上線改 false，「待確認」會消失
 };
@@ -189,50 +176,42 @@ $('#ql').innerHTML=QA.map(q=>`<details${q[2]?' class="wait"':''}><summary><span>
 if(!CONFIG.draft){document.body.classList.remove('draft');$$('.wait').forEach(e=>e.remove())}
 $('#low').textContent=n(Math.min(...PLANS.map(p=>p.price)));
 
-/* 飛進場館：71 張預先算好的 3D 畫面，跟著捲動播放，手機不必即時運算 3D */
-const N=71,STOPS=5,cv=$('#cv'),g=cv.getContext('2d'),caps=$$('.cap'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let kind='',hi=[],lo=[],blob=[],asked=[],bmp=new Map(),busy=new Set(),cur=0,at=0,dir=1,drawn=-1,raf=0,W=0,H=0;
-const pad=i=>String(i).padStart(2,'0');
-// 小預覽圖先到，永遠不會空白；高畫質從客人正在看的位置開始下載
-function start(k){if(k===kind)return;kind=k;hi=[];lo=[];blob=[];asked=[];bmp.forEach(b=>b.close?.());bmp.clear();busy.clear();drawn=-1;const mine=k;
-  const next=()=>{if(kind!==mine)return;let i=-1,w=1e9;for(let j=0;j<N;j++)if(!asked[j]){const d=(j-at)*dir,c=d<0?-d*2.5:d;if(c<w){w=c;i=j}}if(i<0)return;asked[i]=1;fetch(`img/v3/${k}${pad(i)}.webp?v=3`).then(r=>r.ok?r.blob():null).then(b=>{if(kind!==mine)return;if(b){blob[i]=b;fill()}next()}).catch(next)};
-  const m=new Image();m.fetchPriority='high';m.onload=()=>{if(kind!==mine)return;hi[0]=m;kick()};m.src=`img/v3/${k}h0.webp?v=3`;
-  const small=j=>new Promise(ok=>{const m=new Image();m.onload=()=>{if(kind===mine){lo[j]=m;kick()}ok()};m.onerror=ok;m.src=`img/v3/l${k}${pad(j)}.jpg?v=3`});
-  const go=()=>Promise.all(Array.from({length:36},(_,j)=>small(j*2))).then(()=>{for(let j=0;j<6;j++)next()});m.decode().then(go,go)}
-// 在背景先解壓目前位置前後幾張，畫的時候就不會卡
-const open1=b=>self.createImageBitmap?createImageBitmap(b):new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src=URL.createObjectURL(b)});
-function fill(){const mine=kind;
-  for(const [i,b] of bmp)if(Math.abs(i-at)>9){b.close?.();bmp.delete(i)}
-  for(const o of [0,1,2,3,-1,4,5,-2,6,-3]){if(busy.size>=4)return;const i=at+o*dir;if(i<0||i>=N||!blob[i]||bmp.has(i)||busy.has(i))continue;
-    busy.add(i);open1(blob[i]).then(b=>{busy.delete(i);if(kind!==mine){b.close?.();return}bmp.set(i,b);kick();fill()},()=>busy.delete(i))}}
-function sharp(j){if(hi[j]!==undefined)return;hi[j]=null;const mine=kind,m=new Image();m.onload=()=>m.decode().catch(()=>{}).then(()=>{if(kind===mine){hi[j]=m;kick()}});m.src=`img/v3/${kind}h${j}.webp?v=3`}
-function fit(){const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,w<820?3:2);if(w===W&&h===H)return;W=w;H=h;cv.width=w*d;cv.height=h*d;drawn=-1;start(w/h<.95?'t':'w');kick()}
-const paint=m=>{const s=Math.max(cv.width/m.width,cv.height/m.height),w=m.width*s,h=m.height*s;g.imageSmoothingQuality='high';g.drawImage(m,(cv.width-w)/2,(cv.height-h)/2,w,h)};
-function draw(i){
-  if(i!==at){dir=i<at?-1:1;at=i;fill()}
-  // 停留點用高解析圖
-  if(i%14===0){const j=i/14;if(hi[j]){if(drawn!=='h'+j){drawn='h'+j;paint(hi[j])}return}sharp(j)}
-  let k=-1,best=99;for(const x of bmp.keys()){const d=Math.abs(x-i);if(d<best){best=d;k=x}}
-  if(best>2){let q=-1,b=99;lo.forEach((m,x)=>{const d=Math.abs(x-i);if(d<b){b=d;q=x}});if(q>=0&&b+1<best){if(drawn!=='l'+q){drawn='l'+q;paint(lo[q])}return}}
-  if(k<0){if(drawn===-1&&hi[0]){drawn='h0';paint(hi[0])}return}
-  if(k===drawn)return;drawn=k;paint(bmp.get(k))}
-const fly=$('#fly'),hero=$('#hero'),cue=$('#cue'),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const target=()=>clamp(-fly.getBoundingClientRect().top/(fly.offsetHeight-innerHeight),0,1)*STOPS;
+/* 首頁：大樓照片 → 推近 5 樓 → 化成可以自己走的 3D，全部在同一個畫面 */
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,END=2.1,stage=$('.stage'),live=$('#live'),say3=$('#say3');let cur=0,raf=0,W=0,H=0,port=false,inside=false,shown=null;
+const fly=$('#fly'),hero=$('#hero'),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+/* 封面照片的位置：整棟大樓和 5 樓都要看得到。座標以照片 1897×1414 為準 */
+const cov=$('#cov'),ph=$('#ph'),pi=$('#pi'),tag=$('#tag'),P5=[883,1110],sm=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};let L0={s:1,x:0,y:0,x0:0,x1:1897};
+function fit(){const w=stage.clientWidth,h=stage.clientHeight;if(w===W&&h===H)return;W=w;H=h;place();kick()}
+function place(){const tall=/tower_t/.test(pi.currentSrc);port=W/H<.95;ph.classList.toggle('t',tall);ph.classList.toggle('p',port);const x0=tall?363:0,x1=tall?1483:1897;let s,x,y;
+  if(port){const T=hero.offsetTop+hero.offsetHeight+18;s=Math.max(W/(x1-x0),(H-T)/1254);x=clamp(W/2-883*s,W-x1*s,-x0*s);y=H-1414*s}
+  else{s=Math.max(W/1897,H/1414);x=clamp(W*.56-883*s,W-1897*s,0);y=clamp(Math.min(72-160*s,H*.9-1110*s),H-1414*s,0)}
+  L0={s,x:x+P5[0]*s,y:y+P5[1]*s,port,x0,x1}}
+function cover(){const o=1-sm(.95,1.42,cur);cov.style.opacity=o;cov.style.visibility=o?'visible':'hidden';if(!o)return;
+  const z=sm(.06,1.35,cur),s1=(L0.port?.95:.66)*W/327,s=L0.s*Math.pow(s1/L0.s,z),x=L0.x+(W*.5-L0.x)*z,y=L0.y+(H*.6-L0.y)*z;
+  const px=clamp(x-P5[0]*s,W-L0.x1*s,-L0.x0*s),py=Math.max(y-P5[1]*s,H-1414*s),fx=px+P5[0]*s,fy=py+P5[1]*s;  // 照片永遠蓋滿，不露邊
+  ph.style.transform=`translate(${px}px,${py}px) scale(${s})`;
+  tag.style.transform=`translate(${L0.port?fx-tag.offsetWidth/2:Math.min(fx+163*s+12,W-tag.offsetWidth-12)}px,${L0.port?fy+56*s+12:fy-40*s-tag.offsetHeight/2}px)`;tag.style.opacity=1-sm(.7,1,cur)}
+const target=()=>clamp(-fly.getBoundingClientRect().top/(fly.offsetHeight-innerHeight),0,1)*END;
 function step(){raf=0;const t=target();cur+=(t-cur)*(still?1:.18);if(Math.abs(t-cur)<.002)cur=t;
-  const u=still?Math.round(cur):cur;const s0=Math.round(u);draw(Math.abs(u-s0)<.07?s0*14:Math.round(u*(N-1)/STOPS));
-  const h=clamp(1-cur*3.4,0,1);hero.style.opacity=h;hero.style.transform=`translateY(${(h-1)*40}px)`;hero.style.visibility=h?'visible':'hidden';cue.style.opacity=clamp(1-cur*7,0,1);
-  caps.forEach((c,i)=>{const d=Math.abs(cur-i-1),o=clamp((.36-d)*7,0,1);c.style.opacity=o;c.style.visibility=o?'visible':'hidden';c.style.transform=`translateY(${(1-o)*18}px)`});
+  cover();
+  const h=clamp(1-cur*2.8,0,1);hero.style.opacity=h;cov.style.setProperty('--h',h);hero.style.transform=`translateY(${(h-1)*40}px)`;hero.style.visibility=h?'visible':'hidden';
+  const q=inside?0:sm(1.3,1.5,cur);say3.style.opacity=q;say3.style.transform=`translateY(${(1-q)*18}px)`;
+  tell(cur>.9);
   if(cur!==t)kick()}
 const kick=()=>{raf||(raf=requestAnimationFrame(step))};
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',fit);fit();
+pi.addEventListener('load',()=>{place();kick()});
 
-// 可操作的 3D：滑到這一段、手停下來才載入，載好前先看夜景圖
-const live=$('#live');let near=false,tid=0;
-const load3d=()=>{if(!near||live.querySelector('iframe'))return;const f=document.createElement('iframe');f.src=CONFIG.tour;f.title='林口館 5 樓 3D 場館，可拖曳轉動或點選區域';live.append(f)};
-const soon=()=>{clearTimeout(tid);tid=setTimeout(load3d,220)};
-new IntersectionObserver(e=>{near=e[e.length-1].isIntersecting;if(near)soon()},{rootMargin:'15% 0px'}).observe(live);
-addEventListener('scroll',()=>{if(near)soon()},{passive:true});
-addEventListener('message',e=>{if(e.data==='tour-ready'&&e.origin===location.origin)live.classList.add('on')});
+// 開始往下滑、手停一下就先載入 3D；還沒滑到時不運算，省電不發燙
+let frame=null,tid=0;
+function tell(on){if(!frame||shown===on||!live.classList.contains('on'))return;shown=on;frame.contentWindow.postMessage('show:'+(on?1:0),location.origin)}
+const load3d=()=>{if(frame||target()<.12)return;frame=document.createElement('iframe');frame.src=CONFIG.tour;frame.title='林口館 5 樓 3D 場館，可拖曳轉動或點選區域';live.append(frame)};
+const soon=()=>{if(frame)return;clearTimeout(tid);tid=setTimeout(load3d,160)};
+addEventListener('scroll',soon,{passive:true});soon();
+addEventListener('message',e=>{if(e.origin!==location.origin)return;
+  if(e.data==='tour-ready'){live.classList.add('on');shown=null;tell(cur>.9)}
+  if(e.data==='tour-in'||e.data==='tour-out'){inside=e.data==='tour-in';say3.style.transition='opacity .25s';kick()}});
+$('#to3d').onclick=e=>{e.preventDefault();scrollTo({top:fly.offsetTop+(fly.offsetHeight-innerHeight)*1.6/END,behavior:still?'auto':'smooth'})};
 let tm;$$('[data-cta]').forEach(a=>{if(CONFIG.lineUrl!=='#'){a.href=CONFIG.lineUrl;return}
   a.addEventListener('click',e=>{e.preventDefault();$('#say').textContent='示範頁：正式版會開啟 LINE 付款';$('#say').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('#say').classList.remove('on'),2200)})});
 </script>
