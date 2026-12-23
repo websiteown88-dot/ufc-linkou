@@ -55,22 +55,19 @@ h1{font-size:clamp(52px,8vw,128px);line-height:1.08}h1 span{display:block}
 .warm{padding:clamp(72px,10vw,150px) var(--gut) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(24px,5vw,80px);align-items:end}
 .warm img{width:100%;height:auto}
 
-/* 大樓 → 5 樓 → 可操作 3D */
+/* 大樓 → 5 樓 → 自動環繞（影片，不能操作，手指滑過就是捲頁） */
 .walk{margin-top:clamp(72px,10vw,150px);height:460vh;background:#0c1127;color:#fff}
 .live{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .live>*{position:absolute}
 #ph{inset:0;width:100%;height:100%;object-fit:cover}
 #fl{inset:0;width:100%;height:100%}
-#go{left:50%;bottom:calc(34px + env(safe-area-inset-bottom,0px));translate:-50% 0;border:0;background:#fff;color:#0a0c0f;font:700 17px/1 var(--sans);padding:18px 28px;display:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;touch-action:manipulation}
-#live.touch #go{display:block}.live.end #go{opacity:1;visibility:visible}.live.on #go{opacity:0;visibility:hidden}#go:active{background:#d9dee3}
-.live iframe{inset:0;width:100%;height:100%;border:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
-.live.on iframe{opacity:1;visibility:visible}
+#orb{inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .6s}.live.on #orb{opacity:1}
 #tag{left:0;top:0;background:var(--red);color:#fff;font:900 24px/1 var(--sans);padding:10px 14px;white-space:nowrap;will-change:transform}
 .say{left:var(--gut);top:clamp(28px,7svh,72px);max-width:min(620px,100% - var(--gut)*2);pointer-events:none;opacity:0}
 .say h2{font-size:clamp(34px,4.6vw,72px)}.say p{margin-top:12px;max-width:26em;line-height:1.6}
 #s1,#s2{background:#0c1127;padding:22px 28px 24px;left:0;top:auto;bottom:0;max-width:none}
 #s1 h2,#s2 h2{font-size:clamp(30px,3.6vw,56px)}
-#s3{transition:visibility .2s}.live.in #s3{visibility:hidden}#s3{top:clamp(18px,3.4svh,34px)}#s3 h2{font-size:clamp(26px,2.6vw,40px)}#s3 p{margin-top:4px;font-size:15px}
+#s3{top:clamp(18px,3.4svh,34px)}#s3 h2{font-size:clamp(26px,2.6vw,40px)}#s3 p{margin-top:4px;font-size:15px}
 
 /* 方案：三格窗 */
 .plans{padding:clamp(80px,10vw,150px) var(--gut) 0}
@@ -148,7 +145,7 @@ footer{background:var(--frame);color:#b4bcc4;font-size:14px;padding:32px var(--g
 
 <section class="run">
   <div class="t"><h2><span>真正的八角籠，</span><span>就在 5 樓</span></h2><p class="sub">想學格鬥、想流汗，或只是想動一動，都從這裡開始。</p></div>
-  <picture><source media="(max-width:820px)" srcset="img/v4/ai/cage_t_1440.webp" width="1440" height="1800"><img srcset="img/v4/ai/cage_w_1600.webp 1600w, img/v4/ai/cage_w_2880.webp 2880w" sizes="100vw" src="img/v4/ai/cage_w_1600.webp" width="2880" height="1620" loading="lazy" decoding="async" alt="落地窗前的八角籠，窗外是公園和大樓（情境示意）"></picture><span class="src">AI 情境示意圖</span>
+  <picture><source media="(max-width:820px)" srcset="img/v4/ai/octagon_t_1440.webp" width="1440" height="1800"><img srcset="img/v4/ai/octagon_w_1600.webp 1600w, img/v4/ai/octagon_w_2880.webp 2880w" sizes="100vw" src="img/v4/ai/octagon_w_1600.webp" width="2880" height="1620" loading="lazy" decoding="async" alt="站在八角籠裡看向落地窗，黑色檯面印著 UFC GYM TAIWAN（情境示意）"></picture><span class="src">AI 情境示意圖</span>
 </section>
 
 <section class="warm">
@@ -159,11 +156,11 @@ footer{background:var(--frame);color:#b4bcc4;font-size:14px;padding:32px var(--g
 <section class="walk" id="walk"><div class="live" id="live">
   <img id="ph" src="img/hero_d.jpg" width="2000" height="1137" loading="lazy" decoding="async" alt="東森恩典大樓外觀，左半是夜景、右半是白天">
   <canvas id="fl" role="img" aria-label="鏡頭推近東森恩典大樓，上方樓層升起，露出 5 樓的健身房"></canvas>
+  <video id="orb" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
   <div id="tag" aria-hidden="true">5 樓</div>
   <div class="say" id="s1"><h2>就在這棟大樓的 5 樓</h2><p>東森恩典大樓，林口的新地標。</p></div>
   <div class="say" id="s2"><h2>打開 5 樓</h2></div>
-  <div class="say" id="s3"><h2>走進去看看</h2><p>轉動、放大，或點一個區域直接走過去。</p></div>
-  <button id="go" type="button">點一下，開始走</button>
+  <div class="say" id="s3"><h2>整層，都是你的健身房</h2><p>3D 示意，實際配置以現場為準。</p></div>
 </div></section>
 
 <section class="plans" id="plans"><h2><span>今天鎖定的費率，</span><span>就是你永久的費率</span></h2><p class="sub">無需綁約，無需入會費。</p><div class="win" id="win"></div></section>
@@ -183,7 +180,6 @@ footer{background:var(--frame);color:#b4bcc4;font-size:14px;padding:32px var(--g
 <script>
 const CONFIG={
   lineUrl:'#',      // LINE 或付款連結。三個版本請各用一條，才知道客人從哪一版來
-  tour:'tour5f.html?v=2',
   showOrig:true,
   draft:false        // 正式上線改 false，「待確認」會消失
 };
@@ -205,14 +201,13 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],n=x
 $('#win').innerHTML=PLANS.map(p=>`<article class="pane" style="--c:${p.c}"><div class="n">${p.name}</div><h3>${p.t}</h3><div class="p"><strong>${n(p.price)}</strong>元／月</div>${CONFIG.showOrig?`<div class="o">原價 <s>${n(p.orig)} 元</s><b>每月省 ${n(p.orig-p.price)} 元</b></div>`:''}<ul>${[...p.li,'每次來都有毛巾和置物櫃'].map((l,i)=>`<li${i===0&&p.li.length>1?' class="k"':''}>${l}</li>`).join('')}</ul><a class="btn" data-cta href="#">鎖定${p.name}費率</a></article>`).join('');
 $('#ql').innerHTML=QA.map(q=>`<details${q[2]?' class="wait"':''}><summary><span>${q[0]}${q[2]?`<i class="tbc">${q[2]}</i>`:''}</span></summary><p>${q[1]||'答案確認後補上。'}</p></details>`).join('');
 if(!CONFIG.draft){document.body.classList.remove('draft');$$('.wait').forEach(e=>e.remove())}
-/* 大樓 → 5 樓：照片和 81 張預算 3D 畫面都畫在同一張 canvas。相鄰畫面會融接，速度前後接續；手機點了才載入 3D，滑動時不會被卡住 */
-const live=$('#live'),walk=$('#walk'),fl=$('#fl'),g=fl.getContext('2d',{alpha:true}),tag=$('#tag'),go=$('#go'),S=[$('#s1'),$('#s2'),$('#s3')],still=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches;
-live.classList.toggle('touch',touch);
-const N=81,DIR='img/v4/fly2/',A=.4,B=.8,NEAR=touch?5:8,P5=[1009,871],BAND=[[915,884],[1103,836],[1103,857],[915,907]],OV=1.35,TAU=touch?70:95;
+/* 大樓 → 5 樓：照片和 81 張預算 3D 畫面都畫在同一張 canvas。相鄰畫面會融接，速度前後接續；到 5 樓後接一支自動環繞的影片 */
+const live=$('#live'),walk=$('#walk'),fl=$('#fl'),g=fl.getContext('2d',{alpha:true}),tag=$('#tag'),orb=$('#orb'),S=[$('#s1'),$('#s2'),$('#s3')],still=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches;
+const N=81,DIR='img/v4/fly2/',ORB='img/v4/orbit/',A=.4,B=.8,NEAR=touch?5:8,P5=[1009,871],BAND=[[915,884],[1103,836],[1103,857],[915,907]],OV=1.35,SPR=touch?.027:.018;let vel=0,idle=0;
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)},pad=i=>String(i).padStart(2,'0');
 const ein=x=>{x=clamp(x);return (x<.5?x*x:x-.25)/.75};                   // 慢慢起步，之後等速
 const FR={w:[1920,1080,437],t:[810,1620,560]};                             // 畫面寬、高、第一格對應照片的高度
-let W=0,H=0,D=1,K='',gen=0,photo=null,lead=null,end=null,blobs=[],bm=new Map(),busy=new Set(),started=false,ready=false,cur=-1,last=0,raf=0,tid=0,tw=0,th=0,dir=1;
+let W=0,H=0,D=1,K='',gen=0,photo=null,lead=null,end=null,blobs=[],bm=new Map(),busy=new Set(),started=false,cur=-1,last=0,raf=0,tw=0,th=0,dir=1;
 const bit=async u=>createImageBitmap(await(await fetch(u)).blob());
 const at=()=>clamp((cur-A)/(B-A))*(N-1);
 async function load(){const my=++gen,k=K;bm.forEach(b=>b.close());bm.clear();busy.clear();blobs=[];lead=end=null;
@@ -220,7 +215,7 @@ async function load(){const my=++gen,k=K;bm.forEach(b=>b.close());bm.clear();bus
   bit(`${DIR}${k}in.webp`).then(b=>{if(my===gen){lead=b;kick()}},()=>{});
   const o=[];for(const s of [10,5,2,1])for(let i=0;i<N;i+=s)if(!o.includes(i))o.push(i);
   let q=0;const next=async()=>{while(my===gen&&q<o.length){const i=o[q++];try{const b=await(await fetch(`${DIR}${k}${pad(i)}.webp`)).blob();if(my===gen){blobs[i]=b;fill()}}catch(e){}}};
-  await Promise.all([next(),next(),next(),next()]);if(my===gen)bit(`${DIR}${k}end.webp`).then(b=>{if(my===gen){end=b;kick()}},()=>{})}
+  await Promise.all([next(),next(),next(),next()]);if(my===gen)bit(`${DIR}${k}end.webp`).then(b=>{if(my===gen){end=b;kick()}},()=>{});if(my===gen&&!still){orb.src=`${ORB}${k}.mp4`;orb.preload='auto';play()}}
 /* 只留附近的畫面在記憶體，另外每 10 張固定留一張，快速滑動時也有得畫 */
 function fill(){const c=at(),keep=i=>i%10===0||Math.abs(i-c)<=NEAR+3;bm.forEach((b,i)=>{if(!keep(i)){b.close();bm.delete(i)}});
   while(busy.size<3){let best=-1,bd=1e9;for(let i=0;i<N;i++){if(!blobs[i]||bm.has(i)||busy.has(i))continue;const d=(i-c)*dir,near=Math.abs(i-c)<=NEAR;if(!near&&i%10)continue;const w=near?(d>=0?d:-d*1.6):100+Math.abs(d);if(w<bd){bd=w;best=i}}
@@ -231,8 +226,11 @@ function put(m,al,z=1,x=W/2,y=H/2){const s=Math.max(W/m.width,H/m.height)*z*D,w=
 function frames(x){const a=Math.floor(x),f=x-a;if(x>=N-1.001&&end){put(end,1);return}
   if(bm.has(a)&&(f<.01||bm.has(a+1))){put(bm.get(a),1);if(f>=.01)put(bm.get(a+1),f);return}
   let lo=-1,hi=-1;bm.forEach((_,i)=>{if(i<=x&&i>lo)lo=i;if(i>=x&&(hi<0||i<hi))hi=i});if(lo<0)lo=hi;if(hi<0)hi=lo;if(lo<0)return;put(bm.get(lo),1);if(hi>lo)put(bm.get(hi),(x-lo)/(hi-lo))}
-const goal=()=>{const t=clamp(-walk.getBoundingClientRect().top/(walk.offsetHeight-H));return t>A&&t<B?A+Math.round((t-A)/(B-A)*(N-1))/(N-1)*(B-A):t};
-function step(now){raf=0;const t=goal(),dt=Math.min(50,now-last||16);last=now;if(cur<0||still)cur=t;if(t!==cur)dir=t>cur?1:-1;cur+=(t-cur)*(1-Math.exp(-dt/TAU));if(Math.abs(t-cur)<.0004)cur=t;
+const goal=()=>{const t=clamp(-walk.getBoundingClientRect().top/(walk.offsetHeight-H));return idle&&t>A&&t<B?A+Math.round((t-A)/(B-A)*(N-1))/(N-1)*(B-A):t};   // 停下來才對齊到整張，滑動中不分格
+let idt=0;const moved=()=>{idle=0;clearTimeout(idt);idt=setTimeout(()=>{idle=1;if(started)kick()},160)};
+function step(now){raf=0;const t=goal(),dt=Math.min(50,now-last||16);last=now;if(cur<0||still){cur=t;vel=0}if(t!==cur)dir=t>cur?1:-1;
+  /* 臨界阻尼彈簧：起步、停下都有漸進，不會一格一頓，也不會衝過頭 */
+  {const x=cur-t,e=Math.exp(-SPR*dt),n=(vel+SPR*x)*dt;cur=t+(x+n)*e;vel=(vel-SPR*n)*e;if(Math.abs(cur-t)<.0003&&Math.abs(vel)<.00001){cur=t;vel=0}}
   const [fw,fh,hv]=FR[K],z=ein((cur-.02)/(A-.02)),s0=Math.max(W/2000,H/1137),s1=Math.max(W/fw,H/fh)*fh/hv,s=s0*Math.pow(s1/s0,z),c=1-sm(.02,.31,cur);
   const px=W/2+(P5[0]-1000)*s0*c,py=H/2+(P5[1]-568.5)*s0*c,f=sm(.315,A,cur);
   if(cur<A){if(photo){g.drawImage(photo,(px-P5[0]*s)*D,(py-P5[1]*s)*D,2000*s*D,1137*s*D);
@@ -242,16 +240,17 @@ function step(now){raf=0;const t=goal(),dt=Math.min(50,now-last||16);last=now;if
   fill();
   tag.style.transform=`translate3d(${Math.min(px+100*s+12,W-tw-10)}px,${py-th/2}px,0)`;tag.style.opacity=1-sm(.4,.46,cur);
   S[0].style.opacity=1-sm(.12,.2,cur);S[1].style.opacity=Math.min(sm(.46,.52,cur),1-sm(.68,.74,cur));S[2].style.opacity=sm(.78,.83,cur);
-  live.classList.toggle('end',cur>.79);live.classList.toggle('on',ready&&cur>.795);
-  if(cur!==t)kick();else if(cur>=B){clearTimeout(tid);tid=setTimeout(load3d,350)}}
+  live.classList.toggle('end',cur>.79);play();
+  if(cur!==t)kick()}
 const kick=()=>{raf||(raf=requestAnimationFrame(step))};
-/* 可操作的 3D：電腦等推近播完、停下來才載入；手機點按鈕才載入 */
-function open3d(){if(live.querySelector('iframe'))return;const f=document.createElement('iframe');f.src=CONFIG.tour;f.title='林口館 5 樓 3D 場館，可拖曳轉動或點選區域';S[2].before(f)}
-const load3d=()=>{if(!touch&&cur>=B&&goal()<1)open3d()};
-go.onclick=()=>{go.textContent='3D 載入中…';setTimeout(open3d,60)};
+/* 到 5 樓才播；離開畫面就停。第一格和推近的最後一格相同，所以從頭接上 */
+let inView=false,want=false;
+function play(){const w=inView&&cur>=B-.002&&!!orb.getAttribute('src');if(w===want)return;want=w;
+  if(w){if(!live.classList.contains('on')&&orb.currentTime)orb.currentTime=0;orb.play().catch(()=>{want=false})}else{orb.pause();if(cur<B-.002)live.classList.remove('on')}}
+orb.addEventListener('playing',()=>{if(want)live.classList.add('on')});
+new IntersectionObserver(e=>{inView=e[e.length-1].isIntersecting;play()}).observe(live);
 new IntersectionObserver((e,o)=>{if(e[e.length-1].isIntersecting){started=true;o.disconnect();load()}},{rootMargin:'150% 0px'}).observe(walk);
-addEventListener('scroll',()=>{if(!started)return;kick();clearTimeout(tid);tid=setTimeout(load3d,350)},{passive:true});addEventListener('resize',fit);fit();document.fonts.ready.then(()=>{tw=tag.offsetWidth;th=tag.offsetHeight;kick()});
-addEventListener('message',e=>{if(e.data==='tour-ready'&&e.origin===location.origin){ready=true;const d=live.querySelector('iframe').contentDocument,b=d.body;if(touch)d.getElementById('gate').click();kick();new MutationObserver(()=>live.classList.toggle('in',b.classList.contains('in'))).observe(b,{attributes:true,attributeFilter:['class']})}});
+addEventListener('scroll',()=>{moved();if(started)kick()},{passive:true});addEventListener('resize',fit);fit();document.fonts.ready.then(()=>{tw=tag.offsetWidth;th=tag.offsetHeight;kick()});
 /* 看不到主按鈕時才出現底部結帳列；看 3D 和方案時不擋畫面 */
 const seen=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));$('#bar').classList.toggle('on',!seen.size)});
 [...$$('[data-main]'),live,$('#win')].forEach(b=>io.observe(b));
