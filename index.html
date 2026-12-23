@@ -21,12 +21,10 @@ img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .mono{font-family:var(--mono);letter-spacing:.12em}
 .wrap{width:min(1120px,100% - 40px);margin:0 auto}
-/* 雜訊與掃描線 */
-body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.06;background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
 
 /* ---------- 頂部列 ---------- */
 #nav{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + var(--sat)) 20px 12px;transition:background .3s,backdrop-filter .3s}
-#nav.solid{background:rgba(5,5,7,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+#nav.solid{background:rgba(5,5,7,.95);border-bottom:1px solid var(--line)}
 #nav .logo{display:flex;align-items:center;gap:10px}
 #nav .logo img{height:22px}
 #nav .logo span{font-family:var(--mono);font-size:10.5px;color:var(--mut);letter-spacing:.2em;border-left:1px solid var(--line);padding-left:10px}
@@ -318,7 +316,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 calc(110px + var(--sab));
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 /* 手機底部固定 CTA */
-#dock{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--sab));z-index:60;display:none;align-items:center;gap:12px;background:rgba(12,12,16,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:10px 10px 10px 16px;transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#dock{position:fixed;left:12px;right:12px;bottom:calc(12px + var(--sab));z-index:60;display:none;align-items:center;gap:12px;background:rgba(12,12,16,.97);border:1px solid var(--line);border-radius:18px;padding:10px 10px 10px 16px;transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 #dock.on{transform:none}
 #dock .d{flex:1;line-height:1.25}
 #dock .d b{display:block;font-size:14px}#dock .d span{font-size:11.5px;color:var(--mut)}
@@ -338,6 +336,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(max-width:760px){.steps{gap:10px}.step{display:grid;grid-template-columns:62px 1fr;align-items:center;padding:16px 18px}.step .n{font-size:40px;grid-row:span 2}.step h4{margin:0 0 2px}}
 #final .tourLink{display:inline-block;margin-top:18px;font-size:14px;color:var(--mut);text-decoration:underline;text-underline-offset:4px}
 #final .tourLink:hover{color:#fff}
+
+/* ---------- 封面：和第三版同一套 enter5f.js ---------- */
+#nav{transition:background .3s,backdrop-filter .3s,transform .3s}.in3d #nav{transform:translateY(-110%)}.in3d #dock{transform:translateY(140%)!important}
+#ehero{background:linear-gradient(90deg,rgba(6,10,32,.62),rgba(6,10,32,.3) 36%,rgba(6,10,32,0) 47%)}
+#h1:before{display:none}
+/* 封面文字移到夜景那一側，照片不用再壓暗 */
+#h1{top:50%;transform:translateY(-50%);left:0;right:auto;width:46.5%;padding:0 clamp(18px,3vw,56px);text-align:center}
+#h1 .heroLogo{width:min(30vw,430px)}#h1 .headline{font-size:clamp(28px,3.5vw,56px);letter-spacing:.03em;white-space:nowrap}
+#scrollHint{display:none}#h1 p.loc{font-family:inherit;font-weight:700;font-size:clamp(13px,1.2vw,17px);letter-spacing:.08em;color:#fff}
+#h1 .pills{letter-spacing:.04em;color:#fff;font-weight:700;font-size:clamp(14px,1.35vw,20px)}
+@media(max-aspect-ratio:1/1){#ehero{background:linear-gradient(180deg,rgba(6,10,32,.7),rgba(6,10,32,.52) 36%,rgba(6,10,32,0) 54%)}#h1{top:calc(66px + var(--sat));transform:none;width:100%}#h1 .heroLogo{width:min(56vw,300px);margin-bottom:12px}#h1 p.loc{margin-bottom:12px}#h1 .headline{font-size:clamp(28px,8vw,56px)}#h1 .pills{margin:12px auto 18px;font-size:clamp(14px,3.8vw,20px)}#scrollHint{display:none}}
+#toCard{right:clamp(14px,2.4vw,36px);top:clamp(12px,3svh,30px);z-index:4;border:0;border-radius:999px;background:#c8102e;color:#fff;font:700 15px/1 "Noto Sans TC",sans-serif;padding:14px 20px;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;touch-action:manipulation}
+.live.end #toCard{opacity:1;visibility:visible}#toCard:active{background:#9d0c24}#toCard:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-aspect-ratio:1/1){#toCard{top:calc(12px + var(--sat));padding:12px 18px}#nav:not(.solid){background:linear-gradient(180deg,rgba(6,10,32,.78),rgba(6,10,32,.5) 60%,rgba(6,10,32,0));padding-bottom:26px}#nav .logo span{font-size:12px;letter-spacing:.12em;color:#fff}}
+@media(max-width:480px){#cmpList .cC{white-space:nowrap;font-size:13.5px;letter-spacing:0}}
+.lead,.sec p{text-wrap:pretty}
+.perks b{display:block;font-weight:900;font-size:clamp(20px,1.7vw,24px);line-height:1.35}.perks b em{font-style:normal;color:#ff4a57;font-size:1.25em}.perks li:before{margin-top:12px!important}.perks .fee{font-size:17px;color:#e9e9ee;margin:2px 0}.perks .fee s{color:#b4b4bd;text-decoration:line-through 2px #ff4a57;margin:0 4px}.perks .fee strong{color:#fff;font-weight:900;font-size:1.25em}
 </style>
 </head>
 <body class="draft">
@@ -348,16 +363,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </header>
 
 <!-- ============ 開場 ============ -->
-<section id="hero">
-  <div class="stage" id="top">
-    <div id="tower"></div>
-    <div class="vig"></div>
-    <div id="reticle"><i></i><i></i><i></i><i></i><b>5F · UFC GYM</b></div>
-    <div id="floor"><img id="floorImg" alt="UFC GYM 林口館 5F 整層配置" draggable="false"><div class="scan" id="scan"></div><div class="spinHint" id="spinHint">👆 上下左右拖曳・雙指縮放</div></div>
-    <div class="hcopy" id="h25"><span class="tag">5F · FLOOR MAP</span></div>
-    <button type="button" id="nextHint" aria-label="往下看 100 元創始方案"><span class="nt">逛完了？往下滑</span><span class="ns">看 100 元創始方案</span><span class="chev"><i></i><i></i></span></button>
-    <div class="hud br" id="hudAlt">ALT 000M<br>FLOOR --</div>
-
+<section class="walk" id="walk" data-base="v3/"><span id="top"></span>
+  <div id="ehero">
     <div class="hcopy" id="h1">
       <img class="heroLogo" src="assets/logo-redwhite.png" alt="UFC GYM TAIWAN">
       <p class="loc">東森恩典大樓 GRACE TOWER 5F</p>
@@ -366,10 +373,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="pills"><span>費率永久鎖定</span><span>無需綁約</span><span>無需入會費</span></div>
       <a class="btn" data-cta href="#">100 元鎖定創始資格</a>
     </div>
-    <div class="hcopy" id="h2"><span class="tag">TARGET LOCKED</span><h2>直上 5樓</h2></div>
-    <div id="scrollHint">SCROLL</div>
   </div>
 </section>
+<script src="enter5f_auto.js?v=3"></script>
+<script>
+{const b=document.createElement('button');b.id='toCard';b.type='button';b.textContent='看 100 元方案 ↓';document.querySelector('#live').append(b);
+ b.onclick=()=>document.querySelector('#card').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+</script>
 
 <!-- ============ 100 元＝創始身分 ============ -->
 <section id="card" class="sec">
@@ -379,10 +389,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h2 class="h rv">成為林口館<br>創始會員</h2>
       <p class="lead rv">100 元保留席位，鎖定你的創始費率。</p>
       <ul class="perks rv">
-        <li><span>鎖定第一波創始費率<small>訂閱期間月費不調漲</small></span></li>
-        <li><span>全新型態月費，不需要綁約<small>訂閱制，自由自在地使用</small></span></li>
-        <li><span>送一對一教練課 1 堂<small>完成 100 元登記，即享有資格</small></span></li>
-      <li><span>首批創始會員身分<small>只有你有的尊榮</small></span></li>
+        <li><span><b>第一年至少省 <em id="saveMin">12,000</em> 元</b><small class="fee">入會費 <s>2,000</s> <strong>0 元</strong></small><small>月費鎖定創始價，訂閱期間不調漲</small></span></li>
+        <li><span><b>提供大毛巾</b><small>每次來運動都有，不用自己帶</small></span></li>
+        <li><span><b>專屬個人置物櫃</b><small>每次來運動，都有自己的位置放東西</small></span></li>
+        <li><span><b>專屬不綁約</b><small>訂閱制，自由自在地使用</small></span></li>
+        <li><span><b>送一對一教練課 1 堂</b><small>完成 100 元登記，即享有資格</small></span></li>
       </ul>
     </div>
     <div class="cardWrap rv">
@@ -469,7 +480,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2 class="h">創始會員<br>從你開始</h2>
     <p class="lead" style="margin:0 auto">第一波 100 席，額滿即截止。</p>
     <div class="row"><a class="btn" data-cta href="#">100 元鎖定創始資格</a></div>
-    <a class="tourLink" id="tourBtn" href="#" target="_blank" rel="noopener">想先逛逛？3D 參觀場館 →</a>
     <p class="addr">東森恩典大樓 GRACE TOWER 5F｜機場捷運 A9 林口站</p>
   </div>
 </section>
@@ -507,6 +517,9 @@ const PLANS=[
  {k:'BLUE',name:'藍卡',c:'#3b82f6',price:1750,orig:2600,who:'每週約 1 堂課',items:['全時段場地使用','每次運動專屬毛巾','專屬置物櫃',],hl:['專屬團課','每月可選',5],hot:true},
  {k:'RED',name:'紅卡',c:'#ff2a3f',price:2000,orig:2900,who:'每週約 2 堂課',items:['全時段場地使用','每次運動專屬毛巾','專屬置物櫃',],hl:['專屬團課','每月可選',8]}
 ];
+// 「第一年至少省」＝入會費 2,000（創始會員免收）＋三張卡中省最少的那張 ×12，取到千位；改價格會自動跟著變
+const JOIN_FEE=2000;
+document.getElementById('saveMin').textContent=(Math.floor((JOIN_FEE+Math.min(...PLANS.map(p=>p.orig-p.price))*12)/1000)*1000).toLocaleString('en-US');
 // 第一次來也安心：[標題, 說明, 待確認內容]
 const EASE=[
  ['創始會員，送一對一教練課 1 堂','完成 100 元登記就享有。教練只帶你一個人，從認識器材開始。',''],
@@ -525,7 +538,6 @@ const FAQ=[
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 if(!CONFIG.draft)document.body.classList.remove('draft');
 // 連結
-$('#tourBtn').href=CONFIG.tourUrl;
 // 場館影片：滑到才載入播放，離開畫面就暫停；手機用小檔
 {const v=$('#fvid'),pb=$('#fPlay'),sb=$('#fSnd'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData);
  let stopped=calm;
@@ -535,7 +547,6 @@ $('#tourBtn').href=CONFIG.tourUrl;
  v.onclick=()=>{if(v.paused){stopped=false;go()}else{stopped=true;v.pause();pb.hidden=false}};
  sb.onclick=()=>{v.muted=!v.muted;sb.textContent=v.muted?'開啟聲音':'關閉聲音';sb.setAttribute('aria-pressed',String(!v.muted));if(v.paused){stopped=false;go()}};
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!stopped)go()}else v.pause()}),{threshold:.35}).observe(v)}
-$('#nextHint').addEventListener('click',()=>{const c=$('#card');scrollTo({top:c.getBoundingClientRect().top+scrollY-20,behavior:'smooth'})});
 $$('[data-cta]').forEach(a=>{a.href=CONFIG.lineUrl;if(CONFIG.lineUrl!=='#'){a.target='_blank';a.rel='noopener'}});
 // 輸入名字 → 即時刻在創始卡上（只存在這支手機，正式資料在付款時填）
 (function(){const inp=$('#nameIn'),nm=$('#cardName'),DEF='LINKOU 5F';let tm;
@@ -544,42 +555,6 @@ $$('[data-cta]').forEach(a=>{a.href=CONFIG.lineUrl;if(CONFIG.lineUrl!=='#'){a.ta
   inp.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{show(inp.value);try{localStorage.setItem('ufcName',inp.value.trim())}catch(e){}},120)});
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();inp.blur();$('#nameCta').click()}});
 })();
-// ---------- 5F 360° 剖面圖：捲動時自己轉一點，手指左右拖曳可以轉一整圈 ----------
-const SP=CONFIG.spin,fl=$('#floor'),fImg=$('#floorImg');
-const frames=[...Array(SP.n)].map((_,i)=>SP.dir+'f'+String(i).padStart(2,'0')+'.jpg');
-fImg.src=frames[0];
-let spinLoaded=false;function loadSpin(){if(spinLoaded)return;spinLoaded=true;frames.forEach(u=>{const im=new Image();im.decoding='async';im.src=u})}
-const FL={labs:SP.names.map((k,i)=>{const d=document.createElement('div');d.className='fl'+(k==='八角籠'?' oct':'');d.textContent=k;fl.appendChild(d);return d})};
-let userDeg=0,userEl=50,velE=0,lastY=0,scrollDeg=0,vel=0,dragging=false,lastX=0,lastT=0,curF=-1,touched=false;
-function showSpin(){const deg=scrollDeg+userDeg;
-  if(window.__S3){const P=window.__S3(deg,userEl,window.__zoom);if(P)P.forEach(([x,y,hid],i)=>{const d=FL.labs[i];d.style.left=x+'%';d.style.top=y+'%';d.style.visibility=(x<3||x>97||y<3||y>97)?'hidden':'';d.classList.toggle('behind',!!hid)});return}
-  const f=((Math.round(deg/(360/SP.n))%SP.n)+SP.n)%SP.n;if(f===curF)return;curF=f;
-  fImg.src=frames[f];SP.labs[f].forEach(([x,y],i)=>{const d=FL.labs[i];d.style.left=x+'%';d.style.top=y+'%'})}
-window.__showSpin=()=>{curF=-1;showSpin()};
-function setFloor(){const vw=innerWidth,vh=innerHeight,sz=Math.min(vw*.98,vh*.8);fl.style.width=fl.style.height=sz+'px';fl.style.marginLeft=fl.style.marginTop=(-sz/2)+'px'}
-setFloor();addEventListener('resize',setFloor);showSpin();
-// 手指／滑鼠：單指拖＝上下左右轉；雙指捏合或滑鼠滾輪＝放大縮小（跟 3D 導覽一樣）
-const ptrs=new Map();let pinch0=0,zoom0=1,engaged=false;window.__zoom=1;
-fl.addEventListener('pointerdown',e=>{engaged=true;ptrs.set(e.pointerId,[e.clientX,e.clientY]);fl.setPointerCapture(e.pointerId);touched=true;$('#spinHint').classList.remove('on');
-  if(ptrs.size===2){const [p,q]=[...ptrs.values()];pinch0=Math.hypot(p[0]-q[0],p[1]-q[1]);zoom0=window.__zoom;dragging=false;return}
-  dragging=true;lastX=e.clientX;lastY=e.clientY;lastT=performance.now();vel=0;velE=0;fl.classList.add('drag')});
-fl.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
-  if(ptrs.size>=2){if(window.__S3&&pinch0){const [p,q]=[...ptrs.values()];const d=Math.hypot(p[0]-q[0],p[1]-q[1]);window.__zoom=Math.min(1.35,Math.max(.4,zoom0*pinch0/d));showSpin()}return}
-  if(!dragging)return;const now=performance.now(),dx=e.clientX-lastX,k=360/Math.max(fl.offsetWidth,1)*.9;
-  const dy=e.clientY-lastY,dt=Math.max(now-lastT,1);
-  userDeg-=dx*k;vel=-dx*k/dt*16;
-  if(window.__S3){const want=userEl+dy*k*.6,ne=Math.min(88,Math.max(40,want));velE=(ne-userEl)/dt*16;userEl=ne;
-    if(want!==ne&&e.pointerType==='touch')scrollBy(0,-dy)}
-  else if(e.pointerType==='touch')scrollBy(0,-dy);
-  lastX=e.clientX;lastY=e.clientY;lastT=now;showSpin()});
-const endDrag=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch0=0;if(ptrs.size===0){dragging=false;fl.classList.remove('drag')}else if(ptrs.size===1){const [p]=[...ptrs.values()];dragging=true;lastX=p[0];lastY=p[1];lastT=performance.now()}};
-fl.addEventListener('pointerup',endDrag);fl.addEventListener('pointercancel',endDrag);
-fl.addEventListener('wheel',e=>{if(!window.__S3||!engaged||getComputedStyle(fl).pointerEvents==='none')return;
-  const z=window.__zoom,nz=Math.min(1.35,Math.max(.4,z*Math.exp(e.deltaY*.0015)));
-  if(Math.abs(nz-z)>1e-4){e.preventDefault();window.__zoom=nz;touched=true;showSpin()}},{passive:false});
-(function inertia(){requestAnimationFrame(inertia);if(dragging)return;let ch=false;if(Math.abs(vel)>.05){userDeg+=vel;vel*=.93;ch=true}if(Math.abs(velE)>.05){userEl=Math.min(88,Math.max(40,userEl+velE));velE*=.9;ch=true}if(ch)showSpin()})();
-function setHero(){const H=innerWidth/innerHeight<1?CONFIG.hero.m:CONFIG.hero.d,st=document.documentElement.style;st.setProperty('--hero',`url(${H[0]})`);st.setProperty('--fx',H[1]+'%');st.setProperty('--fy',H[2]+'%');$('#reticle').style.setProperty('--rx',H[1]+'%');$('#reticle').style.setProperty('--ry',H[2]+'%')}
-setHero();addEventListener('resize',setHero);
 // 創始月費
 const nt=n=>'NT$'+n.toLocaleString();
 $('#easeList').innerHTML=EASE.map(e=>`<li class="rv"><b>${e[0]}${e[2]?`<i class="tbc">${e[2]}</i>`:''}</b><p>${e[1]}</p></li>`).join('');
@@ -597,104 +572,19 @@ $('#dockT').textContent=W.taken>0?`${W.name}創始名額 剩 ${left} 席`:`${W.n
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 $$('.rv').forEach(el=>io.observe(el));
 
-// ---------- 開場滾動動畫 ----------
-const hero=$('#hero'),tower=$('#tower'),ret=$('#reticle');
-const h1=$('#h1'),h2=$('#h2'),hint=$('#scrollHint'),alt=$('#hudAlt');
-const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-const oct=(r,rot=22.5)=>{const pts=[];for(let i=0;i<8;i++){const a=(rot+i*45)*Math.PI/180;pts.push([Math.cos(a)*r,Math.sin(a)*r])}return pts};
-const ringPts=oct(48).map(p=>p.map(v=>v.toFixed(2)).join(',')).join(' ');
-let ticking=false;
-function frame(){ticking=false;
-  const r=hero.getBoundingClientRect(),span=hero.offsetHeight-innerHeight,t=cl(-r.top/span)*.72;  // 開場到剖面圖為止（已拿掉八角開口與歡迎文字）
-  const vw=innerWidth,vh=innerHeight,diag=Math.hypot(vw,vh);
-  // 1) 推近大樓（0 → 0.34）
-  const z=ease(seg(t,0,.34));tower.style.transform=`scale(${1+z*2.3})`;tower.style.filter=`brightness(${1+z*.25}) saturate(${1+z*.3})`;
-  h1.style.opacity=1-seg(t,.02,.12);h1.style.transform=`translateY(${-seg(t,0,.16)*60}px)`;h1.style.pointerEvents=t<.06?'auto':'none';hint.style.opacity=1-seg(t,0,.05);
-  // 準星鎖定 5F
-  const rt=seg(t,.1,.2);ret.style.opacity=rt*(1-seg(t,.33,.38));ret.style.transform=`translate(-50%,-50%) scale(${1.8-rt*.8+z*.4})`;ret.classList.toggle('lock',t>.2&&t<.36);
-  h2.style.opacity=seg(t,.2,.26)*(1-seg(t,.33,.37));
-  alt.innerHTML=`ALT ${String(Math.round(z*21)).padStart(3,'0')}M<br>FLOOR ${t>.2?'05 · UFC GYM':'--'}`;
-  // 2) 5F 剖面圖淡入（0.34 → 0.44），標籤依序跳出（0.44 → 0.6）
-  const fi=ease(seg(t,.34,.44));
-  fl.style.opacity=fi;fl.style.pointerEvents=fi>.5?'auto':'none';tower.style.opacity=1-fi;
-  fl.style.transform=`perspective(1200px) rotateX(${(1-fi)*28}deg) scale(${1.35-fi*.35})`;
-  $('#scan').style.top=(-22+seg(t,.36,.5)*122)+'%';
-  FL.labs.forEach((d,i)=>d.classList.toggle('on',t>.44+i*.017));
-  if(t>.2){loadSpin();window.__load3D&&window.__load3D()}scrollDeg=seg(t,.36,.72)*90;showSpin();
-  $('#spinHint').classList.toggle('on',!touched&&t>.56);
-  $('#nextHint').classList.toggle('on',t>.6);
-  $('#h25').style.opacity=seg(t,.42,.47)*(1-seg(t,.62,.67));
-  $('#nav').classList.toggle('solid',scrollY>innerHeight*.5);
-  $('#dock').classList.toggle('on',t>.4||r.bottom<innerHeight);
-}
-addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
-addEventListener('resize',frame);frame();
+// 導覽列與手機底部按鈕
+const wk=$('#walk');let tick=false;
+function bars(){tick=false;$('#nav').classList.toggle('solid',scrollY>wk.offsetHeight-innerHeight);$('#dock').classList.toggle('on',wk.getBoundingClientRect().bottom<innerHeight*.75)}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(bars)}},{passive:true});addEventListener('resize',bars);bars();
 
 // ---------- 創始會員卡：不用拖，自己輕輕擺動、浮動、反光 ----------
 const card=$('#mcard');
-(function sway(now){requestAnimationFrame(sway);
+let cardOn=false;new IntersectionObserver(e=>{const w=cardOn;cardOn=e[e.length-1].isIntersecting;if(cardOn&&!w)requestAnimationFrame(sway)}).observe(card);
+function sway(now){if(!cardOn)return;requestAnimationFrame(sway);
   const ry=-12+Math.sin(now/2600)*20,rx=4+Math.sin(now/2100)*6,ty=Math.sin(now/1700)*6;
   card.style.transform=`translateY(${ty}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-  const sh=Math.sin(now/2600);card.style.setProperty('--gx',(50+sh*45)+'%');card.style.setProperty('--gl',(.07+Math.abs(sh)*.1).toFixed(3))})(0);
+  const sh=Math.sin(now/2600);card.style.setProperty('--gx',(50+sh*45)+'%');card.style.setProperty('--gl',(.07+Math.abs(sh)*.1).toFixed(3))}
 })();
-</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
-<script type="module">
-// ---------- 5F 即時 3D：絲滑 360° 旋轉（只在畫面要變時才運算，手機不發燙）----------
-import * as THREE from 'three';
-const T=new THREE.Vector3(23.35,0,-14.85),DIST=64;let EL=50*Math.PI/180;
-const LABS=[[14,3.4,-22.7],[3.1,3.4,-14.9],[4.6,2.8,-23.8],[3.8,1.6,-4.6],[20.4,.9,-5.2],[33.5,2.4,-29.2],[28.8,1.6,-24.2],[42.2,2.8,-8.8],[43.2,2.6,-22.2]].map(a=>new THREE.Vector3(...a));
-const CORE_H=3.4,CORES=[[10.25,23.6,-20.5,-9.1],[26.0,36.5,-20.5,-9.1],[10.2,17.15,-30.8,-26.95]];
-let started=false;
-window.__load3D=async function(){if(started)return;started=true;
- try{
-  const fl=document.getElementById('floor');
-  const res=await fetch('model/gym_1223.bin.gz');let buf;
-  const raw=await res.arrayBuffer();const u8=new Uint8Array(raw);
-  if(u8[0]===0x1f&&u8[1]===0x8b){buf=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}else buf=raw;
-  const hl=new Uint32Array(buf,0,1)[0],H=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,hl))),base=4+hl;
-  const scene=new THREE.Scene();scene.background=new THREE.Color(0x0b0d12);
-  scene.add(new THREE.HemisphereLight(0xe8f0ff,0x5a4a40,1.9));
-  const dl=new THREE.DirectionalLight(0xfff0dc,2.4);dl.position.set(-10,60,45);dl.target.position.copy(T);scene.add(dl,dl.target);
-  const tl=new THREE.TextureLoader(),mn=H.mn,sc=H.sc,OCC=[],RC=new THREE.Raycaster();
-  for(const m of H.mats){
-   const q=new Uint16Array(buf.slice(base+m.p,base+m.p+m.n*6)),pos=new Float32Array(m.n*3);
-   for(let i=0;i<pos.length;i++){const k=i%3;pos[i]=mn[k]+q[i]*sc[k]}
-   // 中間的電梯／樓梯核心（7 米高、裡面是空的）降到 3.4 米，跟其他隔間一樣高，不再擋住後面的區域
-   let uv=m.uv!=null?new Float32Array(buf.slice(base+m.uv,base+m.uv+m.n*8)):null,P=pos;
-   const inC=i=>CORES.some(c=>pos[i]>c[0]&&pos[i]<c[1]&&pos[i+2]>c[2]&&pos[i+2]<c[3]);
-   const keepCap=m.c===0x19191b,keep=[];let drop=0;
-   for(let t=0;t<pos.length;t+=9){let hi=0,cin=false;
-     for(let j=0;j<9;j+=3){if(inC(t+j)){cin=true;if(pos[t+j+1]>CORE_H-.02){if(pos[t+j+1]>CORE_H)pos[t+j+1]=CORE_H;hi++}}}
-     // 頂部只留黑色頂蓋，其他被壓扁的面（紅條、logo）拿掉，避免閃面
-     if(cin&&hi===3&&!keepCap){drop++;continue}keep.push(t)}
-   if(drop){P=new Float32Array(keep.length*9);const U=uv?new Float32Array(keep.length*6):null;
-     keep.forEach((t,k)=>{P.set(pos.subarray(t,t+9),k*9);if(U)U.set(uv.subarray(t/9*6,t/9*6+6),k*6)});uv=U}
-   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));
-   if(uv)g.setAttribute('uv',new THREE.BufferAttribute(uv,2));
-   g.computeVertexNormals();
-   const o={color:m.c,transparent:!!m.tr,opacity:m.o,side:m.sd};
-   if(m.map){const t=tl.load(m.map,()=>need());t.colorSpace=THREE.SRGBColorSpace;t.flipY=!!m.fy;t.wrapS=t.wrapT=m.wr||THREE.ClampToEdgeWrapping;t.repeat.set(m.rep[0],m.rep[1]);t.offset.set(m.rep[2],m.rep[3]);o.map=t}
-   const mat=m.t==='b'?new THREE.MeshBasicMaterial(o):new THREE.MeshStandardMaterial({...o,emissive:m.e,emissiveIntensity:m.ei,roughness:m.r,metalness:m.me,flatShading:true});
-   const me=new THREE.Mesh(g,mat);scene.add(me);if(m.n>=60&&!m.tr&&(m.c===0x111112||m.c===0x19191b))OCC.push(me)}
-  const dpr=Math.min(devicePixelRatio||1,2);
-  const R=new THREE.WebGLRenderer({antialias:dpr<2,powerPreference:'high-performance'});
-  R.setPixelRatio(dpr);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.45;R.outputColorSpace=THREE.SRGBColorSpace;
-  fl.insertBefore(R.domElement,fl.firstChild.nextSibling);
-  const cam=new THREE.PerspectiveCamera(40,1,1,400);
-  let deg=0,pend=false,W=0,Z=1;
-  function place(){const a=deg*Math.PI/180,low=Math.max(0,Math.min(1,(50-EL*180/Math.PI)/10)),D=DIST*Z*(1-.12*low),C=T.clone();C.y=1.6*low;
-    cam.position.set(C.x+D*Math.cos(EL)*Math.sin(a),C.y+D*Math.sin(EL),C.z+D*Math.cos(EL)*Math.cos(a));cam.lookAt(C);cam.updateMatrixWorld()}
-  function size(){const w=fl.clientWidth;if(w&&w!==W){W=w;R.setSize(w,w,false)}}
-  function draw(){pend=false;size();place();R.render(scene,cam)}
-  function need(){if(!pend){pend=true;requestAnimationFrame(draw)}}
-  addEventListener('resize',need);
-  window.__S3=(d,e,z)=>{deg=d;if(e!=null)EL=e*Math.PI/180;if(z!=null)Z=z;need();place();
-    return LABS.map(v=>{const p=v.clone().project(cam),dir=v.clone().sub(cam.position),d=dir.length();RC.set(cam.position,dir.normalize());RC.far=d-.6;
-      const hid=RC.intersectObjects(OCC,false).length>0;return[(p.x+1)*50,(1-p.y)*50,hid]})};
-  draw();fl.classList.add('live');window.__showSpin&&window.__showSpin();
- }catch(e){console.warn('3D 載入失敗，改用圖片',e);window.__S3=null}
-};
 </script>
 </body>
 </html>
