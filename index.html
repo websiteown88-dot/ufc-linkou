@@ -100,8 +100,8 @@ body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:90;opac
 #h1 .headline{font-family:var(--disp);font-weight:900;font-size:clamp(30px,8.4vw,60px);line-height:1.15;letter-spacing:.06em;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.85),0 8px 40px rgba(0,0,0,.7);margin:0}
 #h1 .sub{margin:12px 0 0;font-size:clamp(15px,4vw,19px);letter-spacing:.08em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.9)}
 #h1 .sub em{font-style:normal;color:var(--red2);font-weight:800}
-#h1 .pills{display:flex;justify-content:center;flex-wrap:wrap;margin:18px auto 26px;font-size:clamp(12px,3.2vw,14px);letter-spacing:.14em;color:rgba(255,255,255,.75);text-shadow:0 1px 8px rgba(0,0,0,.9)}
-#h1 .pills span+span:before{content:'·';margin:0 10px;color:var(--red2)}
+#h1 .pills{display:flex;justify-content:center;flex-wrap:wrap;margin:18px auto 26px;font-size:clamp(14px,4.6vw,24px);font-weight:900;letter-spacing:.02em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.8)}
+#h1 .pills span+span:before{content:'·';margin:0 .28em;color:var(--red2)}
 
 #h1 .k{display:inline-block;padding:3px 10px;background:rgba(0,0,0,.45);border-radius:4px;color:#ddd}
 #h1 h1{text-shadow:0 2px 6px rgba(0,0,0,.8),0 6px 40px rgba(0,0,0,.7)}
@@ -208,6 +208,16 @@ section{position:relative}
 .perks small{display:block;color:var(--mut);font-size:13px}
 
 /* 方案 */
+#film{padding-bottom:0}
+.fvid{position:relative;margin-top:34px;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:#0b0b0d}
+.fvid video{display:block;width:100%;height:100%;object-fit:cover}
+.fvid button{position:absolute;border:0;border-radius:99px;background:rgba(0,0,0,.72);color:#fff;font:700 15px "Noto Sans TC",sans-serif;padding:0 18px;height:44px;cursor:pointer}
+.fvid button:active{transform:scale(.96)}
+.fvid #fSnd{right:12px;bottom:12px}
+.fvid #fPlay{left:50%;top:50%;margin:-26px 0 0 -72px;width:144px;height:52px;background:#c8102e}
+.fvid button[hidden]{display:none}
+#film .note{margin-top:12px;font-size:13px;color:#b4b4bd}
+@media(max-width:760px){.fvid{margin-left:-20px;margin-right:-20px;border-radius:0}}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
 .plan{position:relative;border:1px solid var(--line);border-radius:18px;padding:26px 22px 24px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));overflow:hidden}
 .plan:before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--c)}
@@ -233,6 +243,23 @@ section{position:relative}
 .plan .save .sv1{color:#4ade80;font-weight:700;font-size:15px}
 .plan .save .sv1 b{font-family:var(--disp);font-size:22px;letter-spacing:.02em;margin-left:2px}
 .plan .save .sv2{color:#bbf7d0;font-size:13px;font-weight:600}
+/* 訂房網式優惠區 */
+.plan{display:flex;flex-direction:column}
+.plan .deal{margin-top:auto;padding-top:20px}
+.plan .hl{margin-bottom:0}
+.plan .dT{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:18px}
+.plan .dP{background:#e11d2e;color:#fff;font-weight:900;font-size:17px;padding:4px 11px;border-radius:6px}
+.plan .dK{font-size:14px;font-weight:700;color:#fff}
+.plan .dO{margin-top:14px;font-size:15px;color:#c9c9d0}
+.plan .dO s{font-size:20px;font-weight:700;color:#d6d6dc;text-decoration-color:#ff4d5e;text-decoration-thickness:2px;margin-left:4px}
+.plan .dN{font-family:var(--disp);font-size:58px;line-height:1.1;color:#fff;font-weight:700}
+.plan .dN sup{font-size:20px;vertical-align:top;position:relative;top:9px;margin-right:4px}
+.plan .dN small{font-size:16px;color:#c9c9d0;font-family:"Noto Sans TC";font-weight:500;margin-left:6px}
+.plan .dS{margin:12px 0 18px;padding:11px 14px;border-radius:10px;background:#0f3d24;display:grid;gap:2px}
+.plan .dS b{color:#6ee79a;font-size:17px}
+.plan .dS span{color:#d5f5e0;font-size:14px}
+.plan .btn{display:flex;justify-content:center;width:100%;box-sizing:border-box}
+.plan .dF{margin:12px 0 0;text-align:center;font-size:13px;color:#b9b9c2}
 .plan .badge{position:absolute;right:16px;top:18px;font-size:11px;font-weight:700;background:var(--red);padding:3px 10px;border-radius:999px}
 .note{font-size:12.5px;color:var(--mut);margin-top:16px}
 
@@ -253,6 +280,33 @@ section{position:relative}
 .faq p{color:#c9c9d0;font-size:14.5px;margin-top:10px}
 .tbc{font-style:normal;font-size:11px;background:#ffd24a;color:#111;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle;font-weight:700}
 body:not(.draft) .tbc{display:none}
+
+/* 第一次來也安心 */
+.ease{display:grid;grid-template-columns:1.05fr 1fr;gap:20px 44px;align-items:center;margin-top:34px}
+.ease img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:18px;display:block}
+.ease ul{list-style:none;display:grid}
+.ease li{padding:18px 0;border-bottom:1px solid var(--line)}
+.ease li:last-child{border-bottom:0}
+.ease b{display:block;font-size:18px;margin-bottom:4px}
+.ease p{font-size:15px;color:#c9c9d0;line-height:1.7}
+/* 三卡快速比較（手機） */
+.cmp{display:none}
+@media(max-width:820px){
+  .ease{grid-template-columns:1fr;margin-top:26px}
+  .cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:26px}
+  .cmp a{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 4px 12px;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:14px;background:rgba(255,255,255,.04);color:#fff;text-decoration:none;transition:transform .1s,background .1s}
+  .cmp a:active{transform:scale(.97);background:rgba(255,255,255,.12)}
+  .cmp a.hot{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+  .cmp .cN{font-size:16px;font-weight:700}
+  .cmp .cP{font-family:var(--disp);font-size:29px;font-weight:700;line-height:1.15;margin-top:6px}
+  .cmp .cU{font-size:12px;color:#c9c9d0}
+  .cmp .cC{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);width:84%;font-size:14px;font-weight:700}
+  .cmp .cW{font-size:12.5px;color:#c9c9d0;margin-top:3px;line-height:1.5}
+  .cmp .cG{margin-top:auto;padding-top:10px;font-size:12.5px;color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .cmpAll{font-size:13.5px;color:#c9c9d0;text-align:center;margin-top:12px}
+  .plan{scroll-margin-top:72px}
+}
+@media(min-width:821px){.cmpAll{display:none}}
 
 /* 收尾 */
 #final{text-align:center;padding:130px 0 150px;background:url(img/r_functional.jpg) center/cover no-repeat;position:relative}
@@ -309,7 +363,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <p class="loc">東森恩典大樓 GRACE TOWER 5F</p>
       <h2 class="headline">創始席位，為你保留</h2>
       <p class="sub"><em>100 元</em>，鎖定第一波創始資格</p>
-      <div class="pills"><span>全新型態月費</span><span>訂閱制</span><span>不需要綁約</span></div>
+      <div class="pills"><span>費率永久鎖定</span><span>無需綁約</span><span>無需入會費</span></div>
       <a class="btn" data-cta href="#">100 元鎖定創始資格</a>
     </div>
     <div class="hcopy" id="h2"><span class="tag">TARGET LOCKED</span><h2>直上 5樓</h2></div>
@@ -322,12 +376,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap grid">
     <div>
       <div class="eyebrow rv">FOUNDING MEMBER</div>
-      <h2 class="h rv">100 元<br>成為創始會員</h2>
-      <p class="lead rv">只要 100 元，鎖定 UFC GYM 林口館第一波創始資格。</p>
+      <h2 class="h rv">成為林口館<br>創始會員</h2>
+      <p class="lead rv">100 元保留席位，鎖定你的創始費率。</p>
       <ul class="perks rv">
         <li><span>鎖定第一波創始費率<small>訂閱期間月費不調漲</small></span></li>
         <li><span>全新型態月費，不需要綁約<small>訂閱制，自由自在地使用</small></span></li>
-        <li><span>首批創始會員身分<small>只有你有的尊榮</small></span></li>
+        <li><span>送一對一教練課 1 堂<small>完成 100 元登記，即享有資格</small></span></li>
+      <li><span>首批創始會員身分<small>只有你有的尊榮</small></span></li>
       </ul>
     </div>
     <div class="cardWrap rv">
@@ -352,29 +407,46 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
+<!-- ============ 場館影片 ============ -->
+<section id="film" class="sec">
+  <div class="wrap">
+    <div class="eyebrow rv">COMING SOON</div>
+    <h2 class="h rv">從工地，到你的主場</h2>
+    <p class="lead rv">施工中的林口館，完工後長這樣。</p>
+    <div class="fvid rv"><video id="fvid" width="1280" height="720" muted loop playsinline preload="none" poster="video/poster.jpg" aria-label="林口館從施工現場到完工的示意影片"></video>
+      <button type="button" id="fPlay" aria-label="播放影片" hidden>▶ 播放影片</button>
+      <button type="button" id="fSnd" aria-pressed="false">開啟聲音</button></div>
+    <p class="note">＊完工畫面為示意，實際以現場為準。</p>
+  </div>
+</section>
+
+<!-- ============ 第一次來也安心 ============ -->
+<section id="ease" class="sec">
+  <div class="wrap">
+    <h2 class="h rv">第一次來，也安心</h2>
+    <p class="lead rv">不用先練好才來，來了再開始就好。</p>
+    <div class="ease">
+      <img class="rv" src="img/r_pt.jpg" width="922" height="453" loading="lazy" decoding="async" alt="UFC GYM 教練在旁邊指導會員練習硬舉">
+      <ul id="easeList"></ul>
+    </div>
+  </div>
+</section>
+
 <!-- ============ 創始月費 ============ -->
 <section id="plans" class="sec">
   <div class="wrap">
     <div class="eyebrow rv">FOUNDING RATES · WAVE 01</div>
     <h2 class="h rv">第一波創始月費</h2>
     <p class="lead rv">先用 100 元鎖定創始資格，再選擇最適合你的卡別。</p>
+    <div class="cmp rv" id="cmpList" aria-label="三張卡快速比較"></div>
+    <p class="cmpAll rv">三張卡都有：全時段場地、毛巾、置物櫃</p>
     <div class="plans" id="planList"></div>
     <p class="note rv">＊訂閱制，不需要綁約。實際權益以會籍條款為準。</p>
   </div>
 </section>
 
 <!-- ============ 名額 ============ -->
-<section id="counter">
-  <div class="wrap">
-    <div class="num" id="cNum">100<small>席</small></div>
-    <div class="meta">
-      <b id="cTitle">第一波創始名額</b>
-      <span id="cSub">額滿即截止，不看日期，只看名額。</span>
-      <div class="bar"><i id="cBar"></i></div>
-    </div>
-    <a class="btn" data-cta href="#">100 元鎖定創始資格</a>
-  </div>
-</section>
+
 
 <!-- ============ 流程 ============ -->
 <section id="how" class="sec">
@@ -383,7 +455,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2 class="h rv">三步驟，一分鐘完成</h2>
     <div class="steps">
       <div class="step rv"><div class="n">01</div><h4>加入 LINE</h4><p>點「100 元鎖定創始資格」按鈕。</p></div>
-      <div class="step rv"><div class="n">02</div><h4>完成 100 元登記</h4><p>線上付款，創始資格立即鎖定。</p></div>
+      <div class="step rv"><div class="n">02</div><h4>完成 100 元登記</h4><p>線上付款，鎖定創始資格，並享有一對一教練課 1 堂。</p></div>
       <div class="step rv"><div class="n">03</div><h4>開幕首批入館</h4><p>林口館開幕，專人通知你入館。</p></div>
     </div>
     <div class="faq" id="faqList" style="margin-top:44px"></div>
@@ -394,7 +466,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="final">
   <div class="wrap rv">
     <div class="eyebrow" style="justify-content:center">BE FIRST THROUGH THE DOORS</div>
-    <h2 class="h">100 元<br>鎖定你的創始資格</h2>
+    <h2 class="h">創始會員<br>從你開始</h2>
     <p class="lead" style="margin:0 auto">第一波 100 席，額滿即截止。</p>
     <div class="row"><a class="btn" data-cta href="#">100 元鎖定創始資格</a></div>
     <a class="tourLink" id="tourBtn" href="#" target="_blank" rel="noopener">想先逛逛？3D 參觀場館 →</a>
@@ -404,7 +476,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <footer><div class="wrap"><span>© UFC GYM 林口館｜東森恩典大樓 GRACE TOWER 5F</span><span>創始會員方案內容以會籍條款為準</span></div></footer>
 
-<div id="dock"><div class="d"><b id="dockT">第一波創始名額 100 席</b><span>100 元鎖定創始資格</span></div><a class="btn" data-cta href="#">立即鎖定</a></div>
+<div id="dock"><div class="d"><b id="dockT">第一波創始名額 100 席</b><span>100 元鎖定創始資格</span></div><a class="btn" data-cta href="#">鎖定費率</a></div>
 
 <script>
 /* =====================================================================
@@ -416,9 +488,9 @@ const CONFIG={
   wave:{name:'第一波',total:100,taken:0},                 // taken＝已鎖定人數（要用真實數字）
   hero:{m:['img/hero_m.jpg',54,70],d:['img/hero_d.jpg',49,80]},
   // 5F 360° 剖面圖（3D 模型輸出 36 張，每 10° 一張）與各區標籤在每張圖上的位置（%）
-  spin:{dir:'img/spin/',n:36,names:["入口櫃台", "八角籠", "沙包區", "軟墊區", "HYROX｜DUT 草皮區", "心肺區", "重訓區", "團課教室", "更衣淋浴"],labs:[[[30.7, 33], [4.7, 45], [11.9, 32.4], [2.2, 66.7], [37.2, 65], [63.4, 26.3], [64, 31.9], [94.7, 56.7], [90.9, 35]], [[34, 30.9], [7, 39.4], [16.6, 28.2], [0.6, 59.6], [33.9, 62.9], [68.1, 28.1], [67.4, 33.8], [93, 63], [94.4, 40.2]], [[37.7, 29.3], [10.4, 34.3], [22, 24.7], [0.6, 52.8], [31.2, 60.4], [72.5, 30.5], [70.4, 36.1], [89.8, 69], [96.8, 46.1]], [[41.7, 28.1], [14.6, 29.8], [27.8, 21.9], [2.2, 46.3], [29.2, 57.6], [76.4, 33.4], [72.9, 38.8], [84.8, 74.7], [98, 52.4]], [[45.8, 27.4], [19.5, 26], [34, 19.8], [5, 40.3], [27.9, 54.6], [79.8, 36.8], [74.8, 41.8], [78.4, 79.7], [97.7, 59.1]], [[50, 27.1], [25, 22.9], [40.5, 18.4], [8.9, 35], [27.3, 51.5], [82.4, 40.7], [76.1, 45], [70.5, 83.6], [95.7, 65.8]], [[54.2, 27.4], [30.9, 20.4], [47, 17.7], [13.6, 30.3], [27.4, 48.5], [84.2, 44.9], [76.7, 48.5], [61.6, 86.2], [92, 72.4]], [[58.3, 28.1], [37.2, 18.7], [53.7, 17.7], [19, 26.4], [28.2, 45.6], [85.1, 49.5], [76.4, 52.1], [52.1, 87.3], [86.4, 78.4]], [[62.3, 29.3], [43.6, 17.7], [60.2, 18.5], [25, 23.2], [29.6, 42.8], [84.8, 54.2], [75.2, 55.6], [42.5, 86.9], [79.2, 83.7]], [[66, 30.9], [50.1, 17.3], [66.6, 20], [31.3, 20.8], [31.6, 40.4], [83.5, 59], [73.2, 59], [33.3, 84.9], [70.5, 87.8]], [[69.3, 33.1], [56.6, 17.7], [72.8, 22.1], [37.9, 19.1], [34, 38.2], [80.9, 63.6], [70.3, 62.1], [24.9, 81.5], [60.7, 90.3]], [[72.2, 35.6], [63, 18.7], [78.6, 25], [44.7, 18.2], [36.8, 36.4], [77.1, 67.9], [66.7, 64.8], [17.8, 77], [50.3, 91.3]], [[74.6, 38.5], [69.2, 20.5], [83.9, 28.6], [51.6, 18], [39.9, 35], [72.2, 71.6], [62.4, 66.9], [12.2, 71.6], [39.9, 90.5]], [[76.3, 41.7], [75.1, 23], [88.5, 32.9], [58.5, 18.5], [43.3, 34], [66.3, 74.5], [57.5, 68.4], [8.2, 65.7], [30.1, 88]], [[77.3, 45.1], [80.6, 26.1], [92.4, 37.8], [65.2, 19.8], [46.7, 33.4], [59.7, 76.6], [52.4, 69.2], [5.9, 59.5], [21.3, 84]], [[77.5, 48.7], [85.5, 29.9], [95.2, 43.4], [71.7, 21.9], [50.3, 33.2], [52.7, 77.5], [47.1, 69.1], [5.1, 53.3], [14, 78.8]], [[76.8, 52.4], [89.8, 34.4], [96.9, 49.4], [77.9, 24.6], [53.9, 33.4], [45.5, 77.4], [42, 68.3], [5.7, 47.3], [8.3, 72.8]], [[75.3, 56], [93.1, 39.5], [97.2, 55.8], [83.6, 28.2], [57.3, 34.1], [38.5, 76.1], [37.2, 66.8], [7.6, 41.7], [4.5, 66.2]], [[72.8, 59.3], [95.3, 45.2], [95.9, 62.4], [88.7, 32.4], [60.6, 35.2], [32, 73.8], [32.9, 64.6], [10.6, 36.6], [2.4, 59.5]], [[69.5, 62.4], [96.3, 51.3], [92.9, 68.9], [93.1, 37.4], [63.7, 36.7], [26.4, 70.7], [29.3, 61.8], [14.5, 32], [2, 52.8]], [[65.4, 64.9], [95.9, 57.6], [88.2, 75.1], [96.5, 43], [66.5, 38.6], [21.8, 66.8], [26.6, 58.7], [19.1, 28.1], [3, 46.5]], [[60.6, 66.8], [93.9, 64], [81.8, 80.6], [98.7, 49.2], [68.8, 40.8], [18.3, 62.4], [24.6, 55.3], [24.4, 24.9], [5.4, 40.6]], [[55.4, 68], [90.1, 70.3], [73.8, 85.1], [99.6, 55.9], [70.7, 43.3], [16.1, 57.8], [23.6, 51.7], [30, 22.3], [8.9, 35.3]], [[50, 68.4], [84.7, 76], [64.6, 88.2], [98.9, 62.9], [72, 46.1], [15, 53], [23.4, 48.2], [36, 20.4], [13.3, 30.6]], [[44.6, 68], [77.6, 80.9], [54.6, 89.8], [96.4, 70], [72.7, 49], [15.1, 48.3], [24, 44.7], [42.3, 19.3], [18.3, 26.6]], [[39.4, 66.8], [69.2, 84.7], [44.3, 89.7], [92.1, 76.7], [72.7, 52.1], [16.2, 43.8], [25.3, 41.5], [48.6, 18.8], [24, 23.4]], [[34.6, 64.9], [59.8, 87], [34.4, 88], [86, 82.9], [72, 55.1], [18.2, 39.6], [27.3, 38.5], [55, 19], [30.1, 20.8]], [[30.5, 62.3], [49.9, 87.8], [25.3, 84.7], [78, 88.2], [70.5, 58.1], [21, 35.8], [29.9, 35.8], [61.2, 19.8], [36.5, 19]], [[27.2, 59.3], [39.9, 87], [17.5, 80.1], [68.7, 92.1], [68.4, 60.8], [24.5, 32.5], [33, 33.6], [67.3, 21.4], [43.1, 17.9]], [[24.7, 55.9], [30.5, 84.6], [11.2, 74.5], [58.3, 94.4], [65.6, 63.3], [28.6, 29.8], [36.4, 31.8], [73.2, 23.7], [49.8, 17.5]], [[23.2, 52.4], [22.1, 80.8], [6.7, 68.2], [47.5, 94.9], [62.1, 65.3], [33.1, 27.5], [40.1, 30.4], [78.6, 26.6], [56.5, 17.8]], [[22.5, 48.7], [15.1, 75.8], [3.9, 61.7], [36.8, 93.5], [58.2, 66.8], [37.9, 25.9], [44.1, 29.4], [83.5, 30.2], [63.1, 18.9]], [[22.7, 45.1], [9.7, 70.1], [2.8, 55.1], [26.8, 90.4], [54, 67.7], [42.9, 24.8], [48.1, 29], [87.8, 34.5], [69.5, 20.7]], [[23.7, 41.7], [6.1, 63.9], [3.2, 48.7], [18.1, 85.9], [49.6, 68], [48.1, 24.3], [52.3, 29], [91.2, 39.3], [75.6, 23.2]], [[25.4, 38.5], [4.1, 57.4], [5, 42.8], [10.9, 80.1], [45.2, 67.6], [53.3, 24.3], [56.3, 29.5], [93.6, 44.7], [81.3, 26.4]], [[27.8, 35.6], [3.7, 51.1], [8, 37.3], [5.6, 73.6], [41.1, 66.6], [58.4, 25], [60.2, 30.5], [94.8, 50.6], [86.4, 30.3]]]},
+  spin:{dir:'img/spin_1223/',n:36,names:["入口櫃台", "八角籠", "沙包區", "軟墊區", "HYROX｜DUT 草皮區", "心肺區", "重訓區", "團課教室", "更衣淋浴"],labs:[[[30.7, 33], [4.7, 45], [11.9, 32.4], [3, 66.7], [42.9, 66.4], [69.5, 25.9], [60.9, 33.6], [94.7, 56.7], [90.9, 35]], [[34, 30.9], [7, 39.4], [16.6, 28.2], [3, 59.6], [39.1, 65.1], [74.5, 28.4], [64.1, 35.2], [93, 63], [94.4, 40.2]], [[37.7, 29.3], [10.4, 34.3], [22, 24.7], [3, 52.8], [35.6, 63.2], [78.9, 31.5], [67, 37.1], [89.8, 69], [96.8, 46.1]], [[41.7, 28.1], [14.6, 29.8], [27.8, 21.9], [3, 46.3], [32.8, 60.9], [82.8, 35.3], [69.5, 39.3], [84.8, 74.7], [97, 52.4]], [[45.8, 27.4], [19.5, 26], [34, 19.8], [5, 40.3], [30.6, 58.3], [85.9, 39.5], [71.5, 41.9], [78.4, 79.7], [97, 59.1]], [[50, 27.1], [25, 22.9], [40.5, 18.4], [8.9, 35], [29, 55.5], [88.1, 44.2], [72.9, 44.8], [70.5, 83.6], [95.7, 65.8]], [[54.2, 27.4], [30.9, 20.4], [47, 17.7], [13.6, 30.3], [28.2, 52.6], [89.3, 49.3], [73.7, 47.8], [61.6, 86.2], [92, 72.4]], [[58.3, 28.1], [37.2, 18.7], [53.7, 17.7], [19, 26.4], [28, 49.6], [89.4, 54.7], [73.8, 51], [52.1, 87.3], [86.4, 78.4]], [[62.3, 29.3], [43.6, 17.7], [60.2, 18.5], [25, 23.2], [28.5, 46.7], [88.1, 60.1], [73.1, 54.2], [42.5, 86.9], [79.2, 83.7]], [[66, 30.9], [50.1, 17.3], [66.6, 20], [31.3, 20.8], [29.7, 44], [85.4, 65.4], [71.7, 57.3], [33.3, 84.9], [70.5, 87.8]], [[69.3, 33.1], [56.6, 17.7], [72.8, 22.1], [37.9, 19.1], [31.4, 41.5], [81.4, 70.4], [69.5, 60.2], [24.9, 81.5], [60.7, 90.3]], [[72.2, 35.6], [63, 18.7], [78.6, 25], [44.7, 18.2], [33.5, 39.3], [76, 74.7], [66.6, 62.8], [17.8, 77], [50.3, 91.3]], [[74.6, 38.5], [69.2, 20.5], [83.9, 28.6], [51.6, 18], [36.1, 37.4], [69.5, 78.3], [63, 64.9], [12.2, 71.6], [39.9, 90.5]], [[76.3, 41.7], [75.1, 23], [88.5, 32.9], [58.5, 18.5], [39, 35.9], [62, 80.8], [58.9, 66.5], [8.2, 65.7], [30.1, 88]], [[77.3, 45.1], [80.6, 26.1], [92.4, 37.8], [65.2, 19.8], [42.2, 34.7], [53.9, 82.1], [54.5, 67.5], [5.9, 59.5], [21.3, 84]], [[77.5, 48.7], [85.5, 29.9], [95.2, 43.4], [71.7, 21.9], [45.5, 34], [45.6, 82], [49.9, 67.9], [5.1, 53.3], [14, 78.8]], [[76.8, 52.4], [89.8, 34.4], [96.9, 49.4], [77.9, 24.6], [49, 33.7], [37.6, 80.7], [45.3, 67.5], [5.7, 47.3], [8.3, 72.8]], [[75.3, 56], [93.1, 39.5], [97, 55.8], [83.6, 28.2], [52.4, 33.7], [30.2, 78.1], [40.9, 66.5], [7.6, 41.7], [4.5, 66.2]], [[72.8, 59.3], [95.3, 45.2], [95.9, 62.4], [88.7, 32.4], [55.8, 34.2], [23.7, 74.5], [36.8, 64.8], [10.6, 36.6], [3, 59.5]], [[69.5, 62.4], [96.3, 51.3], [92.9, 68.9], [93.1, 37.4], [59.1, 35.2], [18.4, 70.1], [33.3, 62.7], [14.5, 32], [3, 52.8]], [[65.4, 64.9], [95.9, 57.6], [88.2, 75.1], [96.5, 43], [62.2, 36.5], [14.4, 65.1], [30.4, 60.1], [19.1, 28.1], [3, 46.5]], [[60.6, 66.8], [93.9, 64], [81.8, 80.6], [97, 49.2], [65, 38.1], [11.8, 59.8], [28.2, 57.1], [24.4, 24.9], [5.4, 40.6]], [[55.4, 68], [90.1, 70.3], [73.8, 85.1], [97, 55.9], [67.4, 40.2], [10.6, 54.4], [26.8, 54], [30, 22.3], [8.9, 35.3]], [[50, 68.4], [84.7, 76], [64.6, 88.2], [97, 62.9], [69.4, 42.5], [10.7, 49], [26.2, 50.8], [36, 20.4], [13.3, 30.6]], [[44.6, 68], [77.6, 80.9], [54.6, 89.8], [96.4, 70], [70.9, 45.1], [12, 44], [26.3, 47.7], [42.3, 19.3], [18.3, 26.6]], [[39.4, 66.8], [69.2, 84.7], [44.3, 89.7], [92.1, 76.7], [71.7, 47.9], [14.2, 39.3], [27.1, 44.6], [48.6, 18.8], [24, 23.4]], [[34.6, 64.9], [59.8, 87], [34.4, 88], [86, 82.9], [72, 50.8], [17.4, 35], [28.6, 41.8], [55, 19], [30.1, 20.8]], [[30.5, 62.3], [49.9, 87.8], [25.3, 84.7], [78, 88.2], [71.6, 53.8], [21.3, 31.4], [30.6, 39.2], [61.2, 19.8], [36.5, 19]], [[27.2, 59.3], [39.9, 87], [17.5, 80.1], [68.7, 92.1], [70.5, 56.7], [25.8, 28.3], [33.1, 37], [67.3, 21.4], [43.1, 17.9]], [[24.7, 55.9], [30.5, 84.6], [11.2, 74.5], [58.3, 94.4], [68.6, 59.4], [30.7, 25.8], [36, 35.1], [73.2, 23.7], [49.8, 17.5]], [[23.2, 52.4], [22.1, 80.8], [6.7, 68.2], [47.5, 94.9], [66.1, 61.9], [36.1, 23.9], [39.3, 33.6], [78.6, 26.6], [56.5, 17.8]], [[22.5, 48.7], [15.1, 75.8], [3.9, 61.7], [36.8, 93.5], [63, 64], [41.6, 22.6], [42.7, 32.5], [83.5, 30.2], [63.1, 18.9]], [[22.7, 45.1], [9.7, 70.1], [3, 55.1], [26.8, 90.4], [59.4, 65.7], [47.3, 22], [46.4, 31.9], [87.8, 34.5], [69.5, 20.7]], [[23.7, 41.7], [6.1, 63.9], [3.2, 48.7], [18.1, 85.9], [55.5, 66.8], [53, 22], [50.1, 31.6], [91.2, 39.3], [75.6, 23.2]], [[25.4, 38.5], [4.1, 57.4], [5, 42.8], [10.9, 80.1], [51.3, 67.3], [58.7, 22.7], [53.8, 31.9], [93.6, 44.7], [81.3, 26.4]], [[27.8, 35.6], [3.7, 51.1], [8, 37.3], [5.6, 73.6], [47, 67.1], [64.2, 24], [57.4, 32.5], [94.8, 50.6], [86.4, 30.3]]]},
   showOrig:true,                     // 方案卡顯示劃線原價（美國預售文件建議不放，改 false 即隱藏）
-  draft:true                         // true＝顯示黃色「待確認」標記；正式上線改 false
+  draft:false                        // true＝顯示黃色「待確認」標記；正式上線改 false
 };
 const ZONES=[
  ['01','心肺器材','r_cardio.jpg','CARDIO','整排頂級跑步機面向落地窗，暖身、燃脂、邊跑邊看城市風景。'],
@@ -431,14 +503,21 @@ const ZONES=[
  ['08','巴西柔術','r_kids2.jpg','BJJ','穿上道服，從白帶開始。大人小孩都能學，在練習中培養合作與自信。','34% 45%']
 ];
 const PLANS=[
- {k:'GREEN',name:'綠卡',c:'#22c55e',price:699,orig:1700,items:['全時段場地使用','每次運動專屬毛巾','專屬置物櫃']},
- {k:'BLUE',name:'藍卡',c:'#3b82f6',price:1750,orig:2500,items:['全時段場地使用','每次運動專屬毛巾','專屬置物櫃',],hl:['專屬團課','每月可選',5],hot:true},
- {k:'RED',name:'紅卡',c:'#ff2a3f',price:2000,orig:2750,items:['全時段場地使用','每次運動專屬毛巾','專屬置物櫃',],hl:['專屬團課','每月可選',8]}
+ {k:'GREEN',name:'綠卡',c:'#22c55e',price:699,orig:1800,who:'喜歡自己練',items:['全時段場地使用','每次運動專屬毛巾','專屬置物櫃']},
+ {k:'BLUE',name:'藍卡',c:'#3b82f6',price:1750,orig:2600,who:'每週約 1 堂課',items:['全時段場地使用','每次運動專屬毛巾','專屬置物櫃',],hl:['專屬團課','每月可選',5],hot:true},
+ {k:'RED',name:'紅卡',c:'#ff2a3f',price:2000,orig:2900,who:'每週約 2 堂課',items:['全時段場地使用','每次運動專屬毛巾','專屬置物櫃',],hl:['專屬團課','每月可選',8]}
+];
+// 第一次來也安心：[標題, 說明, 待確認內容]
+const EASE=[
+ ['創始會員，送一對一教練課 1 堂','完成 100 元登記就享有。教練只帶你一個人，從認識器材開始。',''],
+ ['器材好上手','插銷式器材動作軌道固定，插銷一插就能調重量，第一次用也不難。',''],
+ ['照自己的步調','可以自己練，也可以跟團課一起動。想流汗、想伸展，都有適合你的選擇。','']
 ];
 const FAQ=[
- ['100 元是什麼？','創始資格登記費。完成登記，就鎖定第一波創始費率與創始會員身分。',''],
- ['需要綁約嗎？','不需要。林口館採全新型態月費、全訂閱制。',''],
- ['月費什麼時候開始收？','林口館開幕後才開始計費。','待確認']
+ ['100 元是什麼？','創始資格登記費。完成登記，就鎖定第一波創始費率與創始會員身分，並享有一對一教練課 1 堂。',''],
+ ['送的教練課怎麼用？','完成 100 元登記，就享有一對一教練課 1 堂的資格，林口館開幕後使用。','待確認：使用期限、是否需先開始月費'],
+ ['需要綁約嗎？','僅創始會員不需要。林口館採全新型態月費、全訂閱制。',''],
+ ['月費什麼時候開始收？','林口館可以開始運動後，才開始計費。','']
 ];
 </script>
 <script>
@@ -447,6 +526,15 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 if(!CONFIG.draft)document.body.classList.remove('draft');
 // 連結
 $('#tourBtn').href=CONFIG.tourUrl;
+// 場館影片：滑到才載入播放，離開畫面就暫停；手機用小檔
+{const v=$('#fvid'),pb=$('#fPlay'),sb=$('#fSnd'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData);
+ let stopped=calm;
+ const go=()=>{if(!v.src)v.src=innerWidth<768?'video/linkou_m.mp4':'video/linkou_d.mp4';v.play().then(()=>{pb.hidden=true}).catch(e=>{if(e.name!=='AbortError')pb.hidden=false})};
+ pb.hidden=!calm;
+ pb.onclick=()=>{stopped=false;go()};
+ v.onclick=()=>{if(v.paused){stopped=false;go()}else{stopped=true;v.pause();pb.hidden=false}};
+ sb.onclick=()=>{v.muted=!v.muted;sb.textContent=v.muted?'開啟聲音':'關閉聲音';sb.setAttribute('aria-pressed',String(!v.muted));if(v.paused){stopped=false;go()}};
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!stopped)go()}else v.pause()}),{threshold:.35}).observe(v)}
 $('#nextHint').addEventListener('click',()=>{const c=$('#card');scrollTo({top:c.getBoundingClientRect().top+scrollY-20,behavior:'smooth'})});
 $$('[data-cta]').forEach(a=>{a.href=CONFIG.lineUrl;if(CONFIG.lineUrl!=='#'){a.target='_blank';a.rel='noopener'}});
 // 輸入名字 → 即時刻在創始卡上（只存在這支手機，正式資料在付款時填）
@@ -493,19 +581,21 @@ fl.addEventListener('wheel',e=>{if(!window.__S3||!engaged||getComputedStyle(fl).
 function setHero(){const H=innerWidth/innerHeight<1?CONFIG.hero.m:CONFIG.hero.d,st=document.documentElement.style;st.setProperty('--hero',`url(${H[0]})`);st.setProperty('--fx',H[1]+'%');st.setProperty('--fy',H[2]+'%');$('#reticle').style.setProperty('--rx',H[1]+'%');$('#reticle').style.setProperty('--ry',H[2]+'%')}
 setHero();addEventListener('resize',setHero);
 // 創始月費
-$('#planList').innerHTML=PLANS.map(p=>`<div class="plan rv${p.hot?' hot':''}" style="--c:${p.c}">${p.hot?'<span class="badge">主推方案</span>':''}<div class="tg">${p.k} CARD</div><h3>${p.name}</h3>${CONFIG.showOrig&&p.orig?`<div class="orig">原價 <s>NT$${p.orig.toLocaleString()}</s><span class="off">-${Math.round((1-p.price/p.orig)*100)}%</span></div>`:''}<div class="pr"><sup>NT$</sup>${p.price.toLocaleString()}<small>/ 月・創始月費</small></div>${CONFIG.showOrig&&p.orig?`<div class="save"><div class="sv1">每月省 <b>NT$${(p.orig-p.price).toLocaleString()}</b></div><div class="sv2">一年省下 NT$${((p.orig-p.price)*12).toLocaleString()}</div></div>`:''}<ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>${p.hl?`<div class="hl"><span class="hk">★ ${p.hl[0]}</span><span class="hv">${p.hl[1]} <b>${p.hl[2]}</b> 堂</span></div>`:''}</div>`).join('');
+const nt=n=>'NT$'+n.toLocaleString();
+$('#easeList').innerHTML=EASE.map(e=>`<li class="rv"><b>${e[0]}${e[2]?`<i class="tbc">${e[2]}</i>`:''}</b><p>${e[1]}</p></li>`).join('');
+$('#cmpList').innerHTML=PLANS.map(p=>`<a href="#plan-${p.k}" class="${p.hot?'hot':''}" style="--c:${p.c}"><span class="cN">${p.name}</span><span class="cP">${p.price.toLocaleString()}</span><span class="cU">元／月</span><span class="cC">${p.hl?`團課 ${p.hl[2]} 堂／月`:'場地使用'}</span><span class="cW">${p.who}</span><span class="cG">看內容</span></a>`).join('');
+$('#planList').innerHTML=PLANS.map(p=>{const deal=CONFIG.showOrig&&p.orig,sv=p.orig-p.price,pct=Math.floor(sv/p.orig*100);  // 折數無條件捨去，不誇大
+return `<div id="plan-${p.k}" class="plan rv${p.hot?' hot':''}" style="--c:${p.c}">${p.hot?'<span class="badge">主推方案</span>':''}<div class="tg">${p.k} CARD</div><h3>${p.name}</h3><ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>${p.hl?`<div class="hl"><span class="hk">★ ${p.hl[0]}</span><span class="hv">${p.hl[1]} <b>${p.hl[2]}</b> 堂</span></div>`:''}
+<div class="deal">${deal?`<div class="dT"><span class="dP">省 ${pct}%</span><span class="dK">創始會員價</span></div><div class="dO">原價 <s>${nt(p.orig)}</s></div>`:''}<div class="dN"><sup>NT$</sup>${p.price.toLocaleString()}<small>/ 月</small></div>${deal?`<div class="dS"><b>每月現省 ${nt(sv)}</b><span>一年共省 ${nt(sv*12)}</span></div>`:''}<a class="btn" data-cta href="#">100 元鎖定這個價格</a><p class="dF">第一波限量 ${CONFIG.wave.total} 席・不需要綁約</p></div></div>`}).join('');
 // FAQ
 $('#faqList').innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}${f[2]?`<i class="tbc">${f[2]}</i>`:''}</p></details>`).join('');
 // 名額
 const W=CONFIG.wave,left=Math.max(0,W.total-W.taken);
-$('#cNum').innerHTML=(W.taken>0?left:W.total)+'<small>席</small>';
-$('#cTitle').textContent=W.taken>0?`${W.name}創始名額・剩餘`:`${W.name}創始名額`;
 $('#dockT').textContent=W.taken>0?`${W.name}創始名額 剩 ${left} 席`:`${W.name}創始名額 ${W.total} 席`;
 
 // 出現動畫
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 $$('.rv').forEach(el=>io.observe(el));
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$('#cBar').style.width=Math.max(3,W.taken/W.total*100)+'%'}),{threshold:.5}).observe($('#counter'));
 
 // ---------- 開場滾動動畫 ----------
 const hero=$('#hero'),tower=$('#tower'),ret=$('#reticle');
@@ -553,13 +643,13 @@ const card=$('#mcard');
 // ---------- 5F 即時 3D：絲滑 360° 旋轉（只在畫面要變時才運算，手機不發燙）----------
 import * as THREE from 'three';
 const T=new THREE.Vector3(23.35,0,-14.85),DIST=64;let EL=50*Math.PI/180;
-const LABS=[[14,3.4,-22.7],[3.1,3.4,-14.9],[4.6,2.8,-23.8],[3.8,1.6,-4.6],[18,.9,-5.9],[30.3,2.4,-28.9],[30.3,2.4,-24.6],[42.2,2.8,-8.8],[43.2,2.6,-22.2]].map(a=>new THREE.Vector3(...a));
-const CORE_H=3.4,CORES=[[10.2,23.6,-20.5,-9.4],[25.8,36.2,-20.5,-9.4],[11.2,17.2,-30.8,-27.4]];
+const LABS=[[14,3.4,-22.7],[3.1,3.4,-14.9],[4.6,2.8,-23.8],[3.8,1.6,-4.6],[20.4,.9,-5.2],[33.5,2.4,-29.2],[28.8,1.6,-24.2],[42.2,2.8,-8.8],[43.2,2.6,-22.2]].map(a=>new THREE.Vector3(...a));
+const CORE_H=3.4,CORES=[[10.25,23.6,-20.5,-9.1],[26.0,36.5,-20.5,-9.1],[10.2,17.15,-30.8,-26.95]];
 let started=false;
 window.__load3D=async function(){if(started)return;started=true;
  try{
   const fl=document.getElementById('floor');
-  const res=await fetch('model/gym.bin.gz');let buf;
+  const res=await fetch('model/gym_1223.bin.gz');let buf;
   const raw=await res.arrayBuffer();const u8=new Uint8Array(raw);
   if(u8[0]===0x1f&&u8[1]===0x8b){buf=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}else buf=raw;
   const hl=new Uint32Array(buf,0,1)[0],H=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,hl))),base=4+hl;
