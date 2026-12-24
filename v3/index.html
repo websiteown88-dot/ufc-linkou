@@ -76,12 +76,39 @@ h1{font-size:clamp(52px,8vw,128px);line-height:1.08}h1 span{display:block}
 .pane{background:var(--pane);padding:clamp(22px,2.6vw,40px);display:flex;flex-direction:column}
 .pane .n{display:flex;align-items:center;gap:10px;font-weight:700}.pane .n:before{content:'';width:14px;height:14px;background:var(--c)}
 .pane h3{font-size:clamp(26px,2.5vw,38px);margin-top:10px}
-.pane .p{margin-top:34px;font-weight:700}.pane .p strong{font:900 clamp(48px,5vw,76px)/1 var(--sans);margin-right:6px}
-.pane .o{color:var(--mute);margin-top:8px;font-size:16px}.pane .o b{color:var(--ink);margin-left:10px;white-space:nowrap}
-.pane ul{list-style:none;padding:0;margin:26px 0 30px}
-.pane li{padding:5px 0}
-.pane li.k{border:3px solid var(--c);padding:12px 14px;margin-bottom:12px;font-weight:700;font-size:19px;line-height:1.4;text-align:center}
-.pane .btn{margin-top:auto}
+.pane .hot{margin-left:auto;background:var(--red);color:#fff;font-size:14px;line-height:1;padding:7px 10px}
+.pane ul{list-style:none;padding:0;margin:18px 0 0}
+.pane li{padding:3px 0 3px 26px;position:relative}.pane li:before{content:'';position:absolute;left:3px;top:.72em;width:12px;height:6px;border:solid var(--c);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.pane .k{border:3px solid var(--c);padding:10px 14px;margin-top:16px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap}
+.k b{font-size:32px;font-weight:900;line-height:1.1;margin:0 3px}
+.deal{margin-top:auto}
+.seat{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line);font-weight:900;font-size:19px}
+.seat span{font-size:15px;font-weight:700;color:var(--red);border:2px solid var(--red);line-height:1;padding:6px 9px}
+/* 費用階梯：現在這一波最低，之後一階一階往上 */
+.stp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:7px;align-items:end;margin-top:16px;border-bottom:4px solid var(--ink);text-align:center;line-height:1.3;white-space:nowrap}
+.stp>div{position:relative;padding:13px 2px 0}
+.stp small,.stp em,.stp b{display:block;font-style:normal}
+.stp small{font-size:16px;font-weight:700}
+.stp b{font-weight:900;line-height:1.15}
+.s1{height:142px;background:var(--red);color:#fff}.s1 b{font-size:clamp(36px,3.1vw,46px)}.s1 em{font-size:15px;font-weight:700}
+.s1 i{position:absolute;left:50%;top:-43px;translate:-50% 0;background:var(--ink);color:#fff;font:700 15px/1 var(--sans);padding:9px 11px}
+.s1 i:after{content:'';position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.s2{height:178px;background:#c3cbd3}.s2 b{font-size:clamp(27px,2.2vw,32px)}
+.s3{height:226px;background:#e3e7eb}.s3 b{font-size:clamp(27px,2.2vw,32px);color:var(--mute)}
+.s2 em,.s3 em{font-size:15px;font-weight:700;color:#a3060c;margin-top:3px}
+.pane .btn{width:100%;margin-top:20px;font-size:19px;min-height:58px}
+.foot{text-align:center;font-size:15px;color:var(--mute);margin-top:12px}.foot b{color:var(--ink)}
+.plans h2 em{font-style:normal;color:var(--red)}
+.cmp,.cmpn{display:none}
+@media(max-width:1180px){
+ .win{grid-template-columns:minmax(0,1fr)}.pane{scroll-margin-top:12px}
+ .cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:32px;text-align:center;line-height:1.45}
+ .cmp a{background:#fff;border-top:6px solid var(--c);padding:14px 2px 12px;text-decoration:none;white-space:nowrap}.cmp a>*{display:block}
+ .cmp b{font-weight:700}.cmp strong{font-size:clamp(25px,7.6vw,40px);font-weight:900;line-height:1.2}.cmp small{font-size:14px;color:var(--mute)}
+ .cmp em{font-style:normal;font-weight:700;font-size:14px;border-top:1px solid var(--line);margin:9px 8px 0;padding-top:9px}.cmp u{font-size:15px;margin-top:8px;text-underline-offset:4px}
+ .cmpn{display:block;text-align:center;font-size:15px;color:var(--mute);margin-top:14px}
+}
+@media(max-width:480px){.pane{padding:22px 16px 24px}.stp{gap:5px}.s1 b{font-size:clamp(27px,9vw,37px)}.s2 b,.s3 b{font-size:clamp(21px,6.9vw,28px)}.s2 em,.s3 em{font-size:clamp(12px,3.65vw,15px);letter-spacing:-.02em}.cmp em{font-size:clamp(13px,3.7vw,14px);margin:9px 5px 0}.cmp small{font-size:clamp(13px,3.7vw,14px)}}
 
 /* 100 元 */
 .pay{padding:clamp(88px,11vw,170px) var(--gut) 0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);align-items:center}
@@ -104,7 +131,7 @@ details[open] summary:after{transform:rotate(225deg);margin-top:13px}
 details p{padding:0 40px 20px 0;color:var(--mute)}
 footer{background:var(--frame);color:#b4bcc4;font-size:14px;padding:32px var(--gut) calc(96px + env(safe-area-inset-bottom,0px))}
 .bar{position:fixed;z-index:9;left:0;right:0;bottom:0;background:var(--frame);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom,0px));translate:0 110%;visibility:hidden;transition:translate .3s,visibility .3s}
-.bar.on{translate:0 0;visibility:visible}.bar .btn{min-height:46px}
+.bar.on{translate:0 0;visibility:visible}.bar .btn{min-height:46px}.bt{line-height:1.4;white-space:nowrap}.bt small{display:block;font-size:14px;color:#c6ced6}
 #say{position:fixed;z-index:20;left:50%;bottom:90px;translate:-50% 0;background:#fff;color:#1a1216;padding:12px 20px;font-weight:500;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;width:max-content;max-width:90vw}
 #say.on{opacity:1;visibility:visible}
 
@@ -120,7 +147,6 @@ footer{background:var(--frame);color:#b4bcc4;font-size:14px;padding:32px var(--g
  .high .t{order:-1;padding:72px var(--gut) 40px}
  .run img{height:auto}.run .t{grid-template-columns:minmax(0,1fr)}
  .warm .t{order:-1}
- .win{grid-template-columns:minmax(0,1fr)}.pane .p{margin-top:18px}
  .pay dl div{grid-template-columns:6.5em 1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -163,7 +189,7 @@ footer{background:var(--frame);color:#b4bcc4;font-size:14px;padding:32px var(--g
   <div class="say" id="s3"><h2>整層，都是你的健身房</h2><p>3D 示意，實際配置以現場為準。</p></div>
 </div></section>
 
-<section class="plans" id="plans"><h2><span>今天鎖定的費率，</span><span>就是你永久的費率</span></h2><p class="sub">無需綁約，無需入會費。</p><div class="win" id="win"></div></section>
+<section class="plans" id="plans"><h2><span>現在，</span><span>是<em>最低</em>的一階</span></h2><p class="sub" id="wsub"></p><div class="cmp" id="cmp"></div><p class="cmpn">三張卡都有：全時段場地、毛巾、置物櫃</p><div class="win" id="win"></div></section>
 
 <section class="pay"><h2>鎖定創始費率，只要<em>100 元</em></h2>
   <div><dl><div><dt>入會費 0 元</dt><dd>創始會員免收</dd></div><div><dt>月費 0 元</dt><dd>林口館可以開始運動後才計費</dd></div><div class="wait"><dt>方案</dt><dd>先鎖定，之後再選<i class="tbc">待確認：能否之後再選</i></dd></div><div class="wait"><dt>名額</dt><dd>第一波額滿，費率就往上調<i class="tbc">待確認：第一波名額</i></dd></div></dl>
@@ -174,19 +200,19 @@ footer{background:var(--frame);color:#b4bcc4;font-size:14px;padding:32px var(--g
 <section class="qa" id="qa"><h2><span>付款前，</span><span>你可能想問</span></h2><div id="ql"></div></section>
 </main>
 <footer>UFC GYM 林口館，東森恩典大樓 5 樓。封面、草皮區與八角籠為 AI 情境示意圖，窗外不是實際景觀；其他照片為 UFC GYM 台灣場館實景；3D 為林口館示意。皆以現場為準。創始會員方案內容以會籍條款為準。</footer>
-<div class="bar" id="bar"><span style="white-space:nowrap">費率永久鎖定</span><a class="btn" data-cta href="#">100 元鎖定創始資格</a></div>
+<div class="bar" id="bar"><span class="bt"><b id="bt"></b><small>100 元鎖定創始資格</small></span><a class="btn" data-cta id="bb" href="#"></a></div>
 <div id="say" role="status"></div>
 
 <script>
 const CONFIG={
   lineUrl:'#',      // LINE 或付款連結。三個版本請各用一條，才知道客人從哪一版來
-  showOrig:true,
+  wave:{name:'第一波',next:'第二波',total:100}, // 進第二波時：改名稱、名額 250，下面月費照第一版的第二波頁
   draft:false        // 正式上線改 false，「待確認」會消失
 };
-const PLANS=[
- {name:'綠卡',c:'#22a565',price:699,orig:1800,t:'自己練',li:['全時段場地使用']},
- {name:'藍卡',c:'#2f7bff',price:1750,orig:2600,t:'每週一堂課',li:['每月 5 堂專屬小班課','全時段場地使用']},
- {name:'紅卡',c:'#d50f22',price:2000,orig:2900,t:'每週兩堂課',li:['每月 8 堂專屬小班課','全時段場地使用']}
+const PLANS=[  // price＝這一波，next＝下一波，orig＝原價（和第一版相同）
+ {k:'green',name:'綠卡',c:'#22a565',price:699,next:899,orig:1800,t:'自己練',who:'喜歡自己練'},
+ {k:'blue',name:'藍卡',c:'#2f7bff',price:1750,next:2000,orig:2600,t:'每週一堂課',who:'每週約 1 堂課',cls:5,hot:true},
+ {k:'red',name:'紅卡',c:'#d50f22',price:2000,next:2250,orig:2900,t:'每週兩堂課',who:'每週約 2 堂課',cls:8}
 ];
 const QA=[
  ['100 元是什麼？','創始資格登記費。完成登記，就鎖定第一波創始費率與創始會員身分。',''],
@@ -198,7 +224,14 @@ const QA=[
 ];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],n=x=>x.toLocaleString();
 /* 方案、問答 */
-$('#win').innerHTML=PLANS.map(p=>`<article class="pane" style="--c:${p.c}"><div class="n">${p.name}</div><h3>${p.t}</h3><div class="p"><strong>${n(p.price)}</strong>元／月</div>${CONFIG.showOrig?`<div class="o">原價 <s>${n(p.orig)} 元</s><b>每月省 ${n(p.orig-p.price)} 元</b></div>`:''}<ul>${[...p.li,'每次來都有毛巾和置物櫃'].map((l,i)=>`<li${i===0&&p.li.length>1?' class="k"':''}>${l}</li>`).join('')}</ul><a class="btn" data-cta href="#">鎖定${p.name}費率</a></article>`).join('');
+const WAVE=CONFIG.wave;
+$('#wsub').textContent=`${WAVE.name} ${WAVE.total} 席額滿，月費就往上調。`;
+$('#bt').textContent=`${WAVE.name}創始名額 ${WAVE.total} 席`;$('#bb').textContent='搶'+WAVE.name;
+$('#cmp').innerHTML=PLANS.map(p=>`<a href="#card-${p.k}" style="--c:${p.c}"><b>${p.name}</b><strong>${n(p.price)}</strong><small>元／月</small><em>${p.cls?`小班課 ${p.cls} 堂`:'場地使用'}</em><small>${p.who}</small><u>看內容</u></a>`).join('');
+$('#win').innerHTML=PLANS.map(p=>`<article class="pane" id="card-${p.k}" style="--c:${p.c}"><div class="n">${p.name}${p.hot?'<span class="hot">主推方案</span>':''}</div><h3>${p.t}</h3><ul><li>全時段場地使用</li><li>每次來都有毛巾和置物櫃</li></ul>${p.cls?`<div class="k"><span>專屬小班課</span><span>每月 <b>${p.cls}</b> 堂</span></div>`:''}
+<div class="deal"><div class="seat">限量 ${WAVE.total} 席<span>開放登記中</span></div>
+<div class="stp" role="img" aria-label="${WAVE.name}每月 ${p.price} 元，${WAVE.next}每月 ${p.next} 元，原價每月 ${p.orig} 元"><div class="s1"><i>你在這裡</i><small>${WAVE.name}</small><b>${n(p.price)}</b><em>元／月</em></div><div class="s2"><small>${WAVE.next}</small><b>${n(p.next)}</b><em>每月 +${n(p.next-p.price)}</em></div><div class="s3"><small>原價</small><b>${n(p.orig)}</b><em>每月 +${n(p.orig-p.price)}</em></div></div>
+<a class="btn" data-cta href="#">搶${WAVE.name} ${n(p.price)}</a><p class="foot"><b>今天只付 100 元</b>，不需要綁約</p></div></article>`).join('');
 $('#ql').innerHTML=QA.map(q=>`<details${q[2]?' class="wait"':''}><summary><span>${q[0]}${q[2]?`<i class="tbc">${q[2]}</i>`:''}</span></summary><p>${q[1]||'答案確認後補上。'}</p></details>`).join('');
 if(!CONFIG.draft){document.body.classList.remove('draft');$$('.wait').forEach(e=>e.remove())}
 /* 大樓 → 5 樓：照片和 81 張預算 3D 畫面都畫在同一張 canvas。相鄰畫面會融接，速度前後接續；到 5 樓後接一支自動環繞的影片 */
