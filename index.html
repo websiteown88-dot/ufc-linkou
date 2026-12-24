@@ -216,6 +216,9 @@ section{position:relative}
 .fvid #fSnd{right:12px;bottom:12px}
 .fvid #fPlay{left:50%;top:50%;margin:-26px 0 0 -72px;width:144px;height:52px;background:#c8102e}
 .fvid button[hidden]{display:none}
+.fhead{display:flex;justify-content:space-between;align-items:flex-end;gap:28px 48px}#film .h{font-size:clamp(38px,7.4vw,84px)}#film .h em{font-style:normal;color:var(--red2)}
+.fspec{list-style:none;margin:0;padding:0;display:flex;flex:none}.fspec li{padding:2px 34px;border-left:1px solid rgba(255,255,255,.28)}.fspec li:last-child{padding-right:0}.fspec b{display:block;font-family:var(--disp);font-weight:900;font-size:clamp(32px,4vw,52px);line-height:1.1;white-space:nowrap}.fspec small{font-size:.5em;margin-left:4px}.fspec span{display:block;margin-top:6px;font-size:17px;color:#cfcfd6;letter-spacing:.08em}
+@media(max-width:760px){.fhead{display:block}.fspec{margin-top:22px}.fspec li{flex:1;padding:2px 0 2px 18px}.fspec span{font-size:16px}}
 #film .note{margin-top:12px;font-size:13px;color:#b4b4bd}
 @media(max-width:760px){.fvid{margin-left:-20px;margin-right:-20px;border-radius:0}}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
@@ -456,8 +459,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="film" class="sec">
   <div class="wrap">
     <div class="eyebrow rv">COMING SOON</div>
-    <h2 class="h rv">從工地，到你的主場</h2>
-    <p class="lead rv">施工中的林口館，完工後長這樣。</p>
+    <div class="fhead">
+      <div><h2 class="h rv">全樓層 <em>600</em> 坪</h2>
+      <p class="lead rv">全新感受，陽光與運動的舒適空間。</p></div>
+      <ul class="fspec rv"><li><b>10<small>米</small></b><span>挑高</span></li><li><b>四面</b><span>採光</span></li></ul>
+    </div>
     <div class="fvid rv"><video id="fvid" width="1280" height="720" muted loop playsinline preload="none" poster="video/poster.jpg" aria-label="林口館從施工現場到完工的示意影片"></video>
       <button type="button" id="fPlay" aria-label="播放影片" hidden>▶ 播放影片</button>
       <button type="button" id="fSnd" aria-pressed="false">開啟聲音</button></div>
