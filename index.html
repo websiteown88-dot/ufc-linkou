@@ -385,7 +385,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .mcard .face .fm{text-shadow:0 1px 0 rgba(0,0,0,.6),0 2px 10px rgba(0,0,0,.4)}
 .mcard .face .no{color:#e3c78c}
 </style>
-</head>
+<style>
+.plan ul{display:flex;flex-wrap:wrap;gap:6px 14px}
+.plan .wT{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:16px;font-size:17px}.plan .wT b{font-weight:900;color:#fff}.plan .wT span{background:#fff;color:#c00d1f;font-size:14px;font-weight:800;padding:3px 11px;border-radius:999px}
+.stp{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;align-items:end;height:214px;margin:4px 0 18px;border-bottom:2px solid #4a4a55}
+.stp>div{position:relative;border-radius:10px 10px 0 0;text-align:center;padding:11px 2px 0;display:flex;flex-direction:column;align-items:center}
+.stp small{font-size:14px;font-weight:700}.stp b{font-family:var(--disp);font-size:27px;line-height:1.25;font-weight:700}.stp em{font-style:normal;font-size:13px;font-weight:700;color:#ff9aa4;white-space:nowrap}
+.stp .s1{height:128px;background:linear-gradient(#e3142b,#8d0a19);color:#fff;box-shadow:0 0 26px rgba(227,20,43,.45)}.stp .s1 b{font-size:42px;line-height:1.15}.stp .s1 em{color:#ffdfe2;font-weight:500}
+.stp .s2{height:158px;background:#3d3d47;color:#e2e2e8}.stp .s3{height:204px;background:#26262d;color:#b4b4be}
+.stp i{position:absolute;top:-40px;left:50%;transform:translateX(-50%);font-style:normal;background:#fff;color:#c00d1f;font-size:14px;font-weight:800;border-radius:999px;padding:4px 12px;white-space:nowrap}.stp i:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+.plan .dF strong{color:#fff;font-size:15px}
+@media(max-width:767px){.plan{padding:20px 18px 18px}.plan h3{margin:3px 0 0}.plan ul{margin-top:8px}.plan .hl{margin-top:12px;padding:9px 14px}.plan .deal{padding-top:14px}}
+</style></head>
 <body class="draft">
 
 <header id="nav">
@@ -417,7 +428,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap grid">
     <div>
       <div class="eyebrow rv">FOUNDING MEMBER</div>
-      <h2 class="h rv">成為林口館<br>創始會員</h2>
+      <h2 class="h rv">成為林口館<br><span style="color:var(--red2)">第一波</span>創始會員</h2>
       <p class="lead rv">100 元保留席位，鎖定你的創始費率。</p>
       <ul class="perks rv">
         <li><span><b>第一年至少省 <em id="saveMin">12,000</em> 元</b><small class="fee">入會費 <s>2,000</s> <strong>0 元</strong></small><small>月費鎖定創始價，訂閱期間不調漲</small></span></li>
@@ -487,8 +498,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="plans" class="sec">
   <div class="wrap">
     <div class="eyebrow rv">FOUNDING RATES · WAVE 01</div>
-    <h2 class="h rv">第一波創始月費</h2>
-    <p class="lead rv">先用 100 元鎖定創始資格，再選擇最適合你的卡別。</p>
+    <h2 class="h rv">現在，是<span style="color:var(--red2)">最低</span>的一階</h2>
+    <p class="lead rv">第一波 100 席額滿，月費就往上調。</p>
     <div class="cmp rv" id="cmpList" aria-label="三張卡快速比較"></div>
     <p class="cmpAll rv">三張卡都有：全時段場地、毛巾、置物櫃</p>
     <div class="plans" id="planList"></div>
@@ -526,7 +537,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <footer><div class="wrap"><span>© UFC GYM 林口館｜東森恩典大樓 GRACE TOWER 5F</span><span>創始會員方案內容以會籍條款為準</span></div></footer>
 
-<div id="dock"><div class="d"><b id="dockT">第一波創始名額 100 席</b><span>100 元鎖定創始資格</span></div><a class="btn" data-cta href="#">鎖定費率</a></div>
+<div id="dock"><div class="d"><b id="dockT">第一波創始名額 100 席</b><span>100 元鎖定創始資格</span></div><a class="btn" data-cta href="#">搶第一波</a></div>
 
 <script>
 /* =====================================================================
@@ -535,7 +546,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 const CONFIG={
   lineUrl:'#',                       // LINE 官方帳號（帶「林口館／第一波」標籤的加好友連結）
   tourUrl:'https://bucolic-meerkat-eea828.netlify.app',  // 3D 參觀
-  wave:{name:'第一波',total:100,taken:0},                 // taken＝已鎖定人數（要用真實數字）
+  wave:{name:'第一波',next:'第二波',total:100,taken:0},                 // taken＝已鎖定人數（要用真實數字）
   hero:{m:['img/hero_m.jpg',54,70],d:['img/hero_d.jpg',49,80]},
   // 5F 360° 剖面圖（3D 模型輸出 36 張，每 10° 一張）與各區標籤在每張圖上的位置（%）
   spin:{dir:'img/spin_1223/',n:36,names:["入口櫃台", "八角籠", "沙包區", "軟墊區", "HYROX｜DUT 草皮區", "心肺區", "重訓區", "團課教室", "更衣淋浴"],labs:[[[30.7, 33], [4.7, 45], [11.9, 32.4], [3, 66.7], [42.9, 66.4], [69.5, 25.9], [60.9, 33.6], [94.7, 56.7], [90.9, 35]], [[34, 30.9], [7, 39.4], [16.6, 28.2], [3, 59.6], [39.1, 65.1], [74.5, 28.4], [64.1, 35.2], [93, 63], [94.4, 40.2]], [[37.7, 29.3], [10.4, 34.3], [22, 24.7], [3, 52.8], [35.6, 63.2], [78.9, 31.5], [67, 37.1], [89.8, 69], [96.8, 46.1]], [[41.7, 28.1], [14.6, 29.8], [27.8, 21.9], [3, 46.3], [32.8, 60.9], [82.8, 35.3], [69.5, 39.3], [84.8, 74.7], [97, 52.4]], [[45.8, 27.4], [19.5, 26], [34, 19.8], [5, 40.3], [30.6, 58.3], [85.9, 39.5], [71.5, 41.9], [78.4, 79.7], [97, 59.1]], [[50, 27.1], [25, 22.9], [40.5, 18.4], [8.9, 35], [29, 55.5], [88.1, 44.2], [72.9, 44.8], [70.5, 83.6], [95.7, 65.8]], [[54.2, 27.4], [30.9, 20.4], [47, 17.7], [13.6, 30.3], [28.2, 52.6], [89.3, 49.3], [73.7, 47.8], [61.6, 86.2], [92, 72.4]], [[58.3, 28.1], [37.2, 18.7], [53.7, 17.7], [19, 26.4], [28, 49.6], [89.4, 54.7], [73.8, 51], [52.1, 87.3], [86.4, 78.4]], [[62.3, 29.3], [43.6, 17.7], [60.2, 18.5], [25, 23.2], [28.5, 46.7], [88.1, 60.1], [73.1, 54.2], [42.5, 86.9], [79.2, 83.7]], [[66, 30.9], [50.1, 17.3], [66.6, 20], [31.3, 20.8], [29.7, 44], [85.4, 65.4], [71.7, 57.3], [33.3, 84.9], [70.5, 87.8]], [[69.3, 33.1], [56.6, 17.7], [72.8, 22.1], [37.9, 19.1], [31.4, 41.5], [81.4, 70.4], [69.5, 60.2], [24.9, 81.5], [60.7, 90.3]], [[72.2, 35.6], [63, 18.7], [78.6, 25], [44.7, 18.2], [33.5, 39.3], [76, 74.7], [66.6, 62.8], [17.8, 77], [50.3, 91.3]], [[74.6, 38.5], [69.2, 20.5], [83.9, 28.6], [51.6, 18], [36.1, 37.4], [69.5, 78.3], [63, 64.9], [12.2, 71.6], [39.9, 90.5]], [[76.3, 41.7], [75.1, 23], [88.5, 32.9], [58.5, 18.5], [39, 35.9], [62, 80.8], [58.9, 66.5], [8.2, 65.7], [30.1, 88]], [[77.3, 45.1], [80.6, 26.1], [92.4, 37.8], [65.2, 19.8], [42.2, 34.7], [53.9, 82.1], [54.5, 67.5], [5.9, 59.5], [21.3, 84]], [[77.5, 48.7], [85.5, 29.9], [95.2, 43.4], [71.7, 21.9], [45.5, 34], [45.6, 82], [49.9, 67.9], [5.1, 53.3], [14, 78.8]], [[76.8, 52.4], [89.8, 34.4], [96.9, 49.4], [77.9, 24.6], [49, 33.7], [37.6, 80.7], [45.3, 67.5], [5.7, 47.3], [8.3, 72.8]], [[75.3, 56], [93.1, 39.5], [97, 55.8], [83.6, 28.2], [52.4, 33.7], [30.2, 78.1], [40.9, 66.5], [7.6, 41.7], [4.5, 66.2]], [[72.8, 59.3], [95.3, 45.2], [95.9, 62.4], [88.7, 32.4], [55.8, 34.2], [23.7, 74.5], [36.8, 64.8], [10.6, 36.6], [3, 59.5]], [[69.5, 62.4], [96.3, 51.3], [92.9, 68.9], [93.1, 37.4], [59.1, 35.2], [18.4, 70.1], [33.3, 62.7], [14.5, 32], [3, 52.8]], [[65.4, 64.9], [95.9, 57.6], [88.2, 75.1], [96.5, 43], [62.2, 36.5], [14.4, 65.1], [30.4, 60.1], [19.1, 28.1], [3, 46.5]], [[60.6, 66.8], [93.9, 64], [81.8, 80.6], [97, 49.2], [65, 38.1], [11.8, 59.8], [28.2, 57.1], [24.4, 24.9], [5.4, 40.6]], [[55.4, 68], [90.1, 70.3], [73.8, 85.1], [97, 55.9], [67.4, 40.2], [10.6, 54.4], [26.8, 54], [30, 22.3], [8.9, 35.3]], [[50, 68.4], [84.7, 76], [64.6, 88.2], [97, 62.9], [69.4, 42.5], [10.7, 49], [26.2, 50.8], [36, 20.4], [13.3, 30.6]], [[44.6, 68], [77.6, 80.9], [54.6, 89.8], [96.4, 70], [70.9, 45.1], [12, 44], [26.3, 47.7], [42.3, 19.3], [18.3, 26.6]], [[39.4, 66.8], [69.2, 84.7], [44.3, 89.7], [92.1, 76.7], [71.7, 47.9], [14.2, 39.3], [27.1, 44.6], [48.6, 18.8], [24, 23.4]], [[34.6, 64.9], [59.8, 87], [34.4, 88], [86, 82.9], [72, 50.8], [17.4, 35], [28.6, 41.8], [55, 19], [30.1, 20.8]], [[30.5, 62.3], [49.9, 87.8], [25.3, 84.7], [78, 88.2], [71.6, 53.8], [21.3, 31.4], [30.6, 39.2], [61.2, 19.8], [36.5, 19]], [[27.2, 59.3], [39.9, 87], [17.5, 80.1], [68.7, 92.1], [70.5, 56.7], [25.8, 28.3], [33.1, 37], [67.3, 21.4], [43.1, 17.9]], [[24.7, 55.9], [30.5, 84.6], [11.2, 74.5], [58.3, 94.4], [68.6, 59.4], [30.7, 25.8], [36, 35.1], [73.2, 23.7], [49.8, 17.5]], [[23.2, 52.4], [22.1, 80.8], [6.7, 68.2], [47.5, 94.9], [66.1, 61.9], [36.1, 23.9], [39.3, 33.6], [78.6, 26.6], [56.5, 17.8]], [[22.5, 48.7], [15.1, 75.8], [3.9, 61.7], [36.8, 93.5], [63, 64], [41.6, 22.6], [42.7, 32.5], [83.5, 30.2], [63.1, 18.9]], [[22.7, 45.1], [9.7, 70.1], [3, 55.1], [26.8, 90.4], [59.4, 65.7], [47.3, 22], [46.4, 31.9], [87.8, 34.5], [69.5, 20.7]], [[23.7, 41.7], [6.1, 63.9], [3.2, 48.7], [18.1, 85.9], [55.5, 66.8], [53, 22], [50.1, 31.6], [91.2, 39.3], [75.6, 23.2]], [[25.4, 38.5], [4.1, 57.4], [5, 42.8], [10.9, 80.1], [51.3, 67.3], [58.7, 22.7], [53.8, 31.9], [93.6, 44.7], [81.3, 26.4]], [[27.8, 35.6], [3.7, 51.1], [8, 37.3], [5.6, 73.6], [47, 67.1], [64.2, 24], [57.4, 32.5], [94.8, 50.6], [86.4, 30.3]]]},
@@ -553,9 +564,9 @@ const ZONES=[
  ['08','巴西柔術','r_kids2.jpg','BJJ','穿上道服，從白帶開始。大人小孩都能學，在練習中培養合作與自信。','34% 45%']
 ];
 const PLANS=[
- {k:'GREEN',name:'綠卡',c:'#22c55e',price:699,orig:1800,who:'喜歡自己練',items:['全時段場地使用','每次運動專屬毛巾','專屬置物櫃']},
- {k:'BLUE',name:'藍卡',c:'#3b82f6',price:1750,orig:2600,who:'每週約 1 堂課',items:['全時段場地使用','每次運動專屬毛巾','專屬置物櫃',],hl:['專屬團課','每月可選',5],hot:true},
- {k:'RED',name:'紅卡',c:'#ff2a3f',price:2000,orig:2900,who:'每週約 2 堂課',items:['全時段場地使用','每次運動專屬毛巾','專屬置物櫃',],hl:['專屬團課','每月可選',8]}
+ {k:'GREEN',name:'綠卡',c:'#22c55e',price:699,next:899,orig:1800,who:'喜歡自己練',items:['全時段場地使用','每次運動專屬毛巾','專屬置物櫃']},
+ {k:'BLUE',name:'藍卡',c:'#3b82f6',price:1750,next:2000,orig:2600,who:'每週約 1 堂課',items:['全時段場地使用','每次運動專屬毛巾','專屬置物櫃',],hl:['專屬團課','每月可選',5],hot:true},
+ {k:'RED',name:'紅卡',c:'#ff2a3f',price:2000,next:2250,orig:2900,who:'每週約 2 堂課',items:['全時段場地使用','每次運動專屬毛巾','專屬置物櫃',],hl:['專屬團課','每月可選',8]}
 ];
 // 「第一年至少省」＝入會費 2,000（創始會員免收）＋三張卡中省最少的那張 ×12，取到千位；改價格會自動跟著變
 const JOIN_FEE=2000;
@@ -598,10 +609,10 @@ $$('[data-cta]').forEach(a=>{a.href=CONFIG.lineUrl;if(CONFIG.lineUrl!=='#'){a.ta
 // 創始月費
 const nt=n=>'NT$'+n.toLocaleString();
 $('#easeList').innerHTML=EASE.map(e=>`<li class="rv"><b>${e[0]}${e[2]?`<i class="tbc">${e[2]}</i>`:''}</b><p>${e[1]}</p></li>`).join('');
-$('#cmpList').innerHTML=PLANS.map(p=>`<a href="#plan-${p.k}" class="${p.hot?'hot':''}" style="--c:${p.c}"><span class="cN">${p.name}</span><span class="cP">${p.price.toLocaleString()}</span><span class="cU">元／月</span><span class="cC">${p.hl?`團課 ${p.hl[2]} 堂／月`:'場地使用'}</span><span class="cW">${p.who}</span><span class="cG">看內容</span></a>`).join('');
+$('#cmpList').innerHTML=PLANS.map(p=>`<a href="#plan-${p.k}" style="--c:${p.c}"><span class="cN">${p.name}</span><span class="cP">${p.price.toLocaleString()}</span><span class="cU">元／月</span><span class="cC">${p.hl?`團課 ${p.hl[2]} 堂／月`:'場地使用'}</span><span class="cW">${p.who}</span><span class="cG">看內容</span></a>`).join('');
 $('#planList').innerHTML=PLANS.map(p=>{const deal=CONFIG.showOrig&&p.orig,sv=p.orig-p.price,pct=Math.floor(sv/p.orig*100);  // 折數無條件捨去，不誇大
 return `<div id="plan-${p.k}" class="plan rv${p.hot?' hot':''}" style="--c:${p.c}">${p.hot?'<span class="badge">主推方案</span>':''}<div class="tg">${p.k} CARD</div><h3>${p.name}</h3><ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>${p.hl?`<div class="hl"><span class="hk">★ ${p.hl[0]}</span><span class="hv">${p.hl[1]} <b>${p.hl[2]}</b> 堂</span></div>`:''}
-<div class="deal">${deal?`<div class="dT"><span class="dP">省 ${pct}%</span><span class="dK">創始會員價</span></div><div class="dO">原價 <s>${nt(p.orig)}</s></div>`:''}<div class="dN"><sup>NT$</sup>${p.price.toLocaleString()}<small>/ 月</small></div>${deal?`<div class="dS"><b>每月現省 ${nt(sv)}</b><span>一年共省 ${nt(sv*12)}</span></div>`:''}<a class="btn" data-cta href="#">100 元鎖定這個價格</a><p class="dF">第一波限量 ${CONFIG.wave.total} 席・不需要綁約</p></div></div>`}).join('');
+<div class="deal"><div class="wT"><b>限量 ${CONFIG.wave.total} 席</b><span>開放登記中</span></div><div class="stp" role="img" aria-label="${CONFIG.wave.name}每月 ${p.price} 元，${CONFIG.wave.next}每月 ${p.next} 元，原價每月 ${p.orig} 元"><div class="s1"><i>你在這裡</i><small>${CONFIG.wave.name}</small><b>${p.price.toLocaleString()}</b><em>元／月</em></div><div class="s2"><small>${CONFIG.wave.next}</small><b>${p.next.toLocaleString()}</b><em>每月 ＋${(p.next-p.price).toLocaleString()}</em></div><div class="s3"><small>原價</small><b>${p.orig.toLocaleString()}</b><em>每月 ＋${sv.toLocaleString()}</em></div></div><a class="btn" data-cta href="#">搶${CONFIG.wave.name} ${p.price.toLocaleString()}</a><p class="dF"><strong>今天只付 100 元</strong>・不需要綁約</p></div></div>`}).join('');
 // FAQ
 $('#faqList').innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}${f[2]?`<i class="tbc">${f[2]}</i>`:''}</p></details>`).join('');
 // 名額
