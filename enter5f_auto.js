@@ -31,7 +31,9 @@ function put(m,al,z=1,x=W/2,y=H/2){const s=Math.max(W/m.width,H/m.height)*z*D,w=
 function frames(x){const a=Math.floor(x),f=x-a;if(x>=N-1.001&&end){put(end,1);return}
   if(bm.has(a)&&(f<.01||bm.has(a+1))){put(bm.get(a),1);if(f>=.01)put(bm.get(a+1),f);return}
   let lo=-1,hi=-1;bm.forEach((_,i)=>{if(i<=x&&i>lo)lo=i;if(i>=x&&(hi<0||i<hi))hi=i});if(lo<0)lo=hi;if(hi<0)hi=lo;if(lo<0)return;put(bm.get(lo),1);if(hi>lo)put(bm.get(hi),(x-lo)/(hi-lo))}
-let bot=1e9;const goal=()=>{const q=walk.getBoundingClientRect(),t=clamp(-q.top/(q.height-H));bot=q.bottom;return idle&&t>A&&t<B?A+Math.round((t-A)/(B-A)*(N-1))/(N-1)*(B-A):t};   // 停下來才對齊到整張，滑動中不分格
+/* 手機：3D 出現後只再停一小段就放行，手指滑了畫面就會動 */
+const R0=.93,AT=touch?.955:.86;if(touch)walk.style.height='400vh';
+let bot=1e9;const goal=()=>{const q=walk.getBoundingClientRect(),raw=clamp(-q.top/(q.height-H)),t=touch?(raw<R0?raw*.8/R0:.8+(raw-R0)/(1-R0)*.2):raw;bot=q.bottom;return idle&&t>A&&t<B?A+Math.round((t-A)/(B-A)*(N-1))/(N-1)*(B-A):t};   // 停下來才對齊到整張，滑動中不分格
 let idt=0;const moved=()=>{idle=0;clearTimeout(idt);idt=setTimeout(()=>{idle=1;kick()},160)};
 function step(now){raf=0;const t=goal(),gap=now-last,dt=Math.min(50,gap||16);last=now;
   if(touch&&!light&&gap<200){late=gap>27?late+1:Math.max(0,late-.25);if(late>8){light=true;fit(true)}}if(cur<0||still){cur=t;vel=0}if(t!==cur)dir=t>cur?1:-1;
@@ -49,20 +51,24 @@ function step(now){raf=0;const t=goal(),gap=now-last,dt=Math.min(50,gap||16);las
   live.classList.toggle('end',cur>.79);bars();live.classList.toggle('on',ready&&cur>.795);
   spin();if(cur!==t)kick()}
 const kick=()=>{raf||(raf=requestAnimationFrame(step))};
+/* 手機上手指在滑時先不轉，停下來才轉，滑動才會順 */
 /* 5 樓自動旋轉：推近到一半就先下載，推近播完從第一格接著轉；離開畫面就暫停。播不了時停在最後一張圖 */
 let vid=null;
-function mk(){if(vid||still||slowNet)return;vid=document.createElement('video');vid.muted=true;vid.loop=true;vid.playsInline=true;vid.setAttribute('muted','');vid.setAttribute('playsinline','');vid.preload='auto';vid.disablePictureInPicture=true;vid.setAttribute('aria-label','林口館 5 樓全區 3D 示意，自動慢慢旋轉一圈');vid.src='video/spin_'+K+'.mp4?v=2';const v=vid;v.addEventListener('playing',()=>{if(v===vid){ready=true;kick()}});S[2].before(v)}
+function mk(){if(vid||still||slowNet)return;vid=document.createElement('video');vid.muted=true;vid.loop=true;vid.playsInline=true;vid.setAttribute('muted','');vid.setAttribute('playsinline','');vid.preload='auto';vid.disablePictureInPicture=true;vid.setAttribute('aria-label','林口館 5 樓全區 3D 示意，自動慢慢旋轉一圈');vid.src=K==='t'?'video/spin5_t.mp4':'video/spin_w.mp4?v=2';const v=vid;v.addEventListener('playing',()=>{if(v===vid){ready=true;kick()}});S[2].before(v)}
 function spin(){if(cur>.12&&(full||cur>.62))mk();   // 先讓推近畫面下載完，影片才不會搶網路
-  if(!vid)return;const see=cur>=.795&&bot>8&&!document.hidden;
+  if(!vid)return;const see=cur>=.795&&bot>8&&(!touch||idle)&&!document.hidden;
   if(see){if(vid.paused)vid.play().catch(()=>{})}else{if(!vid.paused)vid.pause();if(cur<.75&&vid.currentTime){ready=false;vid.currentTime=0}}}
 addEventListener('touchend',()=>{if(vid&&vid.paused)spin()},{passive:true});document.addEventListener('visibilitychange',spin);
 const bars=()=>document.body.classList.toggle('in3d',cur>.79&&bot>H*.75);
 /* 先讓封面出現，再載推近畫面 */
 const go1=()=>{if(!started){started=true;load()}},ph=$('#ph');if(ph.complete&&ph.naturalWidth)go1();else{ph.addEventListener('load',go1);setTimeout(go1,4000)}
-addEventListener('scroll',()=>{moved();kick()},{passive:true});addEventListener('resize',fit);fit();window.enter3D=()=>scrollTo({top:walk.offsetTop+(walk.offsetHeight-H)*.88,behavior:still?'auto':'smooth'});document.fonts.ready.then(()=>{tw=tag.offsetWidth;th=tag.offsetHeight;kick()});
-/* 在首頁點畫面（按鈕除外）：自動慢慢帶到 5 樓。客人自己滑、滾輪或按鍵就立刻停下，交還控制 */
-let auto=0;const halt=()=>{if(auto){cancelAnimationFrame(auto);auto=0}};
+addEventListener('scroll',()=>{moved();kick()},{passive:true});addEventListener('resize',fit);fit();window.enter3D=()=>scrollTo({top:walk.offsetTop+(walk.offsetHeight-H)*(touch?.955:.88),behavior:still?'auto':'smooth'});document.fonts.ready.then(()=>{tw=tag.offsetWidth;th=tag.offsetHeight;kick()});
+/* 喜歡用點的客人：點畫面（按鈕除外）自動慢慢帶到 5 樓；到了 5 樓再點一下，往下一段。
+   自動前進時碰一下螢幕、滾輪或按鍵就停，交還控制 */
+let auto=0,cut=-1e4;const halt=()=>{if(auto){cancelAnimationFrame(auto);auto=0;cut=performance.now()}};
 for(const e of ['touchstart','wheel','keydown','mousedown'])addEventListener(e,halt,{passive:true});
-live.addEventListener('click',e=>{if(cur>.06||e.target.closest('a,.btn'))return;const y0=scrollY,y1=walk.offsetTop+(walk.offsetHeight-H)*.86;if(still){scrollTo(0,y1);return}
-  halt();let t0=0;const T=6500,go=n=>{t0=t0||n;const x=Math.min(1,(n-t0)/T),k=x<.5?2*x*x:1-2*(1-x)*(1-x);scrollTo({top:y0+(y1-y0)*k,behavior:'instant'});auto=x<1?requestAnimationFrame(go):0};auto=requestAnimationFrame(go)});
+live.addEventListener('click',e=>{if(e.target.closest('a,.btn,#toCard')||performance.now()-cut<500)return;
+  if(cur>.79){if(touch)scrollTo({top:walk.offsetTop+walk.offsetHeight-50,behavior:still?'auto':'smooth'});return}
+  const y0=scrollY,all=(walk.offsetHeight-H)*AT,y1=walk.offsetTop+all;if(still){scrollTo(0,y1);return}
+  halt();let t0=0;const T=Math.max(1200,6500*(y1-y0)/all),go=n=>{t0=t0||n;const x=Math.min(1,(n-t0)/T),k=x<.5?2*x*x:1-2*(1-x)*(1-x);scrollTo({top:y0+(y1-y0)*k,behavior:'instant'});auto=x<1?requestAnimationFrame(go):0};auto=requestAnimationFrame(go)});
 })();
