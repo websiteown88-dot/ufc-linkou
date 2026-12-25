@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>UFC GYM 林口館｜創始會員，就是你</title>
-<meta name="description" content="成為 UFC GYM 林口館創始會員。100 元，永久鎖定你的創始費率。東森恩典大樓 5 樓，挑高 6 米以上。">
+<meta name="description" content="成為 UFC GYM 林口館創始會員。100 元，永久鎖定你的創始費率。東森恩典大樓 5 樓，挑高 10 米、四面採光。">
 <meta property="og:title" content="UFC GYM 林口館｜創始會員，就是你">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://websiteown88-dot.github.io/ufc-linkou/v3/">
@@ -166,11 +166,11 @@ footer{background:var(--frame);color:#b4bcc4;font-size:14px;padding:32px var(--g
 <main>
 <section class="high">
   <div class="tall"><img src="img/v4/ai/turf_t_1640.webp" width="1640" height="2051" loading="lazy" decoding="async" alt="紅色草皮訓練區緊鄰整面落地窗（情境示意）"><span class="src">AI 情境示意圖</span></div>
-  <div class="t"><h2><span>挑高 6 米以上，</span><span>放手練</span></h2><p class="sub">整面落地窗，天花板大約兩層樓高。跑步、推舉、甩戰繩，動作都能做到底。</p></div>
+  <div class="t"><h2><span>挑高 10 米</span><span>四面採光，</span><span>放手練</span></h2><p class="sub">整面落地窗，天花板大約三層樓高。跑步、推舉、甩戰繩，動作都能做到底。</p></div>
 </section>
 
 <section class="run">
-  <div class="t"><h2><span>真正的八角籠，</span><span>就在 5 樓</span></h2><p class="sub">想學格鬥、想流汗，或只是想動一動，都從這裡開始。</p></div>
+  <div class="t"><h2>專業場地</h2><p class="sub">想學格鬥、想流汗，或只是想動一動，都從這裡開始。</p></div>
   <picture><source media="(max-width:820px)" srcset="img/v4/ai/octagon_t_1440.webp" width="1440" height="1800"><img srcset="img/v4/ai/octagon_w_1600.webp 1600w, img/v4/ai/octagon_w_2880.webp 2880w" sizes="100vw" src="img/v4/ai/octagon_w_1600.webp" width="2880" height="1620" loading="lazy" decoding="async" alt="站在八角籠裡看向落地窗，黑色檯面印著 UFC GYM TAIWAN（情境示意）"></picture><span class="src">AI 情境示意圖</span>
 </section>
 
@@ -189,7 +189,7 @@ footer{background:var(--frame);color:#b4bcc4;font-size:14px;padding:32px var(--g
   <div class="say" id="s3"><h2>整層，都是你的健身房</h2><p>3D 示意，實際配置以現場為準。</p></div>
 </div></section>
 
-<section class="plans" id="plans"><h2><span>現在，</span><span>是<em>最低</em>的一階</span></h2><p class="sub" id="wsub"></p><div class="cmp" id="cmp"></div><p class="cmpn">三張卡都有：全時段場地、毛巾、置物櫃</p><div class="win" id="win"></div></section>
+<section class="plans" id="plans"><h2><span>創始會員</span><span>搶先登記</span></h2><div class="cmp" id="cmp"></div><p class="cmpn">三張卡都有：全時段場地、毛巾、置物櫃</p><div class="win" id="win"></div></section>
 
 <section class="pay"><h2>鎖定創始費率，只要<em>100 元</em></h2>
   <div><dl><div><dt>入會費 0 元</dt><dd>創始會員免收</dd></div><div><dt>月費 0 元</dt><dd>林口館可以開始運動後才計費</dd></div><div class="wait"><dt>方案</dt><dd>先鎖定，之後再選<i class="tbc">待確認：能否之後再選</i></dd></div><div class="wait"><dt>名額</dt><dd>第一波額滿，費率就往上調<i class="tbc">待確認：第一波名額</i></dd></div></dl>
@@ -225,7 +225,7 @@ const QA=[
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],n=x=>x.toLocaleString();
 /* 方案、問答 */
 const WAVE=CONFIG.wave;
-$('#wsub').textContent=`${WAVE.name} ${WAVE.total} 席額滿，月費就往上調。`;
+
 $('#bt').textContent=`${WAVE.name}創始名額 ${WAVE.total} 席`;$('#bb').textContent='搶'+WAVE.name;
 $('#cmp').innerHTML=PLANS.map(p=>`<a href="#card-${p.k}" style="--c:${p.c}"><b>${p.name}</b><strong>${n(p.price)}</strong><small>元／月</small><em>${p.cls?`小班課 ${p.cls} 堂`:'場地使用'}</em><small>${p.who}</small><u>看內容</u></a>`).join('');
 $('#win').innerHTML=PLANS.map(p=>`<article class="pane" id="card-${p.k}" style="--c:${p.c}"><div class="n">${p.name}${p.hot?'<span class="hot">主推方案</span>':''}</div><h3>${p.t}</h3><ul><li>全時段場地使用</li><li>每次來都有毛巾和置物櫃</li></ul>${p.cls?`<div class="k"><span>專屬小班課</span><span>每月 <b>${p.cls}</b> 堂</span></div>`:''}
@@ -234,39 +234,51 @@ $('#win').innerHTML=PLANS.map(p=>`<article class="pane" id="card-${p.k}" style="
 <a class="btn" data-cta href="#">搶${WAVE.name} ${n(p.price)}</a><p class="foot"><b>今天只付 100 元</b>，不需要綁約</p></div></article>`).join('');
 $('#ql').innerHTML=QA.map(q=>`<details${q[2]?' class="wait"':''}><summary><span>${q[0]}${q[2]?`<i class="tbc">${q[2]}</i>`:''}</span></summary><p>${q[1]||'答案確認後補上。'}</p></details>`).join('');
 if(!CONFIG.draft){document.body.classList.remove('draft');$$('.wait').forEach(e=>e.remove())}
-/* 大樓 → 5 樓：照片和 81 張預算 3D 畫面都畫在同一張 canvas。相鄰畫面會融接，速度前後接續；到 5 樓後接一支自動環繞的影片 */
+/* 大樓 → 5 樓：照片和 97 張預算 3D 畫面都畫在同一張 canvas。相鄰畫面會對齊後融接，速度前後接續；到 5 樓後接一支自動環繞的影片 */
 const live=$('#live'),walk=$('#walk'),fl=$('#fl'),g=fl.getContext('2d',{alpha:true}),tag=$('#tag'),orb=$('#orb'),S=[$('#s1'),$('#s2'),$('#s3')],still=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches;
-const N=81,DIR='img/v4/fly2/',ORB='img/v4/orbit/',A=.4,B=.8,NEAR=touch?5:8,P5=[1009,871],BAND=[[915,884],[1103,836],[1103,857],[915,907]],OV=1.35,SPR=touch?.027:.018;let vel=0,idle=0;
+const N=97,DIR='img/v4/fly2/',ORB='img/v4/orbit/',A=.4,B=.8,NEAR=touch?5:8,P5=[1009,871],BAND=[[915,884],[1103,836],[1103,857],[915,907]],OV=1.35,SPR=touch?.027:.018;let vel=0,idle=0;
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)},pad=i=>String(i).padStart(2,'0');
 const ein=x=>{x=clamp(x);return (x<.5?x*x:x-.25)/.75};                   // 慢慢起步，之後等速
 const FR={w:[1920,1080,437],t:[810,1620,560]};                             // 畫面寬、高、第一格對應照片的高度
 let W=0,H=0,D=1,K='',gen=0,photo=null,lead=null,end=null,blobs=[],bm=new Map(),busy=new Set(),started=false,cur=-1,last=0,raf=0,tw=0,th=0,dir=1;
 const bit=async u=>createImageBitmap(await(await fetch(u)).blob());
-const at=()=>clamp((cur-A)/(B-A))*(N-1);
+/* 樓層升起那段（第 38～54 張）多一張中間格；ix：路程 0–80 → 第幾張，un：反過來 */
+const ix=u=>u<38?u:u<54?2*u-38:u+16,un=x=>x<38?x:x<70?(x+38)/2:x-16,nm=i=>{const u=un(i);return pad(Math.floor(u))+(u%1?'h':'')};
+let WP=null;fetch(DIR+'warp.json').then(r=>r.json()).then(j=>{WP=j;kick()},()=>{});
+const at=()=>ix(clamp((cur-A)/(B-A))*80);
 async function load(){const my=++gen,k=K;bm.forEach(b=>b.close());bm.clear();busy.clear();blobs=[];lead=end=null;
   if(!photo)bit('img/hero_d.jpg').then(b=>{photo=b;kick()},()=>{});
   bit(`${DIR}${k}in.webp`).then(b=>{if(my===gen){lead=b;kick()}},()=>{});
   const o=[];for(const s of [10,5,2,1])for(let i=0;i<N;i+=s)if(!o.includes(i))o.push(i);
-  let q=0;const next=async()=>{while(my===gen&&q<o.length){const i=o[q++];try{const b=await(await fetch(`${DIR}${k}${pad(i)}.webp`)).blob();if(my===gen){blobs[i]=b;fill()}}catch(e){}}};
+  let q=0;const next=async()=>{while(my===gen&&q<o.length){const i=o[q++];try{const b=await(await fetch(`${DIR}${k}${nm(i)}.webp`)).blob();if(my===gen){blobs[i]=b;fill()}}catch(e){}}};
   await Promise.all([next(),next(),next(),next()]);if(my===gen)bit(`${DIR}${k}end.webp`).then(b=>{if(my===gen){end=b;kick()}},()=>{});if(my===gen&&!still){orb.src=`${ORB}${k}.mp4`;orb.preload='auto';play()}}
 /* 只留附近的畫面在記憶體，另外每 10 張固定留一張，快速滑動時也有得畫 */
 function fill(){const c=at(),keep=i=>i%10===0||Math.abs(i-c)<=NEAR+3;bm.forEach((b,i)=>{if(!keep(i)){b.close();bm.delete(i)}});
   while(busy.size<3){let best=-1,bd=1e9;for(let i=0;i<N;i++){if(!blobs[i]||bm.has(i)||busy.has(i))continue;const d=(i-c)*dir,near=Math.abs(i-c)<=NEAR;if(!near&&i%10)continue;const w=near?(d>=0?d:-d*1.6):100+Math.abs(d);if(w<bd){bd=w;best=i}}
     if(best<0)return;const i=best,my=gen;busy.add(i);createImageBitmap(blobs[i]).then(b=>{if(my!==gen){b.close();return}busy.delete(i);bm.set(i,b);if(Math.abs(i-at())<12)kick();fill()},()=>{if(my===gen){busy.delete(i);blobs[i]=null}})}}
-function fit(){const w=live.clientWidth,h=live.clientHeight;if(w===W&&h===H)return;W=w;H=h;D=Math.min(devicePixelRatio||1,2);fl.width=Math.round(W*D);fl.height=Math.round(H*D);g.imageSmoothingQuality=touch?'medium':'high';tw=tag.offsetWidth;th=tag.offsetHeight;const k=W/H<1.15?'t':'w';if(k!==K){K=k;if(started)load()}kick()}
+function fit(){const w=live.clientWidth,h=live.clientHeight;if(w===W&&h===H)return;W=w;H=h;D=Math.min(devicePixelRatio||1,2);fl.width=Math.round(W*D);fl.height=Math.round(H*D);g.imageSmoothingQuality='medium';tw=tag.offsetWidth;th=tag.offsetHeight;const k=W/H<1.15?'t':'w';if(k!==K){K=k;if(started)load()}kick()}
 /* m 以畫面中心鋪滿；z 是額外倍率 */
 function put(m,al,z=1,x=W/2,y=H/2){const s=Math.max(W/m.width,H/m.height)*z*D,w=m.width*s,h=m.height*s;g.globalAlpha=al;g.drawImage(m,x*D-w/2,y*D-h/2,w,h);g.globalAlpha=1}
+/* 相鄰兩張先依鏡頭移動各走一段、對齊了再融接，中間不會有疊影（參數由 tools/fly_warp.js 算出） */
+function warp(m,q,al){const s=Math.max(W/m.width,H/m.height)*D;g.globalAlpha=al;g.setTransform(q[0]*s,q[1]*s,q[2]*s,q[3]*s,W/2*D+q[4]*s,H/2*D+q[5]*s);g.drawImage(m,-m.width/2,-m.height/2);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1}
+function pair(a,b,i,f){const w=WP&&WP[K];if(!w){put(a,1);put(b,f);return}
+  const v=j=>w[i*6+j]/1e5,m=[1+v(0),v(1),v(2),1+v(3),v(4)*a.width,v(5)*a.height],d=m[0]*m[3]-m[1]*m[2],I=[m[3]/d,-m[1]/d,-m[2]/d,m[0]/d];I.push(-I[0]*m[4]-I[2]*m[5],-I[1]*m[4]-I[3]*m[5]);
+  const M=[1+v(0)*f,v(1)*f,v(2)*f,1+v(3)*f,m[4]*f,m[5]*f];
+  put(a,1);warp(a,M,1);
+  warp(b,[M[0]*I[0]+M[2]*I[1],M[1]*I[0]+M[3]*I[1],M[0]*I[2]+M[2]*I[3],M[1]*I[2]+M[3]*I[3],M[0]*I[4]+M[2]*I[5]+M[4],M[1]*I[4]+M[3]*I[5]+M[5]],f)}
 function frames(x){const a=Math.floor(x),f=x-a;if(x>=N-1.001&&end){put(end,1);return}
-  if(bm.has(a)&&(f<.01||bm.has(a+1))){put(bm.get(a),1);if(f>=.01)put(bm.get(a+1),f);return}
+  if(bm.has(a)&&(f<.01||bm.has(a+1))){if(f<.01)put(bm.get(a),1);else pair(bm.get(a),bm.get(a+1),a,f);return}
   let lo=-1,hi=-1;bm.forEach((_,i)=>{if(i<=x&&i>lo)lo=i;if(i>=x&&(hi<0||i<hi))hi=i});if(lo<0)lo=hi;if(hi<0)hi=lo;if(lo<0)return;put(bm.get(lo),1);if(hi>lo)put(bm.get(hi),(x-lo)/(hi-lo))}
-const goal=()=>{const t=clamp(-walk.getBoundingClientRect().top/(walk.offsetHeight-H));return idle&&t>A&&t<B?A+Math.round((t-A)/(B-A)*(N-1))/(N-1)*(B-A):t};   // 停下來才對齊到整張，滑動中不分格
+const goal=()=>{const t=clamp(-walk.getBoundingClientRect().top/(walk.offsetHeight-H));return idle&&t>A&&t<B?A+un(Math.round(ix((t-A)/(B-A)*80)))/80*(B-A):t};   // 停下來才對齊到整張，滑動中不分格
 let idt=0;const moved=()=>{idle=0;clearTimeout(idt);idt=setTimeout(()=>{idle=1;if(started)kick()},160)};
 function step(now){raf=0;const t=goal(),dt=Math.min(50,now-last||16);last=now;if(cur<0||still){cur=t;vel=0}if(t!==cur)dir=t>cur?1:-1;
   /* 臨界阻尼彈簧：起步、停下都有漸進，不會一格一頓，也不會衝過頭 */
   {const x=cur-t,e=Math.exp(-SPR*dt),n=(vel+SPR*x)*dt;cur=t+(x+n)*e;vel=(vel-SPR*n)*e;if(Math.abs(cur-t)<.0003&&Math.abs(vel)<.00001){cur=t;vel=0}}
   const [fw,fh,hv]=FR[K],z=ein((cur-.02)/(A-.02)),s0=Math.max(W/2000,H/1137),s1=Math.max(W/fw,H/fh)*fh/hv,s=s0*Math.pow(s1/s0,z),c=1-sm(.02,.31,cur);
-  const px=W/2+(P5[0]-1000)*s0*c,py=H/2+(P5[1]-568.5)*s0*c,f=sm(.315,A,cur);
-  if(cur<A){if(photo){g.drawImage(photo,(px-P5[0]*s)*D,(py-P5[1]*s)*D,2000*s*D,1137*s*D);
+  const px=W/2+(P5[0]-1000)*s0*c,py0=H/2+(P5[1]-568.5)*s0*c,f=sm(.315,A,cur);
+  /* 照片下緣一直貼住畫面底部，不露空白；夠大之後才把 5 樓帶到正中間 */
+  const e=H-(1137-P5[1])*s-py0,q=H*.05*sm(.02,.12,cur),py=py0+(e+Math.hypot(e,q))/2*(1-sm(.36,A,cur));
+  if(cur<A){if(photo){g.clearRect(0,0,fl.width,fl.height);g.drawImage(photo,(px-P5[0]*s)*D,(py-P5[1]*s)*D,2000*s*D,1137*s*D);
       g.globalAlpha=1-f;g.beginPath();BAND.forEach(([x,y],i)=>g[i?'lineTo':'moveTo']((px+(x-P5[0])*s)*D,(py+(y-P5[1])*s)*D));g.closePath();g.fillStyle='rgba(255,40,56,.3)';g.fill();g.lineWidth=3*D;g.strokeStyle='#ff2b3d';g.stroke();g.globalAlpha=1;
       if(f>0&&lead)put(lead,f,OV*s/s1,px,py)}}
   else frames(at());
