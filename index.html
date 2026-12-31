@@ -422,6 +422,14 @@ function z(){var c=document.getElementById('mcard');if(!c)return;var w=c.offsetW
 /* 方案按鈕跟卡別同色（紅卡維持原本紅色） */
 #plan-GREEN .btn{background:#128543;box-shadow:0 10px 30px rgba(34,180,90,.3)}#plan-GREEN .btn:hover,#plan-GREEN .btn:active{background:#0d6b35}
 #plan-BLUE .btn{background:#2566d8;box-shadow:0 10px 30px rgba(60,125,240,.32)}#plan-BLUE .btn:hover,#plan-BLUE .btn:active{background:#1a4fae}
+</style><style>
+.plan:after{content:"";position:absolute;inset:0;top:0;right:0;bottom:0;left:0;border:3px solid var(--c);border-radius:inherit;opacity:0;transition:opacity .25s;pointer-events:none;z-index:3}
+.plan.rv.in{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),translate .25s ease-out,box-shadow .25s}
+.plans.has .plan.hot:not(.on){border-color:var(--line);box-shadow:none}
+.plan.on{border-color:var(--c);box-shadow:0 0 38px -4px var(--c)}.plan.on:after{opacity:1}
+@media(hover:hover) and (min-width:821px){.plan.on{translate:0 -8px}}
+@media(max-width:820px){.plan.on{box-shadow:0 0 22px -4px var(--c)}.cmp a:active{box-shadow:0 0 0 2px var(--c)}}
+@media(prefers-reduced-motion:reduce){.plan.on{translate:none}.plan:after,.plan.rv.in{transition:none}}
 </style></head>
 <body class="draft">
 
@@ -684,6 +692,12 @@ function sway(now){if(!cardOn)return;requestAnimationFrame(sway);
   // 反光位置跟著卡片角度走：輕輕晃時慢慢掃過，翻面時快速閃過
   const a=((ry+90)%180+180)%180-90,x=Math.max(-60,Math.min(60,a*5));for(const q of glints)q.style.transform=`translateX(${x.toFixed(2)}%)`}
 })();
+</script>
+<script>
+{const ps=[...document.querySelectorAll('.plan')],box=document.getElementById('planList');
+const on=p=>{ps.forEach(x=>x.classList.toggle('on',x===p));box.classList.toggle('has',!!p)};
+if(matchMedia('(hover:hover)').matches){ps.forEach(p=>{p.addEventListener('mouseenter',()=>on(p));p.addEventListener('focusin',()=>on(p))});box.addEventListener('mouseleave',()=>on(null));box.addEventListener('focusout',()=>on(null))}
+else if('IntersectionObserver' in window){let cur=null;const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)cur=e.target;else if(cur===e.target)cur=null});on(cur)},{rootMargin:'-50% 0px -49% 0px'});ps.forEach(p=>io.observe(p))}}
 </script>
 </body>
 </html>
