@@ -8,7 +8,8 @@ export function makeFar({T,s,mob,glow,win,wnN,U}){
  const B=D.B.map(b=>[b[0],b[1],pt(b[2])]),W=D.W.map(w=>({w:w[0],l:w[1],c:w[2],p:pt(w[3])})),RA=D.R.map(pt);
  /* 地面 */
  const AC={g:'#9dbb79',p:'#93b571',w:'#7fa362',a:'#8fb4c8',c:'#c58a62',k:'#b9bcc0',d:'#cdb691',L:'#8f9f63',r:'#e3dfd3',o:'#d8d7d3',i:'#cfd0cd',s:'#dfdbcd'};
- const Z=out?(mob?2048:4096):mob?1536:3072,[c1,x1]=cv(Z,'#dcdcd4'),[c0,x0]=cv(Z/2,'#8aa56b'),[ce,xe]=cv(mob?768:1024,'#000');
+ let x1,c1;const Z=out?(mob?2048:4096):mob?1536:3072,Q1=cv(Z,'#dcdcd4'),[c0,x0]=cv(Z/2,'#8aa56b'),[ce,xe]=cv(mob?768:1024,'#000');
+ [c1,x1]=Q1;g.paint=(...a)=>paint(...a);
  if(D.G){const c=document.createElement('canvas');c.width=c.height=310;const x=c.getContext('2d'),d=x.createImageData(310,310);D.G.forEach((h,j)=>{const b=[...h].map(q=>parseInt(q,16).toString(2).padStart(4,'0')).join('').slice(-310);for(let i=0;i<310;i++){const o=(j*310+i)*4,n=(i*37+j*91+(i*j)%13)%17;d.data[o]=106+n;d.data[o+1]=140+n;d.data[o+2]=82+n;d.data[o+3]=b[i]=='1'?255:0}});x.putImageData(d,0,0);x1.save();x1.scale(1,-1);WD=()=>x1.drawImage(c,-3100,-3100,6200,6200);WD();x1.restore()}
  D.A.forEach(a=>pg(x1,pt(a[1]),AC[a[0]]));
  {const[c,x]=cv(Z/2);x.fillStyle=x.strokeStyle='#20242c';B.forEach(([h,k,p])=>{if(k==7)return;const o=h*.62,q=p.map(a=>[a[0]+o,a[1]+o]);x.beginPath();const add=v=>{let t=0;v.forEach((a,i)=>{const b=v[(i+1)%v.length];t+=a[0]*b[1]-b[0]*a[1]});if(t<0)v=v.slice().reverse();v.forEach((a,i)=>i?x.lineTo(...a):x.moveTo(...a));x.closePath()};add(p);add(q);p.forEach((a,i)=>{const j=(i+1)%p.length;add([a,p[j],q[j],q[i]])});x.fill('nonzero')});var shade=()=>{x1.save();x1.setTransform(1,0,0,1,0,0);x1.globalAlpha=.3;x1.globalCompositeOperation='source-atop';x1.drawImage(c,0,0,Z,Z);x1.restore()}}
@@ -21,6 +22,11 @@ export function makeFar({T,s,mob,glow,win,wnN,U}){
  const tx=c=>{const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=mob?4:8;return t},ring=(c,y,o,e)=>{const mt=new T.MeshLambertMaterial({map:tx(c),...o});if(e)glow(mt,tx(e),1.5);const m=new T.Mesh(new T.RingGeometry(R,R2,128,1),mt);m.rotation.x=-Math.PI/2;m.position.y=y;g.add(m)};
  ring(c1,0,{alphaTest:.5,side:T.DoubleSide},ce);ring(c0,-7);
  {const m=new T.Mesh(new T.CylinderGeometry(R2,R2,24,128,1,true),new T.MeshLambertMaterial({color:0x9a968a,side:T.DoubleSide}));m.position.y=-19.05;g.add(m)}
+ /* 近看用：把這一圈的路面用高解析重畫到指定畫布（x 已設好「公尺→像素」） */
+ const paint=(x,e)=>{const an=q=>{q.save();q.beginPath();q.arc(0,0,R2,0,7);q.arc(0,0,R,0,7,true);q.clip()};an(x);an(e);x.fillStyle='#dcdcd4';x.fillRect(-R2,-R2,2*R2,2*R2);if(WD){x.save();x.scale(1,-1);const o=x1;x1=x;WD();x1=o;x.restore()}D.A.forEach(a=>pg(x,pt(a[1]),AC[a[0]]));low.forEach(w=>ln(x,w.p,w.w+7,'#c9ccce'));low.forEach(w=>ln(x,w.p,w.w,'#6a7076'));
+  gr.forEach(w=>ln(x,w.p,w.w+4,'#c6c5bd'));gr.forEach(w=>ln(x,w.p,w.w+.5,'#eceae3'));gr.forEach(w=>ln(x,w.p,w.w,w.c?'#70767b':'#8f9498'));gr.filter(w=>w.c==2).forEach(w=>{ln(x,w.p,.22,'#f6f7f7',[4,6]);if(w.w>9)for(const o of[-1,1])ln(x,off(w.p,o*(w.w/2-.6)),.18,'#f6f7f7')});
+  x.fillStyle='rgba(32,36,44,.26)';x.beginPath();B.forEach(([h,k,p])=>{if(k==7)return;const o=h*.4,q=p.map(a=>[a[0]+o,a[1]+o]),add=v=>{let t=0;v.forEach((a,i)=>{const b=v[(i+1)%v.length];t+=a[0]*b[1]-b[0]*a[1]});if(t<0)v=v.slice().reverse();v.forEach((a,i)=>i?x.lineTo(...a):x.moveTo(...a));x.closePath()};add(p);add(q);p.forEach((a,i)=>{const j=(i+1)%p.length;add([a,p[j],q[j],q[i]])})});x.fill('nonzero');
+  gr.filter(w=>w.c).forEach(w=>{ln(e,w.p,w.w+12,'rgba(255,160,80,.12)');ln(e,w.p,w.w,'rgba(255,178,100,.24)')});x.restore();e.restore()};
  /* 立體：P 有窗的牆、Q 屋頂／高架／橋 */
  const buf=()=>({v:[],n:[],c:[],u:[]}),P=buf(),Q=buf(),C=new T.Color(),quad=(b,a,n,c,u)=>{for(const i of[0,1,2,0,2,3]){b.v.push(a[i][0],a[i][2],-a[i][1]);b.n.push(n[0],n[2],-n[1]);b.c.push(c.r,c.g,c.b);if(u)b.u.push(u[i][0],u[i][1])}};
  const prism=(p,z0,z1,wc,rc,wn)=>{p.forEach((a,i)=>{const b=p[(i+1)%p.length],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);if(l<.05)return;const U=Math.max(1,Math.round(l/7)),v0=z0/3.3,v1=z1/3.3;quad(wn?P:Q,[[...a,z0],[...b,z0],[...b,z1],[...a,z1]],[dy/l,-dx/l,0],wc,wn&&[[0,v0],[U,v0],[U,v1],[0,v1]])});
