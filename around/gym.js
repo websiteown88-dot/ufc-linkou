@@ -38,7 +38,6 @@ T.gymTile=canvasTex(1024,1024,(g,w,h)=>{const n=4,t=w/n;for(let r=0;r<n;r++)for(
 T.tile=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#d8d8d4';g.fillRect(0,0,w,h);const s=w/4;for(let y=0;y<4;y++)for(let x=0;x<4;x++){const v=210+rnd()*15;g.fillStyle=`rgb(${v},${v},${v-4})`;g.fillRect(x*s+2,y*s+2,s-4,s-4)}});
 T.brick=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#bdb8b1';g.fillRect(0,0,w,h);const bh=h/15,bw=w/5;for(let r=0;r<15;r++){const off=(r%2)*bw/2;for(let c=-1;c<6;c++){const v=222+rnd()*20;g.fillStyle=`rgb(${v},${v-2},${v-6})`;g.fillRect(c*bw+off+3,r*bh+3,bw-6,bh-6)}}});
 T.chain=canvasTex(64,64,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='#5c5f63';g.lineWidth=5;g.beginPath();g.moveTo(0,h/2);g.lineTo(w/2,0);g.lineTo(w,h/2);g.lineTo(w/2,h);g.closePath();g.stroke()});
-T.lockers=canvasTex(256,512,(g,w,h)=>{g.fillStyle='#111';g.fillRect(0,0,w,h);for(let t=0;t<2;t++){const y0=t*h/2;g.fillStyle='#b5121b';g.fillRect(8,y0+8,w-16,h/2-16);g.fillStyle='rgba(0,0,0,.35)';for(let i=0;i<6;i++)g.fillRect(w*.3,y0+30+i*12,w*.4,4);g.fillStyle='#222';g.fillRect(w-46,y0+h/4-24,16,48);g.fillStyle='#ddd';g.fillRect(w*.38,y0+h/2-70,w*.24,28)}});
 T.shelf=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#141414';g.fillRect(0,0,w,h);g.fillStyle='#b5121b';for(let r=0;r<5;r++)for(let c=0;c<4;c++){g.fillRect(14+c*124,14+r*100,108,82)}g.fillStyle='#ddd';for(let r=0;r<5;r++)for(let c=0;c<4;c++)if(rnd()>.4)g.fillRect(40+c*124,40+r*100,56,48)});
 
 /* ---------- materials ---------- */
@@ -53,7 +52,7 @@ const M={
   ceiling:std(0x141416,.95),
   screen:std(0x061226,.3,0,{emissive:0x2a7fe0,emissiveIntensity:.9}),
 };
-M.lockerSide=std(0x111111,.6);
+
 
 /* ---------- building constants (from 施工圖) ---------- */
 const GX=[0,10.8,23.35,35.9,46.7], GY=[0,10.125,19.575,29.7];
@@ -339,7 +338,14 @@ function sled(){const g=new THREE.Group();for(const x of[-.3,.3])box(g,.06,.06,1
 function medRack(){const g=new THREE.Group();box(g,1.4,1.4,.45,M.black,0,.7,0);for(let r=0;r<3;r++)for(let c=0;c<3;c++){const s=new THREE.Mesh(new THREE.SphereGeometry(.15,16,12),(r+c)%2?M.red:std(0x1a1a1a,.5));s.position.set(-.45+c*.45,.22+r*.45,.15);s.castShadow=true;g.add(s)}return g}
 function battleRope(x0,y0,len,off){const pts=[];const n=30;for(let i=0;i<=n;i++){const t=i/n;pts.push(new THREE.Vector3(x0-len*t,.03+.02*Math.sin(t*20),-(y0+off*Math.sin(t*Math.PI)+Math.sin(t*9)*.12)))}
   const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),80,.025,8),std(0x161616,.8));m.castShadow=true;scene.add(m)}
-function lockerBank(L,dbl=false){const g=new THREE.Group();const front=std(0xffffff,.5,0,{map:rep(T.lockers,L/.42,1)});const mats=[M.lockerSide,M.lockerSide,M.lockerSide,M.lockerSide,front,dbl?front:M.lockerSide];const m=new THREE.Mesh(BG(L,1.92,dbl?.9:.45),mats);m.position.y=.96+.08;m.castShadow=m.receiveShadow=true;g.add(m);box(g,L,.08,dbl?.86:.42,M.black,0,.04,0);return g}
+let LKN=0;
+/* 亮面倒影：天花嵌燈、木地板、對面櫃子（隨視角移動） */
+const GLOSS=canvasTex(1024,512,(c,w,h)=>{const q=c.createLinearGradient(0,0,0,h);[[0,'#8d8a86'],[.3,'#6d6a68'],[.46,'#35302f'],[.52,'#2a2020'],[.6,'#6b5236'],[1,'#c9a878']].forEach(a=>q.addColorStop(...a));c.fillStyle=q;c.fillRect(0,0,w,h);for(let i=0;i<24;i++){c.fillStyle=i%2?'#5a1216':'#0d0d0f';c.fillRect(i*w/24,h*.4,w/24,h*.17)}for(const[y,n,r]of[[.13,7,20],[.24,12,15],[.33,18,10],[.405,16,8],[.45,20,5]])for(let i=0;i<n;i++){const x=(i+.5)*w/n,Y=y*h,G=c.createRadialGradient(x,Y,0,x,Y,r);G.addColorStop(0,'#fff');G.addColorStop(.55,'#fff8e8');G.addColorStop(1,'rgba(255,245,225,0)');c.fillStyle=G;c.fillRect(x-r,Y-r,2*r,2*r)}},false);GLOSS.mapping=THREE.EquirectangularReflectionMapping;
+const glossy=(color,ex={})=>{const m=new THREE.MeshPhysicalMaterial({color,roughness:.1,metalness:0,ior:2.1,envMap:GLOSS,envMapIntensity:1.5,...ex});m.userData.env=GLOSS;return m};
+/* 置物櫃：亮面紅黑相間（2027-01-01 照使用者照片）。每排各畫一張：上下兩層棋盤格、左上角櫃號（上單下雙） */
+function lockerBank(L,dbl=false){const g=new THREE.Group(),n=Math.max(2,Math.round(L/.42));
+ const face=()=>{const D=typeof IS_MOBILE!='undefined'&&IS_MOBILE?96:144,R=D/.42,h=Math.round(1.92*R),s0=LKN;LKN+=n;const t=canvasTex(n*D,h,(c,w,H)=>{c.fillStyle='#050505';c.fillRect(0,0,w,H);for(let i=0;i<n;i++)for(let r=0;r<2;r++){const red=(i+r)%2==0,x=i*D+1.5,y=r*H/2+1.5,a=D-3,b=H/2-3,q=c.createLinearGradient(x,y,x+a*.5,y+b);q.addColorStop(0,red?'#ee1a22':'#1b1b1e');q.addColorStop(.5,red?'#dd141c':'#101012');q.addColorStop(1,red?'#c51018':'#0a0a0b');c.fillStyle=q;c.fillRect(x,y,a,b);c.fillStyle=red?'#120405':'#d8141c';c.font=`700 ${Math.round(D*.17)}px Arial,sans-serif`;c.textBaseline='top';c.fillText(String((s0+i)*2+1+r).padStart(2,'0'),x+D*.07,y+D*.07)}},false);return glossy(0xffffff,{map:t})};
+ M.lockerSide??=glossy(0x0b0b0d);const front=face(),mats=[M.lockerSide,M.lockerSide,M.lockerSide,M.lockerSide,front,dbl?face():M.lockerSide];const m=new THREE.Mesh(BG(L,1.92,dbl?.9:.45),mats);m.position.y=.96+.08;m.castShadow=m.receiveShadow=true;g.add(m);box(g,L,.08,dbl?.86:.42,M.black,0,.04,0);return g}
 function longBench(L){const g=new THREE.Group();box(g,L,.06,.4,std(0x6b4a2e,.6),0,.45,0);for(const x of[-L/2+.2,L/2-.2])box(g,.06,.42,.3,M.black,x,.21,0);return g}
 function speaker(){const g=new THREE.Group();cyl(g,.02,.02,1.6,M.black,0,.8,0,8);box(g,.35,.55,.3,M.black,0,1.85,0);return g}
 
@@ -839,17 +845,17 @@ const ZONES=[
  {k:'pt',name:'私人教練區',cam:[[36.8,1.8,-0.2],[44,1.0,-2.5]],label:[42.2,1.8,2.4],
   desc:'13.9 坪獨立空間，由教練一對一指導，依你的目標安排課表。',
   tags:['一對一','客製課表']},
- {k:'locker',name:'更衣淋浴',cam:[[41.0,1.7,-23.3],[44.5,1.0,-27.5]],label:[43.2,22.2,2.6],
+ {k:'locker',name:'更衣淋浴',cam:[[40.75,1.65,-24.4],[46.5,1.0,-24.5]],label:[43.2,22.2,2.6],
   desc:'男更衣室 17 坪、女更衣室 23.9 坪，設有獨立淋浴間、置物櫃與化妝台，練完直接梳洗上班。',
   tags:['獨立淋浴間','置物櫃','化妝台'],
   // 分段介紹：自動導覽會依序帶到每一段
   subs:[
-   {n:'置物櫃',cam:[[41.0,1.7,-23.3],[44.5,1.0,-27.5]],
+   {n:'置物櫃',cam:[[40.75,1.65,-24.4],[46.5,1.0,-24.5]],
     d:'男更衣室 17 坪、女更衣室 23.9 坪，整排置物櫃搭配長凳，換裝空間寬敞。'},
    {n:'淋浴間',cam:[[43.4,7.4,-12.2],[39.8,0.4,-16.3]],mt:[39.7,16.2],md:9,
     d:'一人一間的獨立淋浴間，黑玻璃隔間、紅色門片，附滑桿蓮蓬頭，練完直接沖澡。'},
    {n:'吹髮化妝區',cam:[[43.5,1.65,-18.3],[45.2,1.15,-20.3]],mt:[44.9,19.7],md:8.2,
     d:'鏡台前設有固定式吹風機與座椅，吹頭髮、整理妝髮都很方便，練完可以直接出門上班。'}]}
 ];
-scene.traverse(m=>{for(const a of m.isMesh?[].concat(m.material):[])if(a.isMeshStandardMaterial){a.envMap=env;a.envMapIntensity=.7}});
+scene.traverse(m=>{for(const a of m.isMesh?[].concat(m.material):[])if(a.isMeshStandardMaterial){if(a.userData.env)continue;a.envMap=env;a.envMapIntensity=.7}});
 return{scene,ceil,crowd,tick:t=>{for(const f of ANIMS)f(t);for(const g of GONE)if(!g.visible)g.position.y=-90},zones:ZONES.filter(z=>z.label)}}
