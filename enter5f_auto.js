@@ -5,7 +5,7 @@ const st=document.createElement('style');st.textContent=".walk{--sans:var(--ente
 const box=document.createElement('div');box.className='live';box.id='live';box.innerHTML="  <img id=\"ph\" src=\"@@IMG\" width=\"2000\" height=\"1137\" fetchpriority=\"high\" decoding=\"async\" alt=\"東森恩典大樓外觀，左半是夜景、右半是白天\">\n  <canvas id=\"fl\" role=\"img\" aria-label=\"鏡頭推近東森恩典大樓，上方樓層升起，露出 5 樓的健身房\"></canvas>\n  <div id=\"tag\" aria-hidden=\"true\">5 樓</div>\n  <div class=\"say\" id=\"s1\"><h2>就在這棟大樓的 5 樓</h2><p>東森恩典大樓，林口的新地標。</p></div>\n  <div class=\"say\" id=\"s2\"><h2>打開 5 樓</h2></div>\n  <div class=\"say\" id=\"s3\"><p>5 樓全區 3D 示意。</p></div>\n".replace('src="@@IMG"','src="img/hero_d.webp" onerror="this.onerror=null;this.src=\'img/hero_d.jpg\'"');box.append(hero);host.append(box);
 const live=$('#live'),walk=$('#walk'),fl=$('#fl'),g=fl.getContext('2d',{alpha:true}),tag=$('#tag'),S=[$('#s1'),$('#s2'),$('#s3')],still=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches;
 live.classList.toggle('touch',touch);
-const N=81,DIR={w:BASE+'img/v4/fly2/',t:'img/fly_t/'},A=.4,B=.8,NEAR=touch?5:8,P5=[1009,871],BAND=[[915,884],[1103,836],[1103,857],[915,907]],OV=1.35,SPR=touch?.027:.018;let vel=0,idle=0,full=false;
+const N=81,DIR={w:BASE+'img/v4/fly2/',t:'img/fly_t/'},A=.4,B=.8,NEAR=touch?5:8,P5=[1009,871],BAND=[[915,884],[1103,836],[1103,857],[915,907]],OV=1.35,SPR=.027;let vel=0,idle=0,full=false;
 /* 輕量模式：舊手機、慢速網路或省流量時，推近圖片只用一半、畫布縮小；捲動中發現跟不上也會自動切換 */
 const nc=navigator.connection||{},slowNet=!!nc.saveData||/2g|3g/.test(nc.effectiveType||'');let light=touch&&(slowNet||(navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=4),late=0;
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)},pad=i=>String(i).padStart(2,'0');
@@ -25,18 +25,18 @@ async function load(){const my=++gen,k=K;bm.forEach(b=>b.close());bm.clear();bus
 function fill(){const c=at(),keep=i=>i%10===0||Math.abs(i-c)<=NEAR+3;bm.forEach((b,i)=>{if(!keep(i)){b.close();bm.delete(i)}});
   while(busy.size<3){let best=-1,bd=1e9;for(let i=0;i<N;i++){if(!blobs[i]||bm.has(i)||busy.has(i))continue;const d=(i-c)*dir,near=Math.abs(i-c)<=NEAR;if(!near&&i%10)continue;const w=near?(d>=0?d:-d*1.6):100+Math.abs(d);if(w<bd){bd=w;best=i}}
     if(best<0)return;const i=best,my=gen;busy.add(i);mkb(blobs[i]).then(b=>{if(my!==gen){b.close();return}busy.delete(i);bm.set(i,b);if(Math.abs(i-at())<12)kick();fill()},()=>{if(my===gen){busy.delete(i);blobs[i]=null}})}}
-function fit(force){const w=live.clientWidth,h=live.clientHeight;if(force!==true&&w===W&&h===H)return;W=w;H=h;D=Math.min(devicePixelRatio||1,light?1.2:touch?1.6:2);fl.width=Math.round(W*D);fl.height=Math.round(H*D);g.imageSmoothingQuality=touch?'medium':'high';tw=tag.offsetWidth;th=tag.offsetHeight;const k=W/H<1.15?'t':'w';if(k!==K){K=k;if(started)load();if(vid){vid.remove();vid=null;ready=false}}kick()}
+function fit(force){const w=live.clientWidth,h=live.clientHeight;if(force!==true&&w===W&&h===H)return;W=w;H=h;D=touch?Math.min(devicePixelRatio||1,light?1.2:1.6):Math.min(devicePixelRatio||1,light?1:Math.max(1,2000/W));fl.width=Math.round(W*D);fl.height=Math.round(H*D);g.imageSmoothingQuality=touch?'medium':'high';tw=tag.offsetWidth;th=tag.offsetHeight;const k=W/H<1.15?'t':'w';if(k!==K){K=k;if(started)load();if(vid){vid.remove();vid=null;ready=false}}kick()}
 /* m 以畫面中心鋪滿；z 是額外倍率 */
 function put(m,al,z=1,x=W/2,y=H/2){const s=Math.max(W/m.width,H/m.height)*z*D,w=m.width*s,h=m.height*s;g.globalAlpha=al;g.drawImage(m,x*D-w/2,y*D-h/2,w,h);g.globalAlpha=1}
 function frames(x){const a=Math.floor(x),f=x-a;if(x>=N-1.001&&end){put(end,1);return}
   if(bm.has(a)&&(f<.01||bm.has(a+1))){put(bm.get(a),1);if(f>=.01)put(bm.get(a+1),f);return}
   let lo=-1,hi=-1;bm.forEach((_,i)=>{if(i<=x&&i>lo)lo=i;if(i>=x&&(hi<0||i<hi))hi=i});if(lo<0)lo=hi;if(hi<0)hi=lo;if(lo<0)return;put(bm.get(lo),1);if(hi>lo)put(bm.get(hi),(x-lo)/(hi-lo))}
-/* 手機：3D 出現後只再停一小段就放行，手指滑了畫面就會動 */
-const R0=.93,AT=touch?.955:.86;if(touch)walk.style.height='400vh';
-let bot=1e9;const goal=()=>{const q=walk.getBoundingClientRect(),raw=clamp(-q.top/(q.height-H)),t=touch?(raw<R0?raw*.8/R0:.8+(raw-R0)/(1-R0)*.2):raw;bot=q.bottom;return idle&&t>A&&t<B?A+Math.round((t-A)/(B-A)*(N-1))/(N-1)*(B-A):t};   // 停下來才對齊到整張，滑動中不分格
+/* 手機、電腦都一樣：3D 出現後只再停一小段就放行，手指滑了畫面就會動 */
+const R0=.93,AT=.955;walk.style.height='400vh';
+let bot=1e9;const goal=()=>{const q=walk.getBoundingClientRect(),raw=clamp(-q.top/(q.height-H)),t=raw<R0?raw*.8/R0:.8+(raw-R0)/(1-R0)*.2;bot=q.bottom;return idle&&t>A&&t<B?A+Math.round((t-A)/(B-A)*(N-1))/(N-1)*(B-A):t};   // 停下來才對齊到整張，滑動中不分格
 let idt=0;const moved=()=>{idle=0;clearTimeout(idt);idt=setTimeout(()=>{idle=1;kick()},160)};
 function step(now){raf=0;const t=goal(),gap=now-last,dt=Math.min(50,gap||16);last=now;
-  if(touch&&!light&&gap<200){late=gap>27?late+1:Math.max(0,late-.25);if(late>8){light=true;fit(true)}}if(cur<0||still){cur=t;vel=0}if(t!==cur)dir=t>cur?1:-1;
+  if(!light&&gap<200){late=gap>27?late+1:Math.max(0,late-.25);if(late>8){light=true;fit(true)}}if(cur<0||still){cur=t;vel=0}if(t!==cur)dir=t>cur?1:-1;
   /* 臨界阻尼彈簧：起步、停下都有漸進，不會一格一頓，也不會衝過頭 */
   {const x=cur-t,e=Math.exp(-SPR*dt),n=(vel+SPR*x)*dt;cur=t+(x+n)*e;vel=(vel-SPR*n)*e;if(Math.abs(cur-t)<.0003&&Math.abs(vel)<.00001){cur=t;vel=0}}
   const [fw,fh,hv]=FR[K],z=ein((cur-.02)/(A-.02)),s0=Math.max(W/2000,H/1137),s1=Math.max(W/fw,H/fh)*fh/hv,s=s0*Math.pow(s1/s0,z),c=1-sm(.02,.31,cur);
@@ -62,7 +62,7 @@ addEventListener('touchend',()=>{if(vid&&vid.paused)spin()},{passive:true});docu
 const bars=()=>document.body.classList.toggle('in3d',cur>.79&&bot>H*.75);
 /* 先讓封面出現，再載推近畫面 */
 const go1=()=>{if(!started){started=true;load()}},ph=$('#ph');if(ph.complete&&ph.naturalWidth)go1();else{ph.addEventListener('load',go1);setTimeout(go1,4000)}
-addEventListener('scroll',()=>{moved();kick()},{passive:true});addEventListener('resize',fit);fit();window.enter3D=()=>scrollTo({top:walk.offsetTop+(walk.offsetHeight-H)*(touch?.955:.88),behavior:still?'auto':'smooth'});document.fonts.ready.then(()=>{tw=tag.offsetWidth;th=tag.offsetHeight;kick()});
+addEventListener('scroll',()=>{moved();kick()},{passive:true});addEventListener('resize',fit);fit();window.enter3D=()=>scrollTo({top:walk.offsetTop+(walk.offsetHeight-H)*AT,behavior:still?'auto':'smooth'});document.fonts.ready.then(()=>{tw=tag.offsetWidth;th=tag.offsetHeight;kick()});
 /* 喜歡用點的客人：點畫面（按鈕除外）自動慢慢帶到 5 樓；到了 5 樓再點一下，往下一段。
    自動前進時碰一下螢幕、滾輪或按鍵就停，交還控制 */
 let auto=0,cut=-1e4;const halt=()=>{if(auto){cancelAnimationFrame(auto);auto=0;cut=performance.now()}};
