@@ -28,7 +28,8 @@ function fill(){const c=at(),keep=i=>i%10===0||Math.abs(i-c)<=NEAR+3;bm.forEach(
     if(best<0)return;const i=best,my=gen;busy.add(i);mkb(blobs[i]).then(b=>{if(my!==gen){b.close();return}busy.delete(i);bm.set(i,b);if(Math.abs(i-at())<12)kick();fill()},()=>{if(my===gen){busy.delete(i);blobs[i]=null}})}}
 /* 手機封面底部有面板時，照片往上移，5 樓才不會被蓋住；面板淡出、換成底部一條時照片下緣仍蓋得住 */
 function panel(){const p=pm,s=Math.max(W/2000,H/1137);PH=p?p.offsetHeight:0;SH=PH?Math.max(0,Math.round(H/2+(P5[1]-568.5)*s+th/2+12-(H-PH))):0;$('#ph').style.transform=SH?`translateY(${-SH}px)`:''}
-function fit(force){const w=live.clientWidth,h=live.clientHeight;if(force!==true&&w===W&&h===H)return;W=w;H=h;D=touch?Math.min(devicePixelRatio||1,light?1.2:1.6):Math.min(devicePixelRatio||1,light?1:Math.max(1,2000/W));fl.width=Math.round(W*D);fl.height=Math.round(H*D);g.imageSmoothingQuality=touch?'medium':'high';tw=tag.offsetWidth;th=tag.offsetHeight;panel();const k=W/H<1.15?'t':'w';if(k!==K){K=k;if(started)load();if(vid){vid.remove();vid=null;ready=false}}kick()}
+let WT=0,WH=1;   // 這一段的位置和高度，尺寸改變才重量，捲動中不量
+function fit(force){const w=live.clientWidth,h=live.clientHeight;WT=walk.offsetTop;WH=walk.offsetHeight;if(force!==true&&w===W&&h===H)return;W=w;H=h;D=touch?Math.min(devicePixelRatio||1,light?1.2:1.6):Math.min(devicePixelRatio||1,light?1:Math.max(1,2000/W));fl.width=Math.round(W*D);fl.height=Math.round(H*D);g.imageSmoothingQuality=touch?'medium':'high';tw=tag.offsetWidth;th=tag.offsetHeight;panel();const k=W/H<1.15?'t':'w';if(k!==K){K=k;if(started)load();if(vid){vid.remove();vid=null;ready=false}}kick()}
 /* m 以畫面中心鋪滿；z 是額外倍率 */
 function put(m,al,z=1,x=W/2,y=H/2){const s=Math.max(W/m.width,H/m.height)*z*D,w=m.width*s,h=m.height*s;g.globalAlpha=al;g.drawImage(m,x*D-w/2,y*D-h/2,w,h);g.globalAlpha=1}
 function frames(x){const a=Math.floor(x),f=x-a;if(x>=N-1.001&&end){put(end,1);return}
@@ -36,9 +37,10 @@ function frames(x){const a=Math.floor(x),f=x-a;if(x>=N-1.001&&end){put(end,1);re
   let lo=-1,hi=-1;bm.forEach((_,i)=>{if(i<=x&&i>lo)lo=i;if(i>=x&&(hi<0||i<hi))hi=i});if(lo<0)lo=hi;if(hi<0)hi=lo;if(lo<0)return;put(bm.get(lo),1);if(hi>lo)put(bm.get(hi),(x-lo)/(hi-lo))}
 /* 手機、電腦都一樣：3D 出現後只再停一小段就放行，手指滑了畫面就會動 */
 const R0=.93,AT=.955;walk.style.height='400vh';
-let bot=1e9;const goal=()=>{const q=walk.getBoundingClientRect(),raw=clamp(-q.top/(q.height-H)),t=raw<R0?raw*.8/R0:.8+(raw-R0)/(1-R0)*.2;bot=q.bottom;return idle&&t>A&&t<B?A+Math.round((t-A)/(B-A)*(N-1))/(N-1)*(B-A):t};   // 停下來才對齊到整張，滑動中不分格
+let bot=1e9;const goal=()=>{const y=window.pageYOffset-WT,raw=clamp(y/(WH-H)),t=raw<R0?raw*.8/R0:.8+(raw-R0)/(1-R0)*.2;bot=WH-y;return idle&&t>A&&t<B?A+Math.round((t-A)/(B-A)*(N-1))/(N-1)*(B-A):t};   // 停下來才對齊到整張，滑動中不分格
 let idt=0;const moved=()=>{idle=0;clearTimeout(idt);idt=setTimeout(()=>{idle=1;kick()},160)};
 function step(now){raf=0;const t=goal(),gap=now-last,dt=Math.min(50,gap||16);last=now;
+  if(bot<-60&&cur===t){bars();spin();return}   // 已經滑過這一段：看不到就不重畫，下面的方案才順
   if(!light&&gap<200){late=gap>27?late+1:Math.max(0,late-.25);if(late>8){light=true;fit(true)}}if(cur<0||still){cur=t;vel=0}if(t!==cur)dir=t>cur?1:-1;
   /* 臨界阻尼彈簧：起步、停下都有漸進，不會一格一頓，也不會衝過頭 */
   {const x=cur-t,e=Math.exp(-SPR*dt),n=(vel+SPR*x)*dt;cur=t+(x+n)*e;vel=(vel-SPR*n)*e;if(Math.abs(cur-t)<.0003&&Math.abs(vel)<.00001){cur=t;vel=0}}
